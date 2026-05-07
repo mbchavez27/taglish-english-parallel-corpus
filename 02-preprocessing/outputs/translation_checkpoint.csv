@@ -1,0 +1,892 @@
+﻿sentence,tl_ratio,en_ratio,is_taglish,english_translation
+expect ko 5 packs ang makukuha ko.,0.25,0.75,True,I expected to get 5 packs.
+i don't think nsa 10meters ito .lukot pa,0.2,0.8,True,I don't think this is 10 meters. It's also wrinkled.
+hindi ko nagustuhan yung amoy.,0.25,0.75,True,I didn't like the smell.
+"masikip yung isa, di stretchable kaya sobrang liit.",0.1429,0.8571,True,"One of them is tight; it's not stretchable, so it's way too small."
+hindi gaanong nag strait and umiinit sayang pera,0.125,0.875,True,It didn't really straighten my hair and it just gets hot; it's a waste of money.
+although magaganda yung nakuha ng mga kasama ko sa bahay.,0.1429,0.8571,True,Although the ones my housemates got were nice.
+gamepad at sampayan wala ring kwenta yung customer service.,0.125,0.875,True,"The gamepad and clothesline are useless, and the customer service is worthless too."
+sana po pag ganyan wag nyo na edelivered.,0.1667,0.8333,True,"If it's like that, please don't deliver it."
+lukot lukot na ung box.,0.5,0.5,True,The box is all crumpled.
+sana man lang may pag-iingat.,0.1667,0.8333,True,I wish they had at least been careful.
+meron na ako nung ganitong design.,0.2,0.8,True,I already have this design.
+pangalawang beses ko na itong bili sa item na to.,0.2,0.8,True,This is my second time buying this item.
+lahat yun sira yung kabilang side.,0.1667,0.8333,True,All of them are broken on the other side.
+push up bra wala sayang,0.25,0.75,True,"The push-up bra has no lift, what a waste."
+kaya pala mura kasi mumurahing klase rin ang dumating.,0.1111,0.8889,True,No wonder it's cheap; the quality of what arrived is just as cheap.
+meron po tastas ang tahi sa laylayan,0.2,0.8,True,The stitching at the hem is ripped.
+poor bakit po ganito ang mouse nio may sariling buhay.,0.1111,0.8889,True,Poor quality. Why is your mouse like this? It has a mind of its own.
+"hindi white ang sa taas,.",0.25,0.75,True,The top part isn't white.
+sobrang sayang naman kasi ipa pang regalo ko sana,0.25,0.75,True,It's such a waste because I was planning to give this as a gift.
+ngyon ko lng nagamit wala man lng kaamoy amoy!,0.125,0.875,True,I just used it and it has no scent at all!
+okay lang kung magkahiwalay package isipin ko pang na random.,0.125,0.875,True,It's fine if the packages are separate; I'll just think of it as random.
+black / gold maluwang tapos tabingi,0.2,0.8,True,The black/gold one is loose and crooked.
+grabe nakakhinayang ang mahal pa nman .,0.2,0.8,True,"What a waste, especially since it was so expensive."
+maganda yung pagkabasa ng wipes?,0.25,0.75,True,Are the wipes moist enough?
+tngina sorry pero sobrang walang hiyang shop nato!,0.125,0.875,True,"Damn, sorry, but this shop is absolutely shameless!"
+di ko pa nasubukan wala po spring nakasama..sana matugunan..yung lang..,0.125,0.875,True,"I haven't tried it yet, but there was no spring included. I hope this can be addressed. That's all."
+napansin na lang namin nung magsusukat na ang customer.,0.1429,0.8571,True,We only noticed it when the customer was about to take measurements.
+black order ko pero kalahateng black kalahateng brown natanggap ko!,0.125,0.875,True,"I ordered black, but I received one that's half black and half brown!"
+sobrang tagal ng delivery at hindi pa maayos yung packaging.,0.1429,0.8571,True,"The delivery took way too long, and the packaging was poor."
+paki ayos ng service niyo sayang binabayad ng customers,0.1429,0.8571,True,Please improve your service; it's a waste of the customers' money.
+sobrang sayang ang pera ko dito!!!!,0.4,0.6,True,This was such a waste of money!!!!
+di rin kayang maging long lashes.,0.2,0.8,True,It doesn't make the lashes long either.
+pero pag nakatanggal hindi magamit.,0.2,0.8,True,"But once it's removed, it can't be used."
+"the first time i use it, nasira agad yung stand.",0.125,0.875,True,The stand broke the very first time I used it.
+mnsan yung isa lang tumutunog.. photo not related,0.125,0.875,True,Sometimes only one of them makes sound.. photo not related.
+good pangit ng tunog ano to?,0.25,0.75,True,"Great, the sound is terrible. What is this?"
+may kalalagyan din yung ganyang ugali.,0.1667,0.8333,True,That kind of attitude will eventually catch up with them.
+ang galing nyo kuhang kuha nyo inis ko,0.2857,0.7143,True,You're so good at getting on my nerves.
+wag na kayo bumili ng product na to sayang pera!,0.1667,0.8333,True,"Don't buy this product, it's a waste of money!"
+hindi ko makuhanan nang pic kase parang bastusin.,0.1429,0.8571,True,I couldn't take a photo because it seems inappropriate.
+ang kaso lang natanggal yung plug,0.1667,0.8333,True,The only problem is that the plug came off.
+walang sira naman nung dumating kahit hindi naka bubble wrap.,0.1,0.9,True,"It arrived undamaged, even though it wasn't bubble-wrapped."
+nung bagong dating lang din malakas yung hangin niya.,0.1111,0.8889,True,The airflow was only strong when it first arrived.
+pero ok lang dahil dumatung nmn ang dalawa.,0.1429,0.8571,True,But it's okay because both of them arrived anyway.
+sayang pera amoy plastic poor quality,0.1667,0.8333,True,Waste of money; it smells like plastic and is poor quality.
+natanggal din yung zipper pero thank you pa din.,0.125,0.875,True,"The zipper came off too, but thanks anyway."
+yung pink sobrang liit talaga.,0.2,0.8,True,The pink one is way too small.
+?tsaka d q naman to inorder letche ang pangittt sobraaa,0.1429,0.8571,True,"Plus, I didn't even order this. Damn, it's so ugly."
+nasira agad sya first try palang sa pinsan q haha,0.125,0.875,True,It broke immediately on my cousin's first try haha.
+bakit po ganyan lang nung binuksan?,0.4,0.6,True,Why was it like this when I opened it?
+"baliktad yung bulsa nung gray, nasa likod.",0.1429,0.8571,True,The pocket on the gray one is backward; it's on the back.
+iba kulay at swelas nung slippers na dumating.,0.1667,0.8333,True,The slippers that arrived have a different color and sole.
+pero hindi ganung kulay at itsura inorder ko,0.1667,0.8333,True,But the color and look aren't what I ordered.
+late lang rating kasi namatayan kami.,0.1667,0.8333,True,I'm just rating this late because we had a death in the family.
+nasira at nabasa tuloy yung item.,0.2,0.8,True,The item ended up getting damaged and wet.
+pero sana huwag kayong ganyan mga paasa,0.1429,0.8571,True,But I hope you guys don't lead people on like that.
+alam ko 120 lang pero sayang pa din.,0.2,0.8,True,"I know it's only 120, but it's still a waste."
+not for person in a hurry matigas buksan... sobra!,0.1429,0.8571,True,Not for people in a hurry—it's way too hard to open!
+magkaiba ang sinend na sandals.,0.25,0.75,True,The sandals sent are different.
+sayang pera sana tinest muna bago pinadala.,0.1429,0.8571,True,What a waste of money; it should have been tested first before being shipped.
+"sa j&t, hwag sinungaling sa pag-tag ng delivery status.",0.1667,0.8333,True,"J&T, stop lying about the delivery status updates."
+anlayo sa pic sayang ang pera.,0.2,0.8,True,It looks nothing like the picture; what a waste of money.
+buti na lang meron ako mapagbibigyan kundi sayang lang.,0.125,0.875,True,"Luckily, I have someone I can give it to, otherwise it would just go to waste."
+na mascara pag malagyan ng tubig hindi nagkakaganyan sorry.po,0.2857,0.7143,True,"The mascara doesn't do that when it gets wet, sorry."
+hindi oil based scamm ampotek sayang pera ko,0.1429,0.8571,True,"It's not oil-based. This is a scam! Damn, what a waste of money."
+pero ayan colorless nareceive ko.,0.25,0.75,True,But I received the colorless one.
+thank you sa product nyo maam kaso nabasag po sya,0.125,0.875,True,"Thank you for the product, ma'am, but it arrived broken."
+kaso di manlang ako nireplyan.,0.25,0.75,True,But they didn't even reply to me.
+haven't tried to wear it pero ganyan na ichura.,0.1667,0.8333,True,"I haven't tried wearing it yet, but it already looks like this."
+ang daming butas na maliliit.,0.25,0.75,True,There are so many tiny holes.
+sayang lang 300 ko dito.,0.3333,0.6667,True,I just wasted 300 on this.
+good sobra liit.. grave .. first ko umorder dito.,0.1429,0.8571,True,"It's good, but it's way too small. Seriously... it's my first time ordering from here."
+liit nya.. sayang ung pera hindi ko magamit ung items.,0.1111,0.8889,True,"It's so small... what a waste of money, I can't even use the items."
+ang eksi sobra.hindi ko enexpect na ganito cya kahaba.,0.125,0.875,True,It's way too long. I didn't expect it to be this long.
+"maganda tunog, hindi basag at hindi mabilis malobat.",0.1429,0.8571,True,"The sound is great, not distorted, and the battery doesn't drain quickly."
+"pero after ilan gamit, ayan na sya.",0.1667,0.8333,True,"But after a few uses, this happened."
+"maayos naman, buti hindi nasira at walang shock absorber",0.125,0.875,True,
+low quality hindi sya nagana nung dumating.,0.1429,0.8571,True,Low quality; it wasn't working when it arrived.
+sayang naman ng review kung di ako magpapakahonest dito.,0.1429,0.8571,True,It would be a waste of a review if I weren't completely honest here.
+not recommended to buy masasayang lng pera nyo dito..,0.125,0.875,True,Not recommended; you'll just be wasting your money here.
+nahiwalay ang 1st layer sa diaper,0.25,0.75,True,The first layer of the diaper detached.
+okay na sana eh yuung nakuha ko pero di functional.,0.1667,0.8333,True,"The one I got would've been okay, but it's not functional."
+btw wireless earpods pala nakuha ko.,0.2,0.8,True,"By the way, I actually got wireless earpods."
+pagkaubos ng initial charge ayaw na magcharge,0.2,0.8,True,"Once the initial charge ran out, it wouldn't charge anymore."
+!sayang lang pera nyo.ung rider lng maayos kausap,0.1111,0.8889,True,It's just a waste of your money. Only the rider was pleasant to deal with.
+"masyadong low quality,,sira pa ung pinadala,ndi gumagana haystttkakabwesit",0.1111,0.8889,True,"The quality is way too low, and the item sent was already broken and doesn't work. Sigh, this is so frustrating."
+juskooooo nung isang bwan ko pa to inorder.,0.2,0.8,True,"Oh my god, I ordered this a month ago!"
+kuhang kuha mo gigil kong seller ka.,0.4,0.6,True,You absolutely nailed it; I'm so obsessed with you as a seller.
+in less than a month nasira na siya.,0.2,0.8,True,It broke in less than a month.
+tatlo order q yung isa dun ordinary nasira agad,0.125,0.875,True,"I ordered three, and the ordinary one broke right away."
+"not recommended, dumating sakin frame sira..nasira lang tuwa ko",0.1111,0.8889,True,"Not recommended. The frame arrived broken, and it totally ruined my excitement."
+"birthday gift sana, sobrang late na.",0.2,0.8,True,"This was supposed to be a birthday gift, but it's way too late now."
+sobrang liit ng sizes parang pambata.,0.2,0.8,True,The sizes are way too small; they're like kids' sizes.
+kylangan plus one ang size kasi maliit.,0.1429,0.8571,True,You need to size up because it runs small.
+kulang nang blush palette wala po akong natanggap,0.1429,0.8571,True,The blush palette is missing; I didn't receive it.
+sayang lang ang pera ang mahal pa naman niya.,0.125,0.875,True,"It's just a waste of money, especially since it was so expensive."
+delikado kung ayaw niyo masunugan wag kayo oorder dito.,0.1111,0.8889,True,"It's dangerous; if you don't want your place to burn down, don't order from here."
+full charge naman pero sobrang hina ng hangin.,0.1429,0.8571,True,"It's fully charged, but the airflow is really weak."
+sira yung pinaka tip nung item.,0.1667,0.8333,True,The very tip of the item is broken.
+wag kayo mag sayang ng pera dito.,0.1667,0.8333,True,Don't waste your money here.
+sira ung right earbuds.nakakadismaya mura nga.mapapamura ka talaga!,0.1111,0.8889,True,"The right earbud is broken. It's so disappointing. It might be cheap, but it'll really make you swear!"
+kaya siguro mataas rate nila kasi ganun ginagawa nila.,0.1111,0.8889,True,"Maybe that's why their rating is high, because that's how they do it."
+saka plastic yubg cover nung plantsa kaya nakakatakot gamitin.,0.1111,0.8889,True,"Also, the iron's cover is plastic, so it's scary to use."
+sayang pera ko..how could you send me a wrong item?,0.125,0.875,True,What a waste of money... how could you send me the wrong item?
+tapos super luwag nung sa tripod,0.2,0.8,True,And the tripod is super loose.
+sayang lang pera nyo pag bumili kayo dito.,0.125,0.875,True,It's just a waste of money to buy from here.
+2 pcs pa nman binili ko.. super sayang.,0.2,0.8,True,I even bought two of them... what a total waste.
+sayang lang pera ko dito sa item na to.,0.2,0.8,True,This item was a waste of money.
+"minsanang gamitan lang yata,,, kakadismaya",0.2,0.8,True,It seems like it was only used once... so disappointing.
+matatanggal pa ba yun ihh permanent marker yung ginamit panulat.,0.125,0.875,True,Can that still be removed? A permanent marker was used to write it.
+2 stars nalang kasi nakuha ko naman yung iba item.,0.125,0.875,True,Only 2 stars because I did receive some of the items.
+not satisfied because walang lagayan yung gel pen,0.125,0.875,True,Not satisfied because there is no holder for the gel pen.
+k sobrang nipis at sobrang fragile.,0.5,0.5,True,It's way too thin and very fragile.
+tinahi q pa ung napunit.,0.3333,0.6667,True,I even had to sew the part that was torn.
+not good not good nasusunog pag china charge,0.125,0.875,True,"Not good, not good. It burns when charging."
+"sayang pera, not even working!",0.2,0.8,True,"Waste of money, it doesn't even work!"
+pano masatisfied customer nyan kung ganyan?,0.3333,0.6667,True,How can a customer be satisfied if that's how it is?
+pls reply seller sayang din yung 500 na gastos ko.,0.1429,0.8571,True,"Please reply, seller. The 500 I spent is a waste."
+ika unlad sana ng buhay nyo pang iscam sa tao,0.125,0.875,True,I hope your lives improve by scamming people.
+ang hirap pa buksan sobrang tigas not worth the price.,0.1111,0.8889,True,It's so hard to open and way too stiff; it's not worth the price.
+one day ko pa lang nagamit nasira agaaaaaaaaaaaaaad,0.1667,0.8333,True,I've only used it for one day and it broke immediately!
+"pagkatanggap ko ng facemask, walang kasamang remote.",0.2,0.8,True,"When I received the facemask, it didn't come with a remote."
+sobrang panget nung item nakakainis gamitin.,0.3333,0.6667,True,The item is terrible and frustrating to use.
+kailangan nga mameasure kung nakakainom ba ng water.,0.1667,0.8333,True,It really needs to track whether they're drinking water.
+ilan balik bago makuha hair strands.,0.1667,0.8333,True,How many passes does it take to remove the hair strands?
+pero di ko nagustuhan service ng shoppee express!!,0.2,0.8,True,But I didn't like the service from Shopee Express!!
+ordinary maninipis lang as compare sa challis na kinukuhanan ko.,0.1667,0.8333,True,It's just ordinary and thin compared to the challis I usually get.
+sayang dami ko pa naman nabili.,0.25,0.75,True,"What a waste, I bought so many."
+sana naman basahin din ni seller.,0.2,0.8,True,I hope the seller reads this too.
+kahit e brush mo ayaw matanggal dumi nya!!,0.1667,0.8333,True,"Even if you brush it, the dirt won't come off!!"
+dapat sa ssunod sumunod kayo sa order ng customer.,0.3333,0.6667,True,"Next time, you should follow the customer's order."
+sayang naman po ang inorder ko.,0.25,0.75,True,What a waste of the item I ordered.
+pare-parehas ang amoy nasayang ang 800!,0.1667,0.8333,True,They all smell the same; what a waste of 800!
+may basag din sa bandang taas ng item.,0.1667,0.8333,True,There's also a crack near the top of the item.
+order at your own risk sobrang clear,0.1667,0.8333,True,Order at your own risk; it's way too clear.
+nireplyan ako ni seller at first until nag stop sya.,0.125,0.875,True,"The seller replied to me at first, but then they stopped."
+"may eyeliner akong order pero, nung dumating walang kasamang eyeliner.",0.1,0.9,True,"I ordered an eyeliner, but it was missing when the package arrived."
+sinungaling sayang pera nyo hanap kayoniba.,0.3333,0.6667,True,They're a liar; it's a waste of your money. Look for someone else.
+dalawa lang naibang kulay tapos sobrang tagal sa warehouse.,0.125,0.875,True,"Only two were the wrong color, and it took way too long in the warehouse."
+sa iba naalng kayo bumili kesa magsayang ng pera dito,0.25,0.75,True,Just buy from someone else instead of wasting your money here.
+wala kasi ako nung deniliver.,0.2,0.8,True,I wasn't home when it was delivered.
+brown ang dumating sakin hnd pink..pink lng yung lagayan..,0.1,0.9,True,I received brown instead of pink. Only the packaging is pink.
+waste of money sayang pera wag kayo bumili dito.,0.125,0.875,True,Waste of money. Don't buy from here.
+maganda na sana kaso di sya sabay tumunog,0.1667,0.8333,True,"It would've been great, but the sound isn't synchronized."
+na tatanggal agad wag kang sinungaling seller.,0.3333,0.6667,True,"It comes off immediately. Stop lying, seller."
+tunay ngang don't settle for less!!,0.1667,0.8333,True,"It's so true, don't settle for less!!"
+panget nung payong nato mahal pa!,0.2,0.8,True,"This umbrella is terrible, and it's expensive too!"
+wag po kaung bumili dito sa seller,0.2,0.8,True,Don't buy from this seller.
+cheap magkaibang size ang dumating.,0.2,0.8,True,Cheap quality and the sizes that arrived are different.
+"antagal nanga nadeliever, my sira pa, pati mga charger local.",0.125,0.875,True,"Delivery took forever, it arrived damaged, and the chargers are just generic ones."
+mabilis napaship pero hindi ko nagustuhan yung sa pajama.,0.1429,0.8571,True,"It was shipped quickly, but I didn't like the pajamas."
+"since nakailang araw, di na marefund.",0.25,0.75,True,"Since it's been several days, it can no longer be refunded."
+ang dami ko pa naman inorder sayang pera,0.1667,0.8333,True,I ordered so many of these; what a waste of money.
+ayaw po gumana tas may problem sa paglagyan ng battery.,0.1429,0.8571,True,"It's not working, and there's a problem with the battery compartment."
+not working sira yung payong sayang pera ayaw bumukas,0.2222,0.7778,True,It's not working. The umbrella is broken and won't open; what a waste of money.
+"di bumagay, tapus akala ko din ,matagal mawala or matanggal.",0.1429,0.8571,True,"It didn't suit me, and I also thought it would take longer to fade or be removed."
+wag na kayo oorder dito!pareport na lanf po nung shop,0.125,0.875,True,Don't order from here! Just report the shop.
+sayang lang pera nyo dito.,0.2,0.8,True,
+sayang yung pera na binayad,0.25,0.75,True,It's a waste of money.
+madaling nasira your product is easy to damage,0.1667,0.8333,True,Your product broke easily.
+mahirap pindutin pag pabukas kelangan pa alalayan parang sa manual.,0.25,0.75,True,"It's hard to press when opening; you have to guide it, just like in the manual."
+mas manipis sya sa inaasahan ko.,0.25,0.75,True,It's thinner than I expected.
+super nakakasama ng loob sayang pera ko.,0.2,0.8,True,I'm so disappointed; it was a total waste of money.
+"ganun din ito, nung chinarge na namin, lumobo siya.",0.125,0.875,True,This one is the same; it swelled up when we charged it.
+dpa nagagamit dna agad napakinabangan.,0.2,0.8,True,"I haven't used it yet, but it's already come in handy."
+nagsayang lang ako ng pera dito.,0.2,0.8,True,I just wasted my money on this.
+ung picture ah hinde xa kasali sayang din ung coins,0.125,0.875,True,The item in the picture wasn't included; the coins were wasted too.
+tapos may isa pang tabingi ung pagkakatahi ng strap.,0.125,0.875,True,"Also, the stitching on one of the straps is crooked."
+pero sa right side nga lang yung umaandar.,0.1429,0.8571,True,But only the right side is working.
+sayang kasi gumagana pg dating pro pgkatpos kng e charge.,0.125,0.875,True,"It's a shame because it worked when it first arrived, but it stopped working after I charged it."
+"second, mali ang color nung isa kaya natural irerefund ko.",0.1111,0.8889,True,"Second, one of them is the wrong color, so naturally, I'm going to request a refund for it."
+sayang pero nakakahiya na sa pagbibigyan.,0.25,0.75,True,"It's a shame, but I'm embarrassed to keep asking for favors."
+bkit ganyan dumating hndi po ito ung order q,0.1429,0.8571,True,Why did it arrive like this? This isn't what I ordered.
+"2 packs inorder ko, 2 mouse pad natanggap ko.",0.2,0.8,True,"I ordered 2 packs, but I only received 2 mouse pads."
+"sayang pera, wag na kayong mag try.",0.1667,0.8333,True,"Waste of money, don't bother trying it."
+sobrang nakakadismaya naman etong shop na eto.,0.3333,0.6667,True,This shop is so disappointing.
+"sobrang useful, malakas ang suction, madaling gamitin.",0.1429,0.8571,True,"Super useful, strong suction, and easy to use."
+nahuhulog sa tenga habang ginagamit.,0.25,0.75,True,It keeps falling out of the ear while in use.
+nakatanggal yung pang takip nya kaya siguro.,0.1429,0.8571,True,Maybe it's because the cover came off.
+umayos kayo kung ayaw niyo masiraan,0.1667,0.8333,True,Get your act together if you don't want to get bad reviews.
+naka isang charge lng!sayang pera!,0.1667,0.8333,True,It only lasted one charge! What a waste of money!
+hindi man lang nakabubblewrap nung nareceive ko.,0.1667,0.8333,True,It wasn't even bubble-wrapped when I received it.
+di pa nasunod yung design na gusto ko.,0.25,0.75,True,The design I wanted hasn't been followed yet.
+sayang yung pera kahit magkano lang yan binayaran pa din.,0.1111,0.8889,True,"It's a waste of money; even if it wasn't much, I still paid for it."
+for me di sya maganda irecommemd.sayang pera,0.1667,0.8333,True,I wouldn't recommend it. It's a waste of money.
+tumutulo sa bote di maayos packaging.,0.25,0.75,True,The bottle is leaking; the packaging is poor.
+.cra po ung lagayan ng bakal.,0.25,0.75,True,The metal holder is broken.
+"sobrang nkkdisspoint un wallpaper nyo., napakanipis.",0.2,0.8,True,Your wallpaper is so disappointing; it's way too thin.
+paanu kayo kikita kung ganyan kayo?,0.1667,0.8333,True,How are you going to make money if you're like that?
+ang ending wala ng refund nakakadismaya kayo,0.1667,0.8333,True,"In the end, I didn't get a refund. You guys are disappointing."
+"poor quality, faded ung pagkablack nya.",0.1667,0.8333,True,"Poor quality, the black is faded."
+pangit kasi yung tahi kaya may mga maliliit na butas.,0.1111,0.8889,True,"The stitching is poor, so there are small holes."
+sana maaksyonan ito ng seller.,0.25,0.75,True,I hope the seller addresses this.
+alam nyo na po ano gagawin nyo sa susunod.,0.1667,0.8333,True,You already know what to do next time.
+need ipahinga for how many hrs.,0.1667,0.8333,True,How many hours does it need to rest?
+mas matagal pang ipahinga kaysa sa pag gamit.,0.1429,0.8571,True,It takes longer to rest than to actually use.
+"maganda ang pagkakabalot, presentable nmn yung phone.",0.1429,0.8571,True,"The packaging is great, and the phone looks presentable."
+nung una crackling sounds pinagbigyan ko.,0.2,0.8,True,"At first, I just let the crackling sounds slide."
+37 size ng paa ko pero sobrang liit sizing dito.,0.1429,0.8571,True,"I'm a size 37, but the sizing here is way too small."
+ano ba yan sayang pera,0.25,0.75,True,Seriously? This is a waste of money.
+nasira din yong ibang pin .,0.2,0.8,True,Some of the other pins broke too.
+hassle ang pagrereklamo kaya sa ratings na lang idaan,0.1429,0.8571,True,"Filing a complaint is such a hassle, so I'll just leave it in the ratings."
+"kaya lang upon reading reviews, maraming magkaiba ang kulay.",0.1111,0.8889,True,"However, after reading the reviews, it seems like the colors are inconsistent."
+ang layo nung product sa inorder ko.,0.2,0.8,True,The product is completely different from what I ordered.
+luma at sobramg dami dents.,0.25,0.75,True,It's old and has way too many dents.
+walang spring d ko magamit sayang lang pera,0.1667,0.8333,True,"It's missing the spring, so I can't use it. It's just a waste of money."
+ang daming damaged nung nakarating sa amin!!!,0.1667,0.8333,True,So many were damaged when they arrived!!!
+ok nmn bakit nmn kelangan niyo manloko ng costumers nyo?,0.125,0.875,True,"It's fine, but why do you have to scam your customers?"
+"maganda sana yung shoes kaso my damage sya, sayang",0.125,0.875,True,"The shoes would've been great, but they're damaged. Such a waste."
+masasayang ang iyong pera sobrang useless niya.,0.2857,0.7143,True,You'll be wasting your money; it's completely useless.
+sayang lang talaga ang pera.,0.2,0.8,True,It's really just a waste of money.
+tapos hindi pa nireplyan ng seller !,0.25,0.75,True,And the seller still hasn't replied!
+bt di kayo marunong sumunod sa gusto ng buyer!!!!,0.2,0.8,True,Why can't you just follow what the buyer wants!!!!
+"as in hindi tlaga sya nagamit,.. hayyst sobrang sayang",0.2857,0.7143,True,"It really wasn't used at all... sigh, what a waste."
+"kung ako tatanungin, sakto lang for its price.",0.125,0.875,True,"If you ask me, it's just right for the price."
+ma iistress ka sa pagkakabit!,0.5,0.5,True,Installing this will stress you out!
+kahit malakas ung internet namen sayang ung pera .,0.125,0.875,True,"Even though our internet is fast, it's still a waste of money."
+nung narecieved ko may mga cracks.,0.2,0.8,True,It arrived with cracks.
+kapag inapakan tumutunog na parang tsinelas ng bata.,0.1667,0.8333,True,It sounds like kids' slippers when you step on it.
+ang panget na nung mga bago nyong bag.,0.1429,0.8571,True,Your new bags are so ugly now.
+walang bulsa sa gilid lagayan ng tumbler .,0.2,0.8,True,There's no side pocket for a tumbler.
+hindi kagaya nung mga una nyong mga basic na bag.,0.1111,0.8889,True,It's not like your previous basic bags.
+nakakadismaya ang tagal nag antay magkaiba pa kulay!!!,0.2857,0.7143,True,This is so disappointing; I waited so long and the colors are different!!!
+inpods pp nakuha ko kaso not working po.,0.2,0.8,True,"I received the inpods, but they aren't working."
+wag nyo ng tangkaing mag order !,0.2,0.8,True,Don't even try to order!
+bubulukin muna ang parcel sa warehouse bago maideliver .,0.1429,0.8571,True,The parcel will just rot in the warehouse before it gets delivered.
+blue and gray kinuha ko parehas na gray binigay nio.,0.125,0.875,True,"I ordered blue and gray, but you sent both in gray."
+pano ko 2 magagamit sayang lng yung pera,0.1667,0.8333,True,How am I supposed to use this? It's just a waste of money.
+napakaraming dents sayang second order na sana namin.,0.1429,0.8571,True,There are so many dents; it's a shame because we were planning to order again.
+manipis at ang daming crease nung dumating.,0.1667,0.8333,True,It was thin and had a lot of creases when it arrived.
+sayang lang yung tsinelas dalawa pa naman,0.1667,0.8333,True,"What a waste of the slippers, especially since there were two of them."
+wala akong natanggap na lip therapy.,0.2,0.8,True,I didn't receive the lip therapy.
+sayang mahal pa nman sf.,0.3333,0.6667,True,"What a waste, the shipping fee was expensive too."
+"pero itong napurchase ko, alcohol lng naamoy ko.",0.1667,0.8333,True,But the one I bought just smells like alcohol.
+bilis malowbat tas sobrang tagal icharge hayss,0.1429,0.8571,True,The battery drains quickly and takes forever to charge. *Sigh.*
+ok nman ung item akala ko lang nung una wireless.,0.125,0.875,True,The item is fine; I just thought it was wireless at first.
+may leakage sobra tapos unresponsive pa ng seller.,0.1667,0.8333,True,"It leaks a lot, and the seller is unresponsive."
+not responsive ndn c seller sayang po ang pera.,0.1429,0.8571,True,The seller is unresponsive too; it's a waste of money.
+not satisfied customer here..may mga sobrang rubber..,0.125,0.875,True,I'm not a satisfied customer... there are some excess rubber bits.
+grabe nagexpect ako ng sobra.,0.25,0.75,True,I expected way too much.
+ginamit ko kasi sayang naman ang pera na pinang order.,0.125,0.875,True,I used it because I didn't want the money I spent on it to go to waste.
+"ganyan na sya sa loob ng pouch, saklap no?",0.2,0.8,True,"That's how it was inside the pouch, pretty sad, right?"
+disapointed nakaka disappoint sobra pano ko to gagamitin seller .hays,0.125,0.875,True,"I'm so disappointed. This is really disappointing. How am I supposed to use this, seller? *Sigh*."
+sa sunod tignan nyo mona ung parcel.,0.1667,0.8333,True,"Next time, check the parcel first."
+"ung cord ok,, kso ung adaptor not good,, sayang lng",0.1111,0.8889,True,"The cord is fine, but the adapter isn't good. What a waste."
+sobrang nakakainis iting shop na ito.,0.2,0.8,True,This shop is so frustrating.
+5 din na magkakaparehas na item.,0.3333,0.6667,True,5 identical items as well.
+aanhin ko ang product na ito?,0.25,0.75,True,What am I supposed to do with this product?
+sana lang magtagal kasi sayang pera.,0.1667,0.8333,True,"I just hope it lasts, because it would be a waste of money."
+lipstick texture sya medyo nang hinayang ako.,0.1429,0.8571,True,"It has a lipstick-like texture, so I feel like it was a bit of a waste."
+wala akong malagay sa review dahil di ko nagustuhan.,0.1667,0.8333,True,I have nothing to write in the review because I didn't like it.
+walang kwenta ni isa wlaang gumagana.,0.2,0.8,True,Not a single one is useful; none of them work.
+ginawan ko na lang ng paraan.,0.3333,0.6667,True,I just found a way.
+ang liliit lang pala !,0.25,0.75,True,They're actually so small!
+same kayo ng ugali ng nag deliver hindi marunong sumunod,0.125,0.875,True,You're just like the delivery person—you don't know how to follow instructions.
+walang lagayan ng battery sa likod.,0.25,0.75,True,There is no battery compartment at the back.
+kailan po naging blue ang black?,0.2,0.8,True,Since when did black become blue?
+cant return product dahil nasira ko na kakatry buksan.,0.1429,0.8571,True,I can't return the product because I broke it while trying to open it.
+buti kinuha ko pa yung item.,0.25,0.75,True,It's a good thing I got the item.
+"napakatagal na ngang dumating, wrong item pa!",0.2,0.8,True,"It took forever to arrive, and to make matters worse, it's the wrong item!"
+sobrang hina nung nasa right compared sa left.,0.2857,0.7143,True,The one on the right is much weaker than the one on the left.
+sayang pera ko para sa 11 rolls.,0.25,0.75,True,What a waste of money for 11 rolls.
+sunod na order ko iayos nyo,0.25,0.75,True,Make sure you get my next order right.
+defective naman binebenta nila masasayang lang pera nyo.,0.125,0.875,True,They're selling defective products; you'll just be wasting your money.
+napaka unresponsive ni seller... wag nmn kayo ganyan.,0.1429,0.8571,True,The seller is so unresponsive... please don't be like this.
+paki ayus naman po sa susunod.,0.25,0.75,True,Please do better next time.
+low quality nakakadisappoint sayang pera.,0.2,0.8,True,Low quality and disappointing. A waste of money.
+but sayang lang yung pera binayad ko.,0.1667,0.8333,True,But the money I paid was just a waste.
+nasira tuloy yung isang fan na binili ko.,0.1667,0.8333,True,One of the fans I bought ended up breaking.
+di po umiilaw ng buo..sayang ang paghihintay...very dissappointing..,0.1429,0.8571,True,It doesn't light up completely. The wait was a waste. Very disappointing.
+wag niong gawing tanga ung mga buyer nio!,0.125,0.875,True,Stop treating your buyers like they're stupid!
+wag na kayo bumili dito.sayang pera,0.1667,0.8333,True,Don't buy from here. It's a waste of money.
+sayang lang pera ko abala rin kung ibabalik pa to!,0.1429,0.8571,True,"It's just a waste of money, and it's too much of a hassle to return it!"
+nagpadala si seller ng magkaibang brand ng item.,0.2,0.8,True,The seller sent different brands of the item.
+sayang pera kaumay naman di nagcharge kakainis sayang pera,0.25,0.75,True,"What a waste of money. This is so frustrating; it wouldn't charge. It's so annoying, such a waste of money."
+sira ung eye shadow nung dumating,0.1667,0.8333,True,The eyeshadow arrived broken.
+kaso nagkukusang mag stop ang sa right headset!,0.1429,0.8571,True,But the right earbud keeps cutting out!
+hindi nakakatanggal ng unwanted hair.,0.25,0.75,True,It doesn't remove unwanted hair.
+sira sayang ang pera dito.,0.2,0.8,True,It's broken; a waste of money.
+sayang lng ung pera ko.,0.25,0.75,True,It was just a waste of my money.
+maliit panget ng box and sobrang hina,0.1667,0.8333,True,"The box is small and ugly, and it's very weak."
+sayang lng pinambili ng battery!,0.25,0.75,True,What a waste of money for the battery!
+tas ung mittens kulang2.. wala pang lagayan?,0.1667,0.8333,True,And the mittens are incomplete... they didn't even come with a case?
+none sobrang hina ng hangin.,0.25,0.75,True,"None, the airflow is very weak."
+bad avoid sayang pera niyo.,0.2,0.8,True,"It's bad, avoid it; it's a waste of your money."
+really wanted to process refund for this kaso sobrang hassle!,0.1111,0.8889,True,"I really wanted to get a refund for this, but it's such a hassle!"
+di rin nasunod yung color,0.25,0.75,True,The color didn't match either.
+huwag kayong bumili dito masasayang lang pera niyo.,0.125,0.875,True,Don't buy from here; it's just a waste of money.
+mas maamoy pa ang bench body spray.,0.1667,0.8333,True,Bench body spray has a stronger scent.
+sayang pera ang mahal pa naman,0.2,0.8,True,"What a waste of money, especially since it was so expensive."
+okay siya nung ginamit namin pang-vacuum sa kama.,0.125,0.875,True,It worked well when we used it to vacuum the bed.
+magkaiba sila ng charger at pareho pa mabilis malobat.,0.1667,0.8333,True,"They have different chargers, and both run out of battery quickly."
+aanhin kuyan isa dyan not recommended guyss!,0.1429,0.8571,True,"What's the point of just getting one? Not recommended, guys!"
+lumalabas paa ko sa sa unahan.,0.3333,0.6667,True,My foot sticks out at the front.
+"sobrang hina ng vaccum, hindi nakakalinis.",0.2,0.8,True,The vacuum is too weak; it doesn't actually clean anything.
+di pa nasubukan kulang ung item.,0.25,0.75,True,I haven't tried it yet because the item is incomplete.
+nasayang lang ang pera at na disappoint yung anak ko.,0.1429,0.8571,True,"It was a waste of money, and my child was disappointed."
+sira ang nakuha kong gamepad.,0.2,0.8,True,The gamepad I received is broken.
+nakabubble wrap pero sobrang loose nung pagkakawrap.,0.2857,0.7143,True,"It was bubble wrapped, but the wrapping was way too loose."
+pero may konting fur ng aso nakuha.,0.1667,0.8333,True,But it picked up a little bit of dog hair.
+hahais sayang yung order ko diko tuloy na gamit.,0.1429,0.8571,True,"Sigh, my order went to waste because I didn't get to use it."
+di kasi maayos pagkakabalot di katulad nung first order ko.,0.2857,0.7143,True,"The packaging wasn't done properly, unlike my first order."
+sobra palang nipis hindi katulad nung nasa picture ni seller.,0.2222,0.7778,True,"It's way too thin, unlike what was shown in the seller's picture."
+in less than 3days natanggap agad ang parcel.,0.1667,0.8333,True,The parcel arrived in less than 3 days.
+sana maging sana sa susunod maging maaus nmn.,0.1429,0.8571,True,I hope it'll be better next time.
+plsss po paki sigurado namn nang inorder customer nyo?,0.125,0.875,True,Please double-check what your customer ordered.
+ni hindi manlang nidoble ng bubble wrap nagtitipid ka ba,0.1667,0.8333,True,You didn't even double the bubble wrap. Are you trying to save money?
+pki ingatan nlng next salamat,0.2,0.8,True,"Please handle it more carefully next time, thanks."
+good pinahi nyo yung size kasi malaki sya .,0.125,0.875,True,Good thing you chose the size because it's big.
+di sya gaanong magstay sa lips kapag pinunasan.,0.1667,0.8333,True,It doesn't really stay on the lips when wiped.
+baak na agad yung likod nung akin.,0.1667,0.8333,True,The back of mine is already peeling.
+nangati legs ko sa shorts,0.3333,0.6667,True,My legs got itchy from the shorts.
+kesa nmn umaasa yung customer niyo..,0.1667,0.8333,True,Rather than letting your customer keep hoping...
+random disappointed kasi hindi nasunod yung color na order ko.,0.125,0.875,True,I'm just disappointed because they didn't send the color I ordered.
+complete orders pero hindi masunod ang kulay na gusto ko.,0.125,0.875,True,"The order is complete, but I didn't get the color I wanted."
+naka angat ung sa power button.,0.2,0.8,True,The power button is sticking out.
+natry ko na sa stuff toys at tuwang tuwa ako.,0.1667,0.8333,True,I've tried it on stuffed toys and I'm really happy with it.
+sobrang lapad din ng slippers.,0.25,0.75,True,The slippers are also very wide.
+ang laki nung sa garter area,0.2,0.8,True,The garter area is too big.
+pero maganda naman kaso not good for me nangangalay ako,0.1111,0.8889,True,"It's actually nice, but it's not for me because it makes me feel strained."
+"manipis lang kasi, sayang maganda pa naman sana..",0.1429,0.8571,True,It's just too thin; it's a shame because it actually looks great.
+or nakalimutan lng ilagay sa package?,0.25,0.75,True,Or did they just forget to include it in the package?
+sayang nmn po d ko siya magamit ngayun d kompleto,0.1667,0.8333,True,"What a waste, I can't use it right now because it's incomplete."
+"second, ang panget ng pagkakadikit nung sticker niya.",0.2857,0.7143,True,"Second, the sticker was applied poorly."
+sobrang hirap buksan para ma access yung battery.,0.1429,0.8571,True,It's really hard to open to access the battery.
+akala ko nung una sira na.,0.25,0.75,True,I thought it was broken at first.
+tumutunog nga lang yung isang side dun sa green.,0.125,0.875,True,One side of the green one just makes a noise.
+again for me lang di siya kaamoy ng cloud.,0.1667,0.8333,True,"Again, for me, it doesn't smell like Cloud."
+"maganda sya, sobrang elegant tignan sa paa.",0.1667,0.8333,True,It's beautiful and looks very elegant on the feet.
+di sya kaamoy ng ag cloud.,0.3333,0.6667,True,It doesn't smell like AG Cloud.
+ang daming leak nung dumating.,0.2,0.8,True,It arrived with a lot of leaks.
+maganda din tunog nya hindi sabog.,0.1667,0.8333,True,The sound is also good and not distorted.
+kaso sobrang nakakadisappoint yung white.,0.2,0.8,True,But the white one is so disappointing.
+8/10 ang dumi nung product and ang ingay niya.,0.125,0.875,True,8/10. The product was dirty and it's noisy.
+decent parang yung mga mumurahin lang na payong.,0.1429,0.8571,True,"It's decent, like those cheap umbrellas."
+nung 1st & 2nd ang,0.5,0.5,True,During the 1st & 2nd...
+hindi long lasting also hindi kaamoy ng cloud hehe,0.125,0.875,True,"It's not long-lasting, and it doesn't smell like Cloud, hehe."
+mabilis ko po siyang nakuha.,0.3333,0.6667,True,I received it quickly.
+sayang naman di pa maggmit ng baby ko,0.25,0.75,True,"What a waste, my baby can't use it yet."
+nalukot lang yung boxes used sa packaging.,0.1667,0.8333,True,Only the packaging boxes were crumpled.
+bakit ganun nag iba yungs scent.,0.1667,0.8333,True,Why did the scent change?
+tama nmn kso d nsunod request ko slamat nlng.,0.1429,0.8571,True,"It's fine, but my request wasn't followed. Thanks anyway."
+parang malambot sya.. tapos sobrang gaan.,0.1667,0.8333,True,It feels soft and it's really lightweight.
+"nag off kaagad xa ,kailangan i open ulit...",0.1667,0.8333,True,It turned off immediately; I had to turn it back on.
+kaso lang may parang tunog kung ilakad mo.,0.1429,0.8571,True,"The only thing is, it makes a sort of noise when you walk."
+parang yung may tubig na tunog.,0.2,0.8,True,It sounds like there's water in it.
+hindi siya masyado nakakakuha ng dumi.,0.2,0.8,True,It doesn't pick up much dirt.
+tumutunog din siya parang may sumisingaw kapag nag lalakad.,0.1111,0.8889,True,"It also makes a sound, like air is escaping, when walking."
+8/10 sobrang layo sa cloud naunang sakin .,0.2,0.8,True,"8/10, it's very different from the Cloud one I had before."
+wala akong maamoy na sweet or coconut scent.,0.1667,0.8333,True,I can't smell any sweet or coconut scent.
+pangalawang beses na nag order dito.,0.2,0.8,True,This is my second time ordering from here.
+nakakadismaya lang kasi may damage ung isang item.,0.125,0.875,True,It's just disappointing that one of the items is damaged.
+maganda sana at makapal pero nakakadismaya.,0.2,0.8,True,"It would've been nice and thick, but it's disappointing."
+size 32 ako pero ero hindi ka makahinga sa sikip.,0.1429,0.8571,True,"I'm a size 32, but it's so tight I can't even breathe."
+size 32 ako pero ero hindi ka makahinga sa sikip.,0.1429,0.8571,True,"I'm a size 32, but it's so tight I can't even breathe."
+ok na sana sobrang gusto ko yung item.,0.2,0.8,True,It would've been great because I really like the item.
+kaso mali kulay nung dalawang order.,0.1667,0.8333,True,But the two orders were the wrong color.
+sobrang pipi pa ng karton.,0.3333,0.6667,True,The box is really crushed.
+medyo malagkit nagleaked siya buti konti lang nabawas.,0.125,0.875,True,"It's a bit sticky and it leaked, but luckily only a small amount was lost."
+tapos iba yung ine-expect ko na design nung fake nails.,0.1111,0.8889,True,"Also, the design of the fake nails was different from what I expected."
+kaso sobrang bilis ma lowbat.,0.25,0.75,True,But the battery drains really fast.
+sayang excited pa nmn ako,0.25,0.75,True,"Too bad, I was actually excited."
+hindi nasunod ung kulay na dark color sa panty .,0.1429,0.8571,True,The dark color I ordered for the panties wasn't followed.
+siguradong my babakat na lipstick sa facemask mo.,0.25,0.75,True,Your lipstick will definitely leave a mark on your face mask.
+good ok naman sya nagustuhan ni partner kaso wrong color.,0.125,0.875,True,"It's good and my partner liked it, but it's the wrong color."
+matagal dumating pero ok yung pagkabalot,0.2,0.8,True,"It took a long time to arrive, but the packaging was okay."
+umm ang dali masira nung ano niya.,0.1429,0.8571,True,"Umm, that part of it broke so easily."
+nung nilagay ko yes effective nag pink yung lips ko.,0.125,0.875,True,"When I applied it, it was effective; my lips turned pink."
+magkaiba ng color compare dun sa 1st purchase ko.,0.2,0.8,True,The color is different compared to my first purchase.
+d ko na binalik kasi kelangan ko na gamitin.,0.25,0.75,True,I didn't return it because I needed to use it.
+natatanggal at dumidikit pag dinadampi.,0.25,0.75,True,It comes off and sticks back on when touched lightly.
+nasayangan lang ako sa pinambili ko.,0.25,0.75,True,I just feel like I wasted my money.
+blue ang natanggap q ei black ang order q..wrong color,0.125,0.875,True,"I received blue, but I ordered black. Wrong color."
+good goods ang item nakalimutan ko mag order ng oil,0.125,0.875,True,"The item is great, but I forgot to order the oil."
+sa susunod be honest sa details ng products nyo.,0.2,0.8,True,"Next time, be honest about your product details."
+may kahinaan ang sounds ng earphone.,0.2,0.8,True,The sound of the earphones is weak.
+good first time ko omorder dto...nagustuhan ko agad,0.1429,0.8571,True,"Good! It's my first time ordering here, and I liked it right away."
+10/10 thank you sender mag order sa susunod,0.1667,0.8333,True,"10/10, thank you seller! I'll order again next time."
+sa sobrang siksik sa pagkalagay sa parcel nagtubig siya.,0.1667,0.8333,True,It was packed so tightly in the parcel that it developed condensation.
+haha di ko inexpect na sobrang nipis pala nya.,0.1667,0.8333,True,"Haha, I didn't expect it to be this thin."
+ariana inorder ko katy perry dumating huhuhuhu,0.1667,0.8333,True,"I ordered Ariana, but I got Katy Perry instead huhuhuhu."
+pero anyway ang gaganda naman nung mga items,0.125,0.875,True,"But anyway, the items are really beautiful."
+then ung isa di maayos ung pagkakatahi.,0.1667,0.8333,True,And the other one has poor stitching.
+sana maayos yung ganto sayang maganda sana yung product eh,0.1111,0.8889,True,I hope this gets fixed; it's a shame because the product is actually great.
+ok parang old stock nung dumating sakin.,0.1667,0.8333,True,"It's okay, but it seemed like old stock when it arrived."
+sobrang nipis and maliit for extra large.,0.1429,0.8571,True,It's way too thin and small for an extra large.
+kaya lang mali yung color nung isa.,0.1429,0.8571,True,"The only thing is, one of them is the wrong color."
+"goods naman yung audio, pasensya lang talaga kailangan",0.125,0.875,True,"The audio is decent, but you really need some patience with it."
+kumpleto ang natanggap kong package.,0.2,0.8,True,The package I received is complete.
+may damage at sobrang nipis,0.25,0.75,True,It's damaged and very thin.
+not good sira yung side nung sa color black tanggal,0.1111,0.8889,True,"Not good, the side of the black one is broken and came off."
+mas maganda pa rn ang tunog ng lenovo lp5,0.2,0.8,True,The Lenovo LP5 still sounds better.
+kasi sobrang hina nya and ang pangit ng speaker.,0.125,0.875,True,Because it's way too weak and the speaker sounds terrible.
+not good nataanggal din ung sa side nia.,0.1429,0.8571,True,Not good; the side part also came off.
+"sa totoo lang, sobrang pangit!",0.25,0.75,True,"To be honest, it's really ugly!"
+ang liliit ng sizes .,0.3333,0.6667,True,The sizes are too small.
+kahit anong kuskos gawin mo ayaw matanggal.,0.1667,0.8333,True,"No matter how much you scrub, it won't come off."
+maganda naman po quality nung bottle ibang color ngalang dumating,0.1111,0.8889,True,"The quality of the bottle is good, but I received a different color."
+pangalawang order q na to..maganda sya.!,0.25,0.75,True,This is my second time ordering this.. it's great!
+thank you po affordable sya at nagustuhan ng partner ko.,0.1667,0.8333,True,Thank you! It's affordable and my partner liked it.
+kailangan mo mag add size po.,0.25,0.75,True,You need to size up.
+saks lang rin ayan check mo kulay sa photo,0.1429,0.8571,True,"That's also fine, just check the color in the photo."
+at isang cellphone stand ang natanggap ko.,0.2,0.8,True,And I received a cellphone stand.
+sobrang gusto ko yung tela.,0.25,0.75,True,I really love the fabric.
+super comfy niya kaya lang hindi maayos yung pagkakatahi.,0.1111,0.8889,True,"It's super comfy, but the stitching is poor."
+"nakailang spray na ako, bilis lang maalis ng amoy.",0.2857,0.7143,True,"I've sprayed it several times, but the scent fades quickly."
+pero if sa damit mejo naamoy din.,0.2,0.8,True,But you can still smell it a bit on the clothes.
+"okay sana yung item kaso yung kulay, hindi nasunod.",0.1111,0.8889,True,"The item would've been okay, but the color was wrong."
+iba yung natanggap ko kaysa sa color ng nasa picture.,0.1429,0.8571,True,What I received is a different color than the one in the picture.
+star kasi walang butery at di nakakakuha nang buhok,0.1429,0.8571,True,One star because it has no battery and doesn't pick up hair.
+"napaka arte pa naman ng pagbibigyan ko, mukang hindi magugustuhan.",0.1429,0.8571,True,The person I'm giving this to is so picky; it looks like they won't like it.
+okay naman po yung item nung dumating .,0.1667,0.8333,True,The item was fine when it arrived.
+kagaya nung nabasa ko sa ibang reviews .,0.2,0.8,True,Just like what I read in other reviews.
+"we order black maam/sir, why you deliver pink????",0.125,0.875,True,"We ordered black, so why did you deliver pink?"
+sasusunod paki ayos naman po.,0.25,0.75,True,Please fix it next time.
+buti walang mga basag o damage nung dumating,0.1429,0.8571,True,"Luckily, it arrived without any cracks or damage."
+sira pa na dumating sa akin nuremedyohan nlng para mapakinabangan.,0.1429,0.8571,True,"It arrived broken, so I just fixed it myself to make it usable."
+pero nung ginamit kona .,0.25,0.75,True,But when I used it...
+ok sya....magagamit ko talaga kaso nausok kapag matagal na salangan.,0.125,0.875,True,"It's okay... it's actually useful, but it starts to smoke if it's left on the heat for too long."
+sobrang nipis nya for me.,0.25,0.75,True,It's way too thin for me.
+sayang pero siguro oks naman sa iba sakin lang hindi.,0.1111,0.8889,True,"Too bad, but it's probably fine for others; it just wasn't for me."
+ito nakuha sa room ko after 45mins of cleaning.,0.2,0.8,True,This is what I got from my room after 45 minutes of cleaning.
+lukot lukot lang yung box.,0.4,0.6,True,The box was just crumpled.
+sayang damage yung phone holder but anyways okay nadin,0.1111,0.8889,True,"Too bad the phone holder is damaged, but it's still okay."
+ganda nagustuhan ko complete item salamat,0.2,0.8,True,"It's beautiful! I love it. The item is complete, thank you."
+malakas yung tunog pero mahina lang ang hangin.,0.125,0.875,True,"The sound is loud, but the airflow is weak."
+not recommended kasi sobrang hina,0.2,0.8,True,Not recommended because it's too weak.
+need ipahinga ng 20-30 minutes.,0.3333,0.6667,True,Let it rest for 20-30 minutes.
+(nagbago po yung tunog at di nakahigop),0.25,0.75,True,(the sound changed and it stopped suctioning)
+yun lang di ko nagustuhan irresponsive si seller.,0.2,0.8,True,The only thing I didn't like was that the seller was unresponsive.
+maluwang sya and clear parin sa outdoor.,0.1667,0.8333,True,It's loose and still clear outdoors.
+kasi prang walang nakukuhang alikabok.,0.4,0.6,True,Because it doesn't seem to be picking up any dust.
+pero nasobrahan ko masyado ata pag spray.,0.1667,0.8333,True,But I think I overdid it with the spray.
+buti nalang pag try ko ulit paandarin gumana sya.,0.125,0.875,True,"Luckily, it worked when I tried starting it again."
+normal po ba na mag amoy sunog to?,0.25,0.75,True,Is it normal for this to smell burnt?
+ok sana ung quality... at nagustuhan q ung product.,0.1667,0.8333,True,"The quality is okay, and I like the product."
+nilagyan ko n lng ng tape para d masayang,0.2,0.8,True,I just put some tape on it so it wouldn't go to waste.
+"lightweight, standard packaging lang kaya nasira sya.",0.1429,0.8571,True,"It's lightweight, but it got damaged because it only had standard packaging."
+sayang lang kasi di makapit,0.25,0.75,True,It's a waste because it doesn't stick.
+add size sa ibang gusto omorder nyan.,0.1667,0.8333,True,Add the size for others who want to order this.
+maiksi nga lng.. di pwe0e sa matatangkad.,0.25,0.75,True,It's just a bit short... not suitable for tall people.
+natangal agad yung switch button pero maganda sana,0.125,0.875,True,"The switch button came off immediately, but it's actually quite nice."
+good (ice silk) so ganyan na pala kulay ng violet?,0.1429,0.8571,True,Good (ice silk). So that's what the violet color looks like?
+"windproof, sunproof nasunog yung parcel.",0.2,0.8,True,"Windproof and sunproof, but the package got burned."
+nakakalungkot lang kasi mousepad yung binigay parehas pa yung dalawa.,0.1111,0.8889,True,"It's just disappointing because they sent mousepads, and both are the same."
+"nice quality, pero d nasunod mga design na gusto ko",0.1429,0.8571,True,"Nice quality, but they didn't follow the designs I wanted."
+super disappointed lang ang anak ko at sayang ang pera!,0.125,0.875,True,"My child is super disappointed, and it was a waste of money!"
+old stocks... parang ukay2 sobrang lukot .,0.4,0.6,True,"Old stock... it's so wrinkled, it looks like it came from a thrift store."
+nagbigay ng discount seller pero di ko pa natatanggap.,0.2,0.8,True,"The seller gave a discount, but I haven't received it yet."
+pero sana maayos na product sa susunod.,0.2,0.8,True,But I hope the product is better next time.
+maliliit din ang sizes kaya masikip.,0.1667,0.8333,True,"The sizes run small, so it's tight."
+para saan yang sa likud ?,0.25,0.75,True,What is that part at the back for?
+ok naman sabi water proof hindi nmn nahuhulaan,0.1429,0.8571,True,"It's okay; it said it's waterproof, and it's not leaking."
+"pag gusto nyo ng mabilisang shipment, wag dito.",0.1429,0.8571,True,"If you want fast shipping, don't order from here."
+same color pa rin ang natanggap ko na light pink.,0.1429,0.8571,True,"I still received the same color, light pink."
+sana gumamit kayo ng tape na madaling matanggal.,0.1667,0.8333,True,I hope you use tape that's easy to remove.
+6/10 ang ganda ng kulay nagustuhan ko talaga.,0.2,0.8,True,6/10. The color is beautiful; I really liked it.
+unresponsive seller din kaya nganga.,0.2,0.8,True,"The seller is also unresponsive, so I'm just left hanging."
+akala ko naman maraming holes like nung pic.,0.1429,0.8571,True,"I thought it had a lot of holes, like in the picture."
+kasi kailangan pa ng universal adaptor akala ko hindi na.,0.1667,0.8333,True,Because it still needs a universal adapter; I thought it didn't.
+"sira ung packaging pagkabukas ko, prang binuksan talaga.",0.1429,0.8571,True,The packaging was damaged when I opened it; it looks like it had already been opened.
+ung usb connector nasira agad isang gamitan palang.,0.125,0.875,True,The USB connector broke immediately after just one use.
+mdj disappointed ako kasi sobrang laki ng mga mdyas.,0.125,0.875,True,I'm a bit disappointed because the socks are too big.
+di mo pa nadidikit lukot na.,0.5,0.5,True,It's already wrinkled before you even put it on.
+basang basa pagkaopen ko.. sayang lang.,0.2,0.8,True,It was soaking wet when I opened it... what a waste.
+ok nung una.. pero madaling masira ung on off button.,0.125,0.875,True,"It was okay at first, but the on-off button broke easily."
+para naman di masayang mga bayad namin.,0.1667,0.8333,True,So that our money doesn't go to waste.
+dapat xl kinuha ko kasi ang m parang s lang.,0.1667,0.8333,True,I should have gotten the XL because the medium feels like a small.
+cheap na masyado kung panlakad.,0.25,0.75,True,It looks too cheap to wear for going out.
+yun una kong napansin nung pagopen ko ng parcel.,0.1429,0.8571,True,That was the first thing I noticed when I opened the package.
+thank you seller nagustuhan ng pamangkin ko,0.2,0.8,True,"Thank you, seller! My niece/nephew liked it."
+nasira na kasi yung dati kaya umorder ako ulit.,0.125,0.875,True,"My old one broke, so I ordered another one."
+"ung tali sa unahan, display, hndi naadjust.",0.1667,0.8333,True,The front strap is just for show; it's not adjustable.
+same size inorder ko pero magkaiba dumating.,0.1667,0.8333,True,"I ordered the same size, but they arrived in different sizes."
+sana wag samantalahin ang tao kpg walang alam.,0.125,0.875,True,I hope people aren't taken advantage of when they don't know any better.
+presyuhan nyo ng sobra dhl,0.5,0.5,True,You've overpriced it.
+may gasgas yung lens and medyo malabo huhu sayang.,0.1111,0.8889,True,The lens has some scratches and it's a bit blurry. Such a waste.
+super higpit din nung clip pag kinabit,0.1429,0.8571,True,The clip is also really tight once attached.
+magkaiba ng brand yun naipadala kaya magkaiba din.,0.2857,0.7143,True,"A different brand was sent, so it's different too."
+nasunod naman yun kulay na order.,0.2,0.8,True,The color I ordered is correct.
+"pero habang natagal, nakukuha ko naman ang amoy.",0.1429,0.8571,True,"But over time, I could smell it."
+yung sa ring light may nasira din na parts.,0.1429,0.8571,True,Some parts of the ring light were also broken.
+may isang sira.. sayang lugi.,0.2,0.8,True,"One is broken.. what a waste, I feel ripped off."
+oks namn nung una akong bumili pero ngayon.,0.125,0.875,True,"It was okay when I first bought it, but now..."
+i mean nakabalot n nung nagsend ng picture.,0.2,0.8,True,"I mean, it was already wrapped when they sent the picture."
+hindi na kasya sakin yung ganto kaliit huhuhu.,0.1429,0.8571,True,This is too small for me now huhuhu.
+hindi na kasya sakin yung ganto kaliit huhuhu.,0.1429,0.8571,True,This size doesn't fit me anymore huhuhu.
+sayang at maganda pa naman,0.3333,0.6667,True,It's a shame because it's actually quite nice.
+katagalan parang lulubog ung sa middle part.,0.1667,0.8333,True,"Over time, the middle part seems to be sinking."
+ahhahaha kahit sobrang ingat mo gumamit.,0.2,0.8,True,"Hahaha, even if you're super careful using it."
+may scratch at maliliit na yupi,0.25,0.75,True,There are scratches and small dents.
+pero nung na video ok naman na.,0.25,0.75,True,But it was fine in the video.
+isang item lang nakuha ko pero thank yo...,0.1667,0.8333,True,"I only received one item, but thank you..."
+maganda po pero sobrang liit ng sizing.,0.2,0.8,True,"It's nice, but the sizing is way too small."
+buti mura lang di nakakapanghinayang masyado,0.2,0.8,True,"Luckily it was cheap, so it doesn't feel like too much of a waste."
+wala syang lagayan ng battery and mabilis malowbat.,0.1429,0.8571,True,It doesn't have a battery compartment and it drains quickly.
+mahirap siyang i-push pabalik hanggang mag close.,0.1429,0.8571,True,It's hard to push it back until it closes.
+kailangan mo pa siyang ayosin bago magamit.,0.2,0.8,True,You still need to fix it before it can be used.
+azar kita naman siguro pinagkaiba diba,0.1667,0.8333,True,"I'm hoping the difference is visible, right?"
+iba lang color nung 1. mabilis din ang delivery.,0.125,0.875,True,Only one of them has a different color. Delivery was also fast.
+akala ko nong una hindi siya kumukuha.,0.1667,0.8333,True,"At first, I thought it wasn't picking up."
+box walang bubble wrap at yupi nung dumating.,0.1429,0.8571,True,The box arrived dented and had no bubble wrap.
+sad lang dahil ung isa medyo may umangat na part.,0.1111,0.8889,True,It's just disappointing that one of them has a slightly raised part.
+soft maganda siya para sa kanyang presyo.,0.1667,0.8333,True,It's soft and good for the price.
+salip na sobra sana naging bitinganda na sana ng,0.1667,0.8333,True,Too much overlap; it would have been beautiful if it were a bit shorter.
+para yata ito sa round na patungan.,0.2,0.8,True,I think this is for a round base.
+baka sa ssunod di na kmi umorder.,0.25,0.75,True,We might not order again next time.
+sakto lang maliit sobra but thank u,0.1667,0.8333,True,"It's just way too small, but thank you."
+sana sa sunod tamang kulay na ang ipapadala hyst.,0.1429,0.8571,True,I hope they send the right color next time. *Sigh.*
+too small 40/40 na nga lang anliit pa,0.2,0.8,True,"Too small. Even though it's a 40/40, it's still too small."
+pero kung ako tatanungin mag isip muna bago bumili nito.,0.1,0.9,True,"But if you ask me, think twice before buying this."
+mali lang ung size nung boots.,0.1667,0.8333,True,The boots were just the wrong size.
+sana talaga magtagal para hindi nakakapanghinayang.,0.1667,0.8333,True,I really hope this lasts so it's not a waste.
+"layo sa ag nung scent,hays",0.25,0.75,True,"The scent is far from the original, sigh."
+dapat labeled as fragile para ingatan ng courier.,0.1667,0.8333,True,It should be labeled as fragile so the courier handles it with care.
+"sayang po ksi binayad, that's why.",0.2,0.8,True,"It's a waste of money, that's why."
+magkaiba rin sila ng tela.,0.25,0.75,True,Their fabrics are also different.
+"tapos si kuyang nagdeliver, maattitude.",0.25,0.75,True,And then the delivery guy had an attitude.
+pag nakuha mo yong pulso.,0.25,0.75,True,Once you get the hang of it.
+buti nalang nadiskartihan ko pa ... salamat po,0.25,0.75,True,"Luckily, I was still able to figure it out... thank you."
+kaso sayang kase need ko pa bumili ng cord.,0.1667,0.8333,True,Too bad I still need to buy a cord.
+"then, ang hirap pa i-apply nung glue.",0.1667,0.8333,True,"And then, the glue was also hard to apply."
+"pagka-open ko nung parcel, almost crushed na yung box.",0.125,0.875,True,"When I opened the parcel, the box was almost crushed."
+times i have to retouch it since natatanggal agad,0.1667,0.8333,True,I have to keep retouching it because it comes off quickly.
+puro gasgas yung lagayan kala mo di bago eh hays,0.1429,0.8571,True,The case is all scratched up; you'd think it wasn't even new. *Sigh.*
+kasi hanggang level 3 lang din yung lakas ng hangin.,0.125,0.875,True,Because the air flow only goes up to level 3.
+"sobrang tagal ng delivery, more than 10 days.",0.1667,0.8333,True,"The delivery took way too long, more than 10 days."
+high quality sobrang ganda nagustuhan po ng kapated ko,0.3333,0.6667,True,High quality and very beautiful; my sibling really liked it.
+sana po magawan ng paraan.,0.3333,0.6667,True,I hope something can be done about this.
+halatang mumurahin sya pero it's okay for it's price.,0.1429,0.8571,True,"It looks cheap, but it's okay for the price."
+maganda and sobrang sulit thanks to the seller,0.1429,0.8571,True,"It's nice and really worth it, thanks to the seller."
+sobrang thankful lang na naka bubble wrap siya.,0.1429,0.8571,True,I'm just really thankful that it was bubble wrapped.
+nasira yung cloth dumikit lang sa tape.,0.1667,0.8333,True,The fabric got ruined just by sticking to the tape.
+10/10 sobrang ganda at affordable .,0.3333,0.6667,True,"10/10, it's really beautiful and affordable."
+sobrang ganda very affordable for its price!,0.1429,0.8571,True,It's so beautiful and very affordable for the price!
+thank you much.nasira yung iba..manipis,0.1429,0.8571,True,Thank you very much. Some of them were broken... they're thin.
+"ang ganda rin ng lagayan, kulay pink hehe.",0.1429,0.8571,True,"The packaging is also really nice, it's pink hehe."
+very useful tlga to sa pagkakabit ng wallpaper,0.2,0.8,True,This is really useful for putting up wallpaper.
+ang cute ang lakas nung fan niya super like it,0.1111,0.8889,True,It's so cute and the fan is really powerful. I love it!
+"might buy again soon, kapag nasira ko na siguro to.",0.1429,0.8571,True,"Might buy again soon, probably once I've broken this."
+"order ako ulit sa susunod, thank you",0.1667,0.8333,True,"I'll order again next time, thank you."
+unique nakakadagdag ganda ng ambiance .,0.25,0.75,True,It's unique and enhances the ambiance.
+"nung na try ko, malamig yung buga ng hangin.",0.1667,0.8333,True,"When I tried it, the air coming out was cold."
+halatang mumurahin talanga physically and sobrang gaan.,0.4286,0.5714,True,It looks really cheap and is way too light.
+"when i tried it, nakakuha talaga siya.",0.2,0.8,True,"When I tried it, it really captured it."
+got this for 32 pesos nung 7.7 late rate.,0.1429,0.8571,True,I got this for 32 pesos during the 7.7 late rate.
+picture and video not related nakuha na kasi nung nagpabili.,0.2222,0.7778,True,The photos and videos aren't related because the person who asked me to buy it already received the item.
+sana paa dinamihan ko order.,0.25,0.75,True,I wish I had ordered more.
+order ulit kmi sa susunod,0.25,0.75,True,We'll order again next time.
+super legut at hindi ka manghihinayang sa pagbili.,0.2,0.8,True,It's super legit and you won't regret buying it.
+nakakahuha nman ng mga alikabok.. loved it.,0.4,0.6,True,It really picks up dust.. loved it.
+maganda naman siya kaso di lang nasunod yung color.,0.125,0.875,True,
+walang damages nung nakarating sakin.,0.2,0.8,True,It arrived without any damages.
+ganda din ng pagkabalot walang sira kuddos seller,0.1429,0.8571,True,The packaging was also great and there was no damage. Kudos to the seller!
+good natanggap ko na rin sa wakas 'yung order ko.,0.1667,0.8333,True,"Great, I finally received my order."
+dala namin to kahit saan kami magpunta,0.1667,0.8333,True,We bring this wherever we go.
+waterproof eyeliner sobrang tagal mabura.,0.2,0.8,True,This waterproof eyeliner lasts a really long time.
+thank u. maganda lahat ng nakuha love.,0.2,0.8,True,"Thank you. Everything I got is lovely, love."
+thank u. maganda lahat ng nakuha love.,0.2,0.8,True,"Thank you. Everything I got is lovely, love."
+thank u. maganda lahat ng nakuha love.,0.2,0.8,True,"Thank you. Everything I got is beautiful, love."
+hindi rin siya sobrang manipis nor makapal.,0.1429,0.8571,True,It's not too thin or too thick.
+i tried and may nakuha talagang mga tiny particles.,0.125,0.875,True,"I tried it, and it really picked up some tiny particles."
+maganda po yung item na nakuha ko.,0.25,0.75,True,The item I received is nice.
+nakailang order na ki super sulit everytime.,0.2,0.8,True,I've ordered multiple times and it's always worth it.
+manganda ang quality ng mga sandals and slipper po.,0.1429,0.8571,True,The quality of the sandals and slippers is great.
+"thank you po, nagustuhan ng sister ko",0.25,0.75,True,"Thank you, my sister liked it."
+"nasira tuloy yung foam, nayupi.",0.2,0.8,True,The foam ended up getting damaged; it got dented.
+"so nice sobrang ganda, at maganda ang service na supplier.",0.1429,0.8571,True,"It's so nice and beautiful, and the supplier's service is great."
+finally i got my dream shoes huhuhuhu.,0.2,0.8,True,"I finally got my dream shoes, I'm crying!"
+sobrang ganda at very comfy sooton.,0.2,0.8,True,It's really beautiful and very comfortable to wear.
+"very accommodating seller, nagustuhan ng anak ko!",0.2,0.8,True,"Very accommodating seller, my child loved it!"
+ang ganda and nakaka kuha tlga ng particles.,0.1429,0.8571,True,It's beautiful and really picks up particles.
+maraming dumi nakuha sa carpets namin!,0.2,0.8,True,It picked up a lot of dirt from our carpets!
+sobrang mura na nya promise since sale ko nabili.,0.1429,0.8571,True,I promise it was so cheap since I bought it on sale.
+but okay sya and sobrang laki.,0.1667,0.8333,True,But it's okay and it's really big.
+"okay siya, sana tumagal sa'kin haha nagustuhan ng ate kooo.",0.1111,0.8889,True,"It's good; I hope it lasts. Haha, my sister liked it."
+"black super nagustuhan ko sys, malambot sya sa paa!!",0.1429,0.8571,True,"I really love the black ones, sis, they're so soft on the feet!!"
+kailangan naka cycling kung susuotin sa labas ng bahay.,0.1429,0.8571,True,You need to wear bike shorts if you're wearing this outside.
+nagustuhan naman ng nagpa order sakin.,0.2,0.8,True,The person who asked me to order it liked it.
+"nakuha ko na... maganda siya, kompleto at nagana.",0.2,0.8,True,"I've received it... it's nice, complete, and working."
+sobrang ganda kahit na plastic/rubber lang sya.,0.1429,0.8571,True,"It looks really great, even though it's just plastic/rubber."
+sobrang ganda ng packaging and ng item.,0.2,0.8,True,The packaging and the item are both beautiful.
+well packaged naman siya nung dumating.,0.1667,0.8333,True,It was well-packaged when it arrived.
+maganda nabili ko siya nung sale.,0.2,0.8,True,It's nice; I bought it during the sale.
+thank you seller..maganda po ung item..nagustuhan ko po...till next time..,0.1,0.9,True,"Thank you, seller! The item is great; I really like it. Until next time!"
+annnnnggggggggggggg ppppaaaaaaaaannnnnnnnggggggeeeeetttttt nnnooooonnngggg paaaggggkkkkaaaakkkkaaaa ppprrriiiinnnntttt,0.2,0.8,True,The printing is so ugly!
+mganda nmn at super nsatisfied sa pagkadlivered skin.,0.1667,0.8333,True,It's nice and I'm super satisfied with how it was delivered to me.
+safe nmn dhil ibinalot nmn ng bonggang bongga.,0.1429,0.8571,True,It arrived safe because it was wrapped really well.
+sobrang ganda niya at gumagana talaga.,0.2,0.8,True,It's really beautiful and it actually works.
+ang bilis ng shipping and tuwang tuwa ang kapatid ko.,0.125,0.875,True,"Shipping was fast, and my sibling is thrilled."
+thank you kim taehyung park jimin jeon jungkook kim,0.1111,0.8889,True,thank you kim taehyung park jimin jeon jungkook kim
+maganda quality un natanggap ko.,0.3333,0.6667,True,The quality of the one I received is good.
+"mabilis lang dumating, 3 days lang ata natanggap ko na.",0.1429,0.8571,True,It arrived quickly; I think I received it in just 3 days.
+"sorry sa vid dko na nakuhanan, sulit sa price nyaa.",0.1429,0.8571,True,"Sorry I didn't get to take a video, but it's worth the price."
+good fit nagustuhan ko ung comfort habang suot ko xa.,0.1429,0.8571,True,It's a good fit; I liked the comfort while wearing it.
+maganda sobrang ganda at unique siya bili uli ako,0.125,0.875,True,"It's beautiful, really beautiful and unique. I'll buy it again."
+pag nagustuhan ni jowa order kami ulet next time.,0.125,0.875,True,"If my partner likes it, we'll order again next time."
+nasira kasi agad for less than a month na nagagamit.,0.125,0.875,True,It broke after less than a month of use.
+pangalawang order ko n to.,0.5,0.5,True,This is my second order.
+sobrang laki at sobrang ganda thank you seller,0.2857,0.7143,True,"It's so big and beautiful, thank you seller!"
+"good quality, nkakahigop nmn ng alikabok at mga buhok",0.1429,0.8571,True,"Good quality, it actually sucks up dust and hair."
+100% thank you seller sobrang ganda talaga,0.1667,0.8333,True,"100% satisfied! Thank you, seller. It's really beautiful."
+salamat din sa rider na iningatan ung parcel.,0.1667,0.8333,True,Thanks also to the rider for handling the package with care.
+good thankyou seller..matibay sya..at ngustuhan ko ung color thankyou,0.1111,0.8889,True,"Great, thank you seller! It's sturdy, and I love the color. Thank you!"
+nagustuhan din ng father in law ko,0.25,0.75,True,My father-in-law liked it too.
+"maganda siya nagustuhan ko,salamat seller,god bless po.",0.1429,0.8571,True,"It's beautiful, I like it. Thank you, seller! God bless."
+nakuha ko na po order ko.,0.5,0.5,True,I've received my order.
+"sobrang ganda, sobrang nagustohan ko yung inorder ko.",0.3333,0.6667,True,It's so beautiful; I really love what I ordered.
+pangalawang beses ko na to bumili sa shop nato.,0.2,0.8,True,This is my second time buying from this shop.
+thank u its so nice tatangkad nako nito kuntu hehehe,0.125,0.875,True,"Thank you, it's so nice! I'll get a bit taller with this, hehehe."
+andami pala alikabok kahit new bedding pa.,0.1667,0.8333,True,"There's actually so much dust, even though the bedding is new."
+super liliit pero carry lang.,0.2,0.8,True,"They're super tiny, but it's still manageable."
+bibili uli ako sa susunod hehe.,0.2,0.8,True,I'll buy again next time hehe.
+nagustuhan namin para sa anak namin,0.2,0.8,True,We liked it for our child.
+nagustuhan din ng mga pinag bigyan ko.,0.2,0.8,True,The people I gave it to liked it too.
+malambot sa paa hindi sya nakakailang suotin.,0.1667,0.8333,True,It's soft on the feet and comfortable to wear.
+kailangan ko lang habaan review para sa coins.,0.1667,0.8333,True,I just need to make my review longer to get the coins.
+tas worth it huhuhu ang ganda,0.2,0.8,True,"And it's so worth it, it's beautiful!"
+i just noticed na parang amoy sunog habang gnagamit sya.,0.125,0.875,True,I just noticed that it smells like something is burning while using it.
+yung ibang shorts medyo maalit sa size ko .,0.1667,0.8333,True,Some of the shorts are a bit too small for my size.
+"medium size ako pero small kinuha ko, buti nlng.",0.125,0.875,True,"I'm usually a medium, but I got a small, and it's a good thing I did."
+"maganda ang quality at ang tela,nagustuhan ng asawa ko",0.1429,0.8571,True,The quality and fabric are great; my spouse liked it.
+nung una nalungkot ako kase sira yung box.,0.25,0.75,True,"At first, I was sad because the box was damaged."
+saktuhan lang maganda tsaka kasing laki lang sya ng phone.,0.1111,0.8889,True,"It's just the right size, looks great, and it's about the same size as the phone."
+nagustuhan dn sya ng ate ko ang sarap sa paa.,0.1667,0.8333,True,My sister liked it too; it feels great on the feet.
+maayos naman siyang dumating at sakto lang nung sinukat ko.,0.125,0.875,True,It arrived in good condition and fits just right.
+nakukulangan lang ako sa bass.,0.25,0.75,True,I just find the bass a bit lacking.
+lakas mga shala nung slippers love it so much,0.1429,0.8571,True,"These slippers look so fancy, I love them so much."
+kahit na sa malayo ka maaamoy ka nila hahahahah,0.2,0.8,True,They can smell you even from a distance hahahahah
+maganda ung tela nung jogging pants.,0.1667,0.8333,True,The fabric of the jogging pants is nice.
+sobrang ganda uulit ulit thank you so much,0.1429,0.8571,True,It's so beautiful! I'll definitely order again. Thank you so much!
+"although, matagal naman matanggal and smudge proof sila.",0.125,0.875,True,"Although, they're long-lasting and smudge-proof."
+sana sa susunod wala na.,0.3333,0.6667,True,I hope it's gone next time.
+good quality ang ganda at verry nice din ng tunog,0.125,0.875,True,"Good quality, it looks great, and the sound is also very nice."
+matt naman ang sunod ko bilhin,0.2,0.8,True,I'll buy the matte one next.
+wala akong masabi sobrang ganda ng kulay at quality,0.1429,0.8571,True,"I'm speechless, the color and quality are amazing."
+nagustuhan ng mga pinagbigyan .,0.3333,0.6667,True,The people I gave it to liked it.
+ang gandaa nya kayo naangat sya pag nataaas kamayy,0.2222,0.7778,True,It's so beautiful; it lifts up when you raise your hands.
+sobrang ganda makapal ang tela hnd mainit.,0.1429,0.8571,True,It's really beautiful; the fabric is thick but not hot.
+correct colors din natanggap ko.,0.25,0.75,True,I also received the correct colors.
+correct sizing and sobrang gaan lang.,0.1667,0.8333,True,True to size and very lightweight.
+nasira kasi kaagad ung 1 kong binili.,0.1667,0.8333,True,One I bought broke right away.
+"malambot , sobrang comfy sa paa .",0.25,0.75,True,Soft and super comfy on the feet.
+2nd order ko na and sobrang bait ni seller.,0.2,0.8,True,"This is my second order, and the seller is so nice."
+good condition lahat di ko lang napicturaaan,0.2,0.8,True,Everything is in good condition; I just didn't get to take photos.
+fullcharge din sya nung ginamit ko.,0.2,0.8,True,It was also fully charged when I used it.
+nagustuhan ng mother ko sana lang tumagal yung phone.,0.1429,0.8571,True,My mom liked it; I just hope the phone lasts.
+"maganda po, nagustuhan ng pinsan ko.",0.3333,0.6667,True,It's nice; my cousin liked it.
+useful na pamunas para sa mg furbabies ko.,0.25,0.75,True,Useful wipes for my furbabies.
+di rin madali matuyo sa lagayan.,0.25,0.75,True,It doesn't dry easily in the container either.
+very good ang ganda ng shoes sobra .,0.1667,0.8333,True,"Very good, the shoes are so beautiful."
+"sobra, happy ko sa tankless water heater na ito.",0.1667,0.8333,True,I'm so happy with this tankless water heater.
+pahingahin kapag sobrang init na talaga.,0.4,0.6,True,Let it rest when it gets really too hot.
+and super ganda ng tunog niya!,0.2,0.8,True,And it sounds amazing!
+pero bakit parang di mo green tulad nung sa picture?,0.1429,0.8571,True,But why doesn't it look as green as the one in the picture?
+akala ko kase ung pagkabrown nya ay light.,0.1667,0.8333,True,I thought it was a light shade of brown.
+nasunod lahat ng gusto kong kulay.god bless po,0.1429,0.8571,True,They followed all the colors I wanted. God bless!
+sobrang daming alikabok as in.,0.6667,0.3333,True,"It's so dusty, seriously."
+kadiri ang higaan namin ganun pla kadami ng dumi.,0.125,0.875,True,Our bed is disgusting; it turns out there was so much dirt.
+paglalakihan na niya.. i love this shoes until next time.,0.125,0.875,True,"They'll outgrow these soon... I love these shoes, until next time."
+hehe black at mataas siya.,0.25,0.75,True,"Hehe, it's black and tall."
+gandara ng mga nakuha kes!,0.25,0.75,True,"The things I got are so pretty, Kes!"
+mataas heels pero damn angganda,0.2,0.8,True,"The heels are high, but damn, they're gorgeous."
+mabango thank you angganda sobra,0.2,0.8,True,"It smells great, thank you! It's so beautiful."
+parang hindi cya mumurahin langg.,0.2,0.8,True,It doesn't look cheap.
+much better na walang underwire para hindi tumutusok.,0.1429,0.8571,True,It's much better without an underwire so it doesn't poke.
+medyo matingkad ung black tas may amoy sila.,0.125,0.875,True,"The black is a bit too intense, and they have a smell."
+size 37 ako sobrang sakto lng nya as in.,0.1667,0.8333,True,I'm a size 37 and it fits perfectly.
+sobrang satisfied ako sa item.,0.25,0.75,True,I'm very satisfied with the item.
+"ok siya, kaso yung packaging sira sira nung dumating.",0.125,0.875,True,"It's okay, but the packaging was damaged when it arrived."
+gumagana ang lights at complete yung pangkabit.,0.1667,0.8333,True,The lights work and all the mounting hardware is included.
+sobrang ganda po nagustohan ng baby ko.. thanks po.,0.2,0.8,True,"It's so beautiful, my baby loved it.. thank you."
+not try yet sobrang ganda.,0.2,0.8,True,"I haven't tried it yet, but it looks great."
+pero sana lang mag tagal at di ganon mabilis umangat.,0.125,0.875,True,I just hope it lasts and doesn't peel up too quickly.
+actually pangalawang order ko na.,0.3333,0.6667,True,"Actually, this is my second order."
+good maganda naman sana matagal matanggal.,0.1667,0.8333,True,"It's good and looks nice, but it takes a long time to remove."
+almost a week nung nadeliver pero keri lang din.,0.125,0.875,True,"It took almost a week to be delivered, but it's fine."
+thank you so much.. nagustuhan nmin ng anak ko.,0.1667,0.8333,True,Thank you so much. My child and I liked it.
+long lasting sobrang bango amoy mayaman!!!,0.1667,0.8333,True,Long-lasting and smells so good! It smells expensive!!!
+oorder ulit ako sa susunod.,0.25,0.75,True,I'll order again next time.
+and it works well walang damage nung dumating.,0.1429,0.8571,True,And it works well and arrived without any damage.
+good ang ganda po ng slippers nagustuhan ko .,0.2,0.8,True,"Great, the slippers are beautiful; I really like them."
+maayos naman yung parcel nung dumating.,0.1667,0.8333,True,The package arrived in good condition.
+pwede rin siya madala kahit saan kasi maliit lang din.,0.1,0.9,True,It's also easy to bring anywhere because it's small.
+sobrang laking tulong para sa project ko sa school.,0.1667,0.8333,True,This was a huge help for my school project.
+as in sobra sobrang bango nya besh .,0.4,0.6,True,"It smells seriously amazing, bestie."
+sobrang presko lang kasi nya sa pakiramdam.,0.1667,0.8333,True,It just feels so fresh.
+maayos ang pagkakabalot at walang damage.,0.2,0.8,True,The packaging was good and there was no damage.
+thanks po pangalawang order kona to .,0.25,0.75,True,"Thank you, this is my second order."
+"100% ganda ng quality sobrang ganda, nagustuhan ko sya.",0.3333,0.6667,True,"The quality is 100% great, it's so beautiful, I really like it."
+hindi nasunod ang color na gusto ko.,0.2,0.8,True,I didn't get the color I wanted.
+"nagustuhan ng mama ko, thank you po",0.25,0.75,True,"My mom liked it, thank you."
+nice nice na ng room naminvery maaliwalas.,0.2,0.8,True,Our room looks really nice now; it's very bright and airy.
+nagustuhan ng mother in law ko.,0.3333,0.6667,True,My mother-in-law liked it.
+sana magustuhan po nang mother ng pagreregaluhan ko.,0.4,0.6,True,I hope the mother of the person I'm giving this to likes it.
+2 size larger ang kinuha ko .,0.25,0.75,True,I got two sizes larger.
+magabda din pagkakabalot nila.. safe yung parcel.,0.1429,0.8571,True,The packaging was also great; the parcel arrived safely.
+"super sulit nung binayad ko, magagamit ko sya pang matagalan.",0.125,0.875,True,It was totally worth what I paid; I'll be able to use it for a long time.
+matibay.. 200lbs ang timbang ko.. kayang kaya.,0.2,0.8,True,It's sturdy. I weigh 200 lbs and it can easily handle it.
+laking plus din nung side pockets.,0.1667,0.8333,True,The side pockets are also a big plus.
+sobrang bilis ng transpo kahit bagyuhan ko inorder.,0.3333,0.6667,True,Shipping was super fast even though I ordered during a typhoon.
+bet na bet ko yung kulay at taas niya.,0.1667,0.8333,True,I really love the color and the height.
+maikli yung strap and masyadong magkadikit yung dalawang strap.,0.1111,0.8889,True,"The strap is short, and the two straps are too close together."
+nice one complete cya... sunod ulit,0.1667,0.8333,True,"Nice one, it's complete. I'll order again next time."
+hindi nasira yung item kasi maayos sya nakabalot.,0.125,0.875,True,The item wasn't damaged because it was wrapped well.
+mystery pouch recieved.. sobrang lapad.,0.2,0.8,True,Mystery pouch received... it's really wide.
+8 sobrang mgkaiba yung color compare sa picture.,0.3333,0.6667,True,8 The color is very different compared to the picture.
+hanggang pang 1year old na ata to eh.,0.25,0.75,True,I think this is for up to 1 year olds.
+good maganda yung sapatos hindi naman mahirap maglakad pag suot.,0.1,0.9,True,"Good, the shoes are nice and they're easy to walk in."
+nasunod yung lahat ng order ko !,0.25,0.75,True,Everything I ordered was correct!
+good natanggap ko kanina hapon yung item!,0.1667,0.8333,True,"Great, I received the item this afternoon!"
+sobrang hirap humagilap ng waiter para humingi ng order.,0.1429,0.8571,True,It was so hard to find a waiter to take our order.
+"almost 30 minutes kami naghintay ""natambakan"" daw yung orders namin",0.1111,0.8889,True,We waited for almost 30 minutes; they said they were backed up with orders.
+"very long lines, abot hanggang labas.",0.1667,0.8333,True,"Very long lines, stretching all the way outside."
+mejo malansa pa ung panga ng tuna.,0.2,0.8,True,The tuna jaw is still a bit fishy.
+sobrang sayang pera sa inyo!,0.5,0.5,True,What a total waste of money!
+disapointed ako ng sobra ngmukha kaming tanga.,0.3333,0.6667,True,I'm so disappointed; we looked like fools.
+sunog na parchment sa tagal,0.3333,0.6667,True,The parchment paper got burnt because it took too long.
+kahit nag follow up ka na sobrang tagal!!!,0.2,0.8,True,It's taking forever even though you've already followed up!!!
+then nung pagdating namin sasabihin na hanggang 12noon holding time.,0.25,0.75,True,"Then when we arrived, they told us that the holding time was only until 12 noon."
+ang daming maliliit ipis sa room.,0.2,0.8,True,There are so many small cockroaches in the room.
+ang mahal naman ng pagkain na benta nila.,0.1667,0.8333,True,Their food is so expensive.
+parang resort na may bayad lahat dalhin mo na pagkain.,0.1429,0.8571,True,"It's like a resort where everything costs extra, so just bring your own food."
+pwede naman kung may natapos na isunod nalang sana kami.,0.1111,0.8889,True,"It's fine; if someone is already finished, we'd like to be next."
+malamig yung ramen nung sinerve.,0.2,0.8,True,The ramen was cold when it was served.
+palagi pang nasisira yung heater.,0.2,0.8,True,The heater keeps breaking down.
+sobrang tagal pag naghihintay ng rooms grabe!,0.1667,0.8333,True,"Waiting for rooms takes forever, it's crazy!"
+hindi pinupunasan ung plato at baso pagtapos hugasan.,0.1429,0.8571,True,The plates and glasses aren't dried after being washed.
+oo dumadaan sa rider ang order pero kami ang kakain,0.125,0.875,True,"Yes, the rider delivers the order, but we're the ones eating it."
+sobrang tinipid yung serving unlike before.,0.1667,0.8333,True,They really skimped on the serving compared to before.
+"maganda yung place, maganda resort, madumi sobra yung beach.",0.1111,0.8889,True,"The place and the resort are beautiful, but the beach is way too dirty."
+"mabagal ung service, naiintindihan ko mukhng undermanned sila.",0.1429,0.8571,True,"The service is slow, but I understand that they seem to be understaffed."
+baka pati knife di kayanin.,0.25,0.75,True,It might not even be able to handle a knife.
+sayang sa gas at sa oras.,0.3333,0.6667,True,A waste of gas and time.
+"napakagulo din nila sa paglilista ng orders, mali mali bnbgay.",0.125,0.875,True,They're also really disorganized with their order lists; they keep sending the wrong items.
+nauna pa yung food nung 3 sumunod samin.,0.3333,0.6667,True,The three people who arrived after us got their food first.
+don't even deserve 1 star!checked in kasi biglaan.,0.1429,0.8571,True,They don't even deserve one star! I only checked in because it was last minute.
+the lomi and tapang taal is okay.,0.1667,0.8333,True,the lomi and tapang taal is okay.
+lasang sunog na sunog lang yung t-bone steak nila.,0.25,0.75,True,Their t-bone steak just tasted completely burnt.
+may langaw wa room ko and room ng kasama ko.,0.1667,0.8333,True,There are flies in my room and my roommate's room.
+poor service ..sayang ang beautiful view .,0.1667,0.8333,True,Poor service... what a waste of a beautiful view.
+madumi ang lugar na pinaglulutuan,0.25,0.75,True,The cooking area is dirty.
+"in short, kailangan mo magpahuli sa pila.",0.25,0.75,True,"In short, you need to get at the back of the line."
+"pangalawa, ang daming mga dagang pagala gala sa loob.",0.25,0.75,True,"Secondly, there are so many rats roaming around inside."
+"wala sila pakialam sa hotel nila, walang maintenance ng paglilinis.",0.125,0.875,True,They don't care about their hotel; there's no cleaning or maintenance.
+sobrang disappointed ako sa service nila.,0.2,0.8,True,I'm so disappointed with their service.
+food is good but the service sorry sobrang pangit po.,0.125,0.875,True,"The food is good, but unfortunately, the service is really bad."
+worst hotel in subic na pinagstayan namin by far.,0.1667,0.8333,True,By far the worst hotel we've stayed at in Subic.
+sobrang dumi ng floor and bathroom.,0.2,0.8,True,The floor and bathroom are filthy.
+also there are hair strands and buhangin all over the,0.1,0.9,True,"Also, there are hair strands and sand all over the"
+"sobrang tagal po,abutin ng syam.",0.25,0.75,True,It took way too long; it took nine days.
+ang pagkain ay passing to good.,0.25,0.75,True,The food is pretty good.
+di pang hardcoran hahhaha mabait staff sobra as in,0.1667,0.8333,True,Not for heavy-duty use hahaha the staff is incredibly kind.
+they will also assist you sa pagkuha ng foods.,0.1429,0.8571,True,They will also assist you in getting the food.
+sya na kmuha ng order.,0.3333,0.6667,True,They were the one who took the order.
+2.8k yung kuha namin sa family room.,0.2,0.8,True,We got the family room for 2.8k.
+sguro d lang peak nung nagpunta kami.,0.1667,0.8333,True,Maybe it just wasn't peak hours when we went.
+the ultimate tambayan and pick up point along katipunan.,0.125,0.875,True,The ultimate hangout spot and pick-up point along Katipunan.
+"yung daanan din nila, nakakalito.",0.2,0.8,True,The path they take is also confusing.
+parang alanganin yung place ng hotel nila.. 2.5 star,0.1429,0.8571,True,Their hotel's location seems a bit off... 2.5 stars.
+boodle fight na taal kasi yung order namin.,0.1429,0.8571,True,Our order was an authentic boodle fight.
+told to the staff and kinuha naman nila yung plate.,0.1111,0.8889,True,"I told the staff, and they took the plate."
+walang chicken joy nung nag drive thru kami,0.125,0.875,True,They were out of Chickenjoy when we went through the drive-thru.
+nauna yung mga colleagues ko sa loob and sumunod kami.,0.125,0.875,True,"My colleagues went inside first, and we followed."
+good place to take balilbayans since they have pinoy delicacies.,0.1111,0.8889,True,It's a great place to take returning Filipinos since they serve Filipino delicacies.
+the best lomi in batangas underrated lang sya ...,0.1429,0.8571,True,"The best lomi in Batangas, it's just underrated..."
+sobrang mabubusog ka becoz of unli rice hahaha,0.1667,0.8333,True,You'll be so full because of the unlimited rice hahaha.
+syempre masarap ang mga pagkain.,0.2,0.8,True,Of course the food is delicious.
+sobrang sulit sa binayad mo.,0.3333,0.6667,True,It's totally worth the price.
+very accommodating at masarap pa pagkain!,0.25,0.75,True,Very accommodating and the food is delicious too!
+yun lang wala sila nung mga free breakfast.,0.125,0.875,True,"The only thing is, they didn't have free breakfast."
+five stars sana kasi pakasarap nung premium pares nila.,0.1111,0.8889,True,I would've given five stars if their premium pares tasted better.
+toppings overload ng lomi batangas nila the best cravings satisfied,0.1111,0.8889,True,Their Batangas lomi is loaded with toppings and is the best; cravings satisfied!
+"maganda ang room, nakasale kasi siya nung nagstay ako dito.",0.1,0.9,True,The room is nice; it was on sale when I stayed here.
+our favorite tambayan after a long week of work.,0.1429,0.8571,True,Our favorite hangout spot after a long week of work.
+nagustuhan ko ang mga kulay.,0.25,0.75,True,I liked the colors.
+medium soft ang ganda sobra,0.2,0.8,True,It's medium-soft and absolutely beautiful.
+sobrang saya ko sa natangap kong smart tv!,0.4,0.6,True,I'm so happy with the smart TV I received!
+sana marami pa kayong matulongan!,0.25,0.75,True,I hope you can help many more people!
+nagkamali lang kami ng kabit nung una.,0.1667,0.8333,True,We just installed it wrong at first.
+"pero nung pag ayos, okay na sya.",0.1667,0.8333,True,"But after it was fixed, it's okay now."
+order ako ulit para sa kabilang,0.2,0.8,True,I'll order again for the other one.
+pero sobrang napaka well packed tlga alamat sa seller.,0.125,0.875,True,But it was really well-packaged; the seller is a legend.
+sobrang tagal lang ng delivery.,0.25,0.75,True,The delivery just took way too long.
+makes cleaning easy ok naman nung mga unang araw.,0.125,0.875,True,It makes cleaning easy; it worked fine during the first few days.
+"matagal ang charging time, sobrang bilis ma-empty bat.",0.125,0.875,True,"It takes a long time to charge, and the battery drains really quickly."
+nakukuha niya naman mga dust,0.2,0.8,True,It does pick up dust.
+sobrang bilis dumating ng item.,0.25,0.75,True,The item arrived so fast.
+"nice wow na wow ang item, nagustuhan ng anak ko.",0.1429,0.8571,True,Nice! The item is amazing; my child loved it.
+di na pinabayan.. piso lang kac hehehe.. thank you seller,0.125,0.875,True,They didn't neglect it even though it was only one peso hehehe.. thank you seller.
+okay super affordable sobrang ganda,0.2,0.8,True,"It's okay, super affordable, and really beautiful."
+basahin niyo muna instruction kasi nalito ako hahaha.,0.125,0.875,True,Read the instructions first because I got confused haha.
+goood nung una akala ko may kasamang panlagay hehe .,0.125,0.875,True,"It's good, but at first I thought it came with a holder hehe."
+nasunod din ung kulay na gusto ko.,0.2,0.8,True,I finally got the color I wanted.
+"sobrang gandaaa, sobrang worth it para sa price gumagana naman",0.25,0.75,True,It's so beautiful and totally worth the price; it works great.
+hindi ko na isasauli at masasayang lang lalo pera ko.,0.1667,0.8333,True,I'm not returning it; it'll just be a further waste of my money.
+kaso may defective na isa nakatanggal yung isang part niya!!,0.1111,0.8889,True,But one is defective—one of its parts came off!!
+disappointed pa din kasi wala yung iba na kailangan ko,0.1429,0.8571,True,I'm still disappointed because some of the things I need are missing.
+but very effective nakakakuha talaga ng dust!,0.1667,0.8333,True,but it's very effective; it really picks up dust!
+dami nakukuhang dirt perfect sa may rhinitis na katulad ko.,0.1429,0.8571,True,It picks up a lot of dirt; it's perfect for people with rhinitis like me.
+palpak lang shipping via shopee express sobrang hassle.,0.125,0.875,True,The shipping via Shopee Express was just terrible; it was such a hassle.
+okay maayos naman kaso punit yung unan tinahi na lang.,0.1111,0.8889,True,"It's okay and in good condition, but the pillow was torn, so I just sewed it."
+nung una hirap na hirap ako isara.,0.1667,0.8333,True,"At first, I had a really hard time closing it."
+tamang pagsunod lang sa instruction.,0.25,0.75,True,Just follow the instructions properly.
+nahirapan lang ako e balig sa pag ka fold nya.,0.1429,0.8571,True,I just had a bit of a hard time folding it.
+kasya siya hanggang 2 years old.,0.2,0.8,True,It fits up to 2 years old.
+pero yung bib lang diko nagustuhan kasi ang liliit.,0.2222,0.7778,True,But I just didn't like the bibs because they're too small.
+wala man ako nung video at pics.,0.1667,0.8333,True,I didn't even get any videos or photos.
+may less din siya nung bumili ako,0.1429,0.8571,True,It also had a discount when I bought it.
+sobrang sulit sa price napaganda.,0.25,0.75,True,It's really worth the price and looks great.
+"thank you po , nagustuhan ko po",0.3333,0.6667,True,"Thank you, I liked it."
+sobrang ganda promise thank youuuuuuuu thank youuuuuuu seller,0.125,0.875,True,"It's so beautiful, I promise! Thank you so much, seller!"
+sobrang ganda for it's price po..,0.25,0.75,True,It's really beautiful for the price.
+ang ganda nung item thank you,0.1667,0.8333,True,"The item is so beautiful, thank you!"
+ganda ng items and safe ang pagkakabalot,0.1667,0.8333,True,The items are great and they were packed securely.
+sobrang ganda at malaki siya,0.25,0.75,True,It's really beautiful and big.
+!...nagustuhan ng mga anak ko...well-packaged...good quality... will order again...,0.1,0.9,True,My kids liked it. It was well-packaged and of good quality. I will order again.
+complete at may pasobra pang 1 wipes..thank you po,0.1429,0.8571,True,"Everything is complete, and they even included an extra wipe. Thank you!"
+napapangalhati ko na po ang gamit.,0.3333,0.6667,True,I've already used up half of the product.
+"hindi sobrang mabango, pero di naman mabaho.",0.1667,0.8333,True,"It's not super fragrant, but it doesn't smell bad either."
+magoorder ulit ako sa susunod!!,0.25,0.75,True,I'll order again next time!!
+thankyou seller order ulit ako sa sunod.,0.1667,0.8333,True,"Thank you, seller! I'll order from you again next time."
+ginamit ko na agad sa kung saan.,0.25,0.75,True,I used it right away for something.
+complete and in good condition naman siya nung dumating.,0.125,0.875,True,It arrived complete and in good condition.
+"items received are complete, no damage dahil maganda ang pagkabalot.",0.1111,0.8889,True,The items arrived complete and undamaged because they were packaged well.
+oorder po ulit ako sa susunod.,0.25,0.75,True,I'll order again next time.
+okay naman kaso hindi nasunod yung order ko.,0.1429,0.8571,True,"It's okay, but they didn't follow my order."
+hindi na ako natutuwa sa kaartehan ni shopee sa pagri-rate.,0.1429,0.8571,True,I'm getting tired of Shopee's fussiness when it comes to rating.
+kumpleto yung binigay pero magkaparehong brand yung binigay sakin.,0.1111,0.8889,True,"Everything I received was complete, but they gave me the same brand for all of them."
+sobrang nipis nga lang pero pwede na din.,0.1429,0.8571,True,"It's just really thin, but it'll do."
+"sobrang nipis, iba sa napurchased ko dati.",0.2,0.8,True,"It's way too thin, unlike the one I bought before."
+black try nyo rin sobrang ganda nito.,0.1429,0.8571,True,Try the black one too; it's really beautiful.
+"thank you seller ,ang ganda talaga nung sandal .",0.125,0.875,True,"Thank you, seller! The sandals are really beautiful."
+parang di maayos pagkakadikit ng.,0.3333,0.6667,True,It looks like it wasn't glued on properly.
+gagawan ko nalang cguro ng paraan.,0.25,0.75,True,I'll probably just find a way.
+i ordered nung 9.9 sale.,0.3333,0.6667,True,I ordered during the 9.9 sale.
+thank you god bless kajaksuhds akkahsjshs djsjsjs jsksjjsksj dksikshs,0.1111,0.8889,True,thank you god bless kajaksuhds akkahsjshs djsjsjs jsksjjsksj dksikshs
+at medyo may damage yung taas.,0.2,0.8,True,And the top is slightly damaged.
+"ok maganda po sya nagustuhan ko po, thank you",0.2,0.8,True,"It's nice, I really like it. Thank you!"
+nga pala wag natin sayangin si atty.,0.1667,0.8333,True,"By the way, let's not waste the lawyer."
+i ordered it last 10.10. siya pinakauna nagdeliver hahaha.,0.1667,0.8333,True,"I ordered it last 10.10, and they were the first to deliver hahaha."
+subrang ganda po ng product niyo nagustuhan po namin.,0.1667,0.8333,True,Your product is really beautiful; we love it.
+excellent super ganda di sayang ang pera,0.1667,0.8333,True,"Excellent, it's super beautiful and worth the money."
+high hello seller natanggap ko po ng kompleto walang sira.,0.1429,0.8571,True,"Hi seller, I received everything complete and without any damage."
+super nice nung sandals tama din yung kulay at size.,0.1111,0.8889,True,"The sandals are super nice, and the color and size are correct."
+tyaka yung tyaka yung takip medyo maluwang compared sa puti.,0.1111,0.8889,True,"Also, the lid is a bit loose compared to the white one."
+ok naman sana kaso di ko nagustuhan kulay,0.2,0.8,True,"It's actually okay, but I didn't like the color."
+...sobra and thank u kuya...sa pag chachaga sa paghanap skin...,0.125,0.875,True,Thank you so much... for the effort in finding me...
+tuwang-tuwa mga anak ko sa bagong tumbler namin.,0.1429,0.8571,True,My kids are thrilled with our new tumbler.
+thank din sa courier dahil iningatan nya yung parcel.,0.125,0.875,True,Thanks also to the courier for handling the package with care.
+kinabahan ako nung una bka kulang o kya may damage.,0.1111,0.8889,True,I was worried at first that something might be missing or damaged.
+order po ulit ako sa susunod.,0.25,0.75,True,I'll order again next time.
+magugustuhan to ng anak ko thank you so much,0.2,0.8,True,"My child will love this, thank you so much."
+satisfied customer....tuwang tuwa mga anak ko po,0.1667,0.8333,True,Satisfied customer... my kids are so happy!
+nice na gustuhan ng kids thank you,0.2,0.8,True,"Glad the kids liked it, thank you!"
+so nice super po ngustuhan s nirigaluhan ko.,0.5,0.5,True,It's so nice; the person I gave it to really loved it.
+nagustuhan po yung nagpa order sakin.,0.2,0.8,True,The person who asked me to order it liked it.
+thank you seller sobra akong natuwa talaga,0.1429,0.8571,True,"Thank you, seller! I'm really happy."
+"d ko inexpect na sobrang laki pala niya,thank you seller!",0.125,0.875,True,"I didn't expect it to be this big, thank you seller!"
+ang ganda nagustuhan ko thank you po seller,0.1667,0.8333,True,"It's so beautiful! I love it. Thank you, seller!"
+sobrang satisfied ako sa item na ito.,0.2,0.8,True,I'm very satisfied with this item.
+"sobrang salamat po kay seller, shopee at rider.",0.1667,0.8333,True,"Thank you so much to the seller, Shopee, and the rider."
+maganda yung quality at sobrang sulit!!,0.2,0.8,True,The quality is great and it's totally worth it!!
+ang bilis pinaship ni seller si courier ata nagkaproblema.,0.1429,0.8571,True,The seller shipped it quickly; I think the courier had some issues.
+order uli ako kapag may nagustuhan naman po.,0.1429,0.8571,True,I'll order again if I find something I like.
+ang ganda ng item nagustuhan ng nanay ko.,0.2,0.8,True,The item is beautiful; my mom loved it.
+yung isang white mas mahaba kaya nalalaglag nung triny ko.,0.1111,0.8889,True,"One of the white ones is longer, so it keeps slipping when I try it on."
+"eto, siguradong oorder talaga ako ulit.",0.1667,0.8333,True,I'll definitely order again.
+excellent...masyadong nagustuhan ko ung product!,0.2,0.8,True,Excellent... I really love the product!
+natanggal yung sa likod na paint na part.,0.2,0.8,True,The paint on the back came off.
+ittry plng open nasira na but still ok!,0.1667,0.8333,True,"It broke as soon as I tried to open it, but it's still okay!"
+nagustuhan ng buyer ko ang items na to.,0.25,0.75,True,My buyer liked these items.
+nagustuhan sya ng father kooo.,0.25,0.75,True,
+"nagustuhan ng brother ko, perfectly fit sa kanya.",0.2,0.8,True,My brother liked it; it fits him perfectly.
+nagustuhan namin ni mama ang jogging pants.,0.1667,0.8333,True,My mom and I liked the jogging pants.
+hindi sobrang kapal hindi rin sobrang nipis.,0.2857,0.7143,True,"Not too thick, not too thin."
+"hello seller, maganda po sya kasu maliityung sizes nya.",0.125,0.875,True,"Hello seller, it's nice, but the sizing is too small."
+yung iba masyado malambot kaya nasisira agad.,0.1429,0.8571,True,"Some of them are too soft, so they break easily."
+still nagustuhan naman ng kapatid ko hahaha.,0.2,0.8,True,"My sibling still liked it, though hahaha."
+8 ang ganda kaso nakulangan ako.i will order again.,0.125,0.875,True,"It's beautiful, but I felt it was lacking. I'll order again."
+kaso luma or sirang stock ang sinend sakin.,0.1429,0.8571,True,But they sent me old or damaged stock.
+medyo matagal lang dumating pero naiintindihan ko naman.,0.1429,0.8571,True,"It took a while to arrive, but I understand."
+sobrang happy ko kasi makakapag drawing na ako.,0.1667,0.8333,True,I'm so happy because I can finally start drawing.
+smooth ang pagkakadraw ko ng lines.,0.25,0.75,True,
+mas mapapadali nito ang pagdadrawing ko.,0.2,0.8,True,
+maganda ang at function yung item kung anung gamit nya.,0.1111,0.8889,True,The item is nice and functions well for its intended purpose.
+maganda kaso di ko talaga makuha yung size ko.,0.1667,0.8333,True,"It's nice, but I really couldn't find my size."
+medyo nahihirapan lang din akon magtupi hahahaha ￼,0.1429,0.8571,True,"I'm also struggling a bit with folding, haha."
+maganda sana sya kaso may sira yung taas.,0.125,0.875,True,"It would've been great, but the top part is damaged."
+ganda waterproof den sya di sya mabilis maalis,0.1429,0.8571,True,"It's great, it's also waterproof, and it doesn't come off easily."
+sobrang ganda nyaaaaa promise gagi,0.2,0.8,True,"It's so beautiful, I swear, omg."
