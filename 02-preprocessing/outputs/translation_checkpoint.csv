@@ -49,11 +49,11 @@ Kasya sa anak ko na 2 year old.,0.8333,0.1667,True,It fits my 2-year-old.
 Items recieve super duper Ganda nagustuhan Ng bagets ko.,0.4444,0.5556,True,Received the items and they're super beautiful; my kid loved them.
 Thank you seller at Kay kuya rider na nagdeliver,0.75,0.25,True,Thank you to the seller and the delivery rider.
 Sobrang ganda niya di ako nagsisi sa pagbili dito sa shop.,0.8889,0.1111,True,It's so beautiful; I don't regret buying it from this shop.
-So ano pang hinihintay niyo mga mommies bili na mayo dito sa shop.,0.4167,0.5833,True,
+So ano pang hinihintay niyo mga mommies bili na mayo dito sa shop.,0.4167,0.5833,True,"So what are you waiting for, mommies? Buy from this shop now!"
 Napakaganda ng quality ambilis pa dumating!,0.8,0.2,True,The quality is great and it arrived so fast!
-"yung quality talaga e, parang nabibili sa mga mall.",0.75,0.25,True,
+"yung quality talaga e, parang nabibili sa mga mall.",0.75,0.25,True,The quality is really impressive; it's like something you'd buy at a mall.
 Godbless po sa shop ninyo,0.4,0.6,True,God bless your shop.
-"Tama ako, malaki ang nabili ko pero ok na yun para hanggang next year magagamit.",0.8571,0.1429,True,
+"Tama ako, malaki ang nabili ko pero ok na yun para hanggang next year magagamit.",0.8571,0.1429,True,"I was right; I bought a large one, but that's fine since it'll last until next year."
 magiging poging pogi ang baby boy ko nito.,0.5714,0.4286,True,My baby boy is going to look so handsome in this.
 "Magagamit nya for his coming 3rd birthday mabilis nadeliver, mabait si rider salamat seller for this smooth transaction.",0.5333,0.4667,True,"They can use this for their upcoming 3rd birthday. It was delivered quickly, and the rider was kind. Thank you, seller, for the smooth transaction."
 Will order again in the future.,0.2,0.8,True,Will order again in the future.
@@ -67,7 +67,7 @@ Medyo malaki pa sya sa baby ko pero ok lang para matagal tagal din magamit,0.928
 Hello po thank you seller..ang ganda what you see is what you getlegit seller here,0.3125,0.6875,True,"Hello, thank you seller! It's so beautiful; what you see is what you get. This is a legit seller."
 "Kung ano Yung nasa picture yon din Yung makukuha mo, The best Ang Gandaaaaaa!",0.6364,0.3636,True,"What you see in the picture is exactly what you'll get. It's the best, so beautiful!"
 talagang Bagay na bagay sa anak ko super.,0.5,0.5,True,It really suits my child perfectly.
-Got my parcel na po thank you always seller dahil tama lahat ng order ko at walang labis walang kulang po.,0.5714,0.4286,True,
+Got my parcel na po thank you always seller dahil tama lahat ng order ko at walang labis walang kulang po.,0.5714,0.4286,True,"I've received my parcel! Thank you as always, seller, because all my orders are correct—nothing extra, nothing missing."
 I will definitely order again.,0.25,0.75,True,I will definitely order again.
 Ang ganda worth it lahat.,0.6,0.4,True,It's beautiful and totally worth it.
 At ang gaan pa. Saktong sakto sa baby ko.,0.6667,0.3333,True,And it's so lightweight. It fits my baby perfectly.
@@ -124,10 +124,10 @@ Sulit na sulit sa price.,0.8,0.2,True,Great value for the money.
 Salamat seller dumating agad bago mag bday bb ko.,0.8571,0.1429,True,"Thanks, seller! It arrived just in time for my baby's birthday."
 Ang ganda po nung shoes.. maganda rin yung quality niya.,0.8,0.2,True,"The shoes are beautiful, and the quality is great too."
 Sakto lang sa baby ko.,0.8,0.2,True,It fits my baby just right.
-We will order again next time sa shop na to.,0.375,0.625,True,
+We will order again next time sa shop na to.,0.375,0.625,True,We'll order from this shop again next time.
 Thank you kay seller and kay kuya rider na nagdeliver din.,0.6667,0.3333,True,Thank you to the seller and the delivery rider as well.
 sulit na sulit wala ding damage or something yung box lang kasi syempre diba.,0.6667,0.3333,True,"It's totally worth it. There's no damage or anything, just the box, which is expected."
-pero Over all napaka ganda!!!,0.6,0.4,True,
+pero Over all napaka ganda!!!,0.6,0.4,True,"But overall, it's really beautiful!!!"
 Sobrang ganda ng quality nya beh tas super approachable pa ng seller Thankyou so much for granting my request.,0.375,0.625,True,"The quality is amazing, and the seller is super approachable. Thank you so much for granting my request!"
 "Di ka magsisisi, naka tipid kana.",0.25,0.75,True,You won't regret it; you'll save money.
 Affordable parang bumili kana din ng original sa sobrang ganda ng quality.,0.6667,0.3333,True,"It's affordable, and the quality is so good it's like you bought the original."
@@ -136,7 +136,7 @@ Ganda niya happy c mommy pero mas happy c baby THANK YOU SELLER RECOMMENDED,0.45
 What you see is what you get thankyou so much best para sa paluwagan business ko.,0.25,0.75,True,What you see is what you get. Thank you so much! This is perfect for my paluwagan business.
 what u see is what u get talaga.,0.1667,0.8333,True,What you see is really what you get.
 Ang ganda nya solid na solid sakto sa paa ng baby boy ko 1 and a half year old,0.6,0.4,True,It's beautiful and the quality is excellent; it fits my 1-and-a-half-year-old baby boy's feet perfectly.
-"Super ganda, mall quality comfy sa paa para sa anak ko",0.6364,0.3636,True,
+"Super ganda, mall quality comfy sa paa para sa anak ko",0.6364,0.3636,True,"It's really beautiful, mall quality, and comfortable on my child's feet."
 Napakaganda superKung ano sa pic un din in actual,0.8,0.2,True,It's super beautiful. It looks exactly like the photos.
 Ang ganda ng product po.,0.8,0.2,True,The product is beautiful.
 Highly recommended this shop po.,0.25,0.75,True,I highly recommend this shop.
@@ -149,18 +149,18 @@ Nice item and comes with a box Sana mAgustohan Ng buyer ko thanks seller and kuy
 "Order placed last March 31, then it arrive today ( April 2).",0.2222,0.7778,True,"Order placed last March 31, then it arrive today ( April 2)."
 "Almost 2 days , Ndeliver na agad.",0.5,0.5,True,It was delivered in almost 2 days.
 Sulit naman ung shoes for its price .... Magaan at sakto lang talaga pang gala at pang porma ni Baby.,0.5,0.5,True,The shoes are worth the price. They're lightweight and perfect for the baby to wear when going out or dressing up.
-I'm so happy Kasi sakto lang Yung size Ng shoes and very nice Yung color Niya may allowance pa.,0.4375,0.5625,True,
-okay siya maganda yung quality and super ganda sa personal what you see is what you get talaga Maayos din yung box ng sapatos,0.4583,0.5417,True,
-Thnks po order po ulit ako pag naka Pera,0.6667,0.3333,True,
-"Maraming salamat , pang ilang order na ito still wlang damage well package kompleto lahat order again thankyou",0.4706,0.5294,True,
-Ang ganda nya excited nako ipagamit sa xmas party nila,0.7,0.3,True,
-Will order again ng marami pa po,0.7143,0.2857,True,
-nice...medjo malaki sa bbyboy ko..pero oks lang kase allowance na din,0.6364,0.3636,True,
-Yayyyy thanks seller napaka responsive mo po..,0.6667,0.3333,True,
-"Tama yong size, maganda naman ang quality at magaan siya.",0.7,0.3,True,
-Flexible ..di ka maghihintay ng matagal..,0.75,0.25,True,
-Thank you seller and kuya rider..,0.5,0.5,True,
-Parcel Arrived Thank you so much!,0.1667,0.8333,True,
+I'm so happy Kasi sakto lang Yung size Ng shoes and very nice Yung color Niya may allowance pa.,0.4375,0.5625,True,I'm so happy because the shoes fit perfectly and the color is very nice; there's even a bit of extra room.
+okay siya maganda yung quality and super ganda sa personal what you see is what you get talaga Maayos din yung box ng sapatos,0.4583,0.5417,True,It's great; the quality is good and it looks amazing in person. What you see is really what you get. The shoe box is also in good condition.
+Thnks po order po ulit ako pag naka Pera,0.6667,0.3333,True,Thanks! I'll order again once I have the money.
+"Maraming salamat , pang ilang order na ito still wlang damage well package kompleto lahat order again thankyou",0.4706,0.5294,True,"Thank you so much! This is one of my many orders, and it's still undamaged and well-packaged. Everything is complete. I'll definitely order again, thank you!"
+Ang ganda nya excited nako ipagamit sa xmas party nila,0.7,0.3,True,It's so beautiful! I'm excited for them to use it at their Christmas party.
+Will order again ng marami pa po,0.7143,0.2857,True,I'll order more again.
+nice...medjo malaki sa bbyboy ko..pero oks lang kase allowance na din,0.6364,0.3636,True,"Nice... it's a bit big for my baby boy, but it's okay since it gives them some room to grow."
+Yayyyy thanks seller napaka responsive mo po..,0.6667,0.3333,True,"Yayyyy, thanks seller! You're very responsive."
+"Tama yong size, maganda naman ang quality at magaan siya.",0.7,0.3,True,"The size is correct, the quality is good, and it's lightweight."
+Flexible ..di ka maghihintay ng matagal..,0.75,0.25,True,Flexible... you won't have to wait long.
+Thank you seller and kuya rider..,0.5,0.5,True,Thank you to the seller and the delivery rider.
+Parcel Arrived Thank you so much!,0.1667,0.8333,True,Parcel Arrived Thank you so much!
 "Thank you Seller sa napakaganda at mabilis na transaction, Sobrang nagustuhan ko pati Ng bebe ko.",0.6667,0.3333,True,
 Ang ganda kung ano yung nasa picture yung din yung marereceive mo ganda ng quality order ako ulit thank you lay seller,0.75,0.25,True,
 "Goods at nagustuhan ng aking costumer will order again kapag may paorder na ako, dito ako mag order",0.6875,0.3125,True,
