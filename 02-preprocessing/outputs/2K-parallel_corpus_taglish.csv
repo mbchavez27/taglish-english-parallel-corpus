@@ -1770,4 +1770,732 @@ ang gnda nia what you see is what you get!,0.1111,0.8889,True,It's so beautiful;
 "Maganda Sana ung item,kaso Hindi nasunod ung sizes na gusto ko",0.75,0.25,True,"The item is nice, but they didn't follow the sizes I wanted."
 Maganda ung items mdjo mlaki lng ung size..,0.4286,0.5714,True,"The items are nice, but the size is a bit too big."
 Maganda po sya sa halagang 1 pesos Maraming salamat po god bless,0.7778,0.2222,True,"It's great for the price of 1 peso. Thank you very much, God bless."
+Thank you ganda nya malambot sa paa.,0.7143,0.2857,True,Thank you! It's beautiful and feels soft on the feet.
 Malakki lng xa ng konti but ok na dn Thank you dn kuyya rider.,0.4444,0.5556,True,"It's just a bit too big, but it's still okay. Thank you too, rider."
+Kala ko nga 2mw ko na marerecieve.kaz hapun na wala pa xa.,0.8,0.2,True,"I thought I'd receive it tomorrow, but it's already afternoon and it's still not here."
+Maganda sya kaso mali lang ng size ng pinadala hays.,0.5,0.5,True,"It's nice, but they sent the wrong size. Sigh."
+Size 26/27 order ko .,0.6667,0.3333,True,I ordered size 26/27.
+Sobrang laki hnd naman masusuot ng anak ko.,0.8333,0.1667,True,It's way too big; my child can't even wear it.
+Excited pa naman sya suotin.,0.75,0.25,True,They were actually excited to wear it.
+ung shorts ok nmn ksya nmn s 6yrs old n ank q,0.3333,0.6667,True,The shorts are fine; they fit my 6-year-old child.
+Nagustuhan Ng baby ko Ang Ganda Ganda oorder ulit Ako.,0.9,0.1,True,My baby loved it! It's so beautiful. I'll order again.
+At Ang bait Ng seller nagchat pa sya sakin na Wala size nung order ko .,0.8571,0.1429,True,And the seller is so nice; they even messaged me to let me know that the size I ordered was unavailable.
+At pinalitan nya iba at Ang Ganda Naman Ng pinalit.,0.8889,0.1111,True,"And they replaced it with another one, and the replacement is actually really beautiful."
+Kaso anlaki pala ng 24/25 na size?,0.5,0.5,True,But size 24/25 is actually really big?
+Maliit na bata lang po pamangkin ko pero hayaan mona oorder pako ulit malalakihan din naman nya to Thankyou rider and seller.,0.7619,0.2381,True,"My niece/nephew is still quite small, but it's okay; they'll eventually grow into this. I'll be ordering again. Thank you to the rider and seller."
+Kaya lang hindi true to size.. Gumamit p po kmi ng medida panukat sa paa ng anak nmin,0.6667,0.3333,True,"The only thing is, it's not true to size. We even used a measuring tape to measure our child's foot."
+Thank you seller nagustuhan ko siya lalo na ng anak ko tuwang tuwa,0.75,0.25,True,"Thank you, seller! I like it, and my child loves it even more—they're so happy."
+Maganda cya pariho sa picture pero Hindi cya masyadong makapal..okay na din..thank you,0.6923,0.3077,True,"It looks just as beautiful as in the picture, but it's not very thick. It's still okay, though. Thank you."
+Sulit nmn xa s price nya..order aq ulit nextym,0.6667,0.3333,True,It's worth the price. I'll order again next time.
+Thank you po magugusyuhan ng anak ko ito na pala ganda sulit na sulit,0.8571,0.1429,True,Thank you! My child will love this. It's actually really beautiful and definitely worth it.
+"Maganda naman po xa at makapal,thanks sa sellerand kuya rider",0.8889,0.1111,True,It's actually nice and thick. Thanks to the seller and the rider!
+Ang ganda nya kasyang kasya sa anak ko sakto lng ung size sobrang cute,0.7692,0.2308,True,It's so beautiful and fits my child perfectly; the size is just right. It's so cute!
+Maganda kaso maliit pala size dpat pala ng nagdagdag ako ng size.,0.6667,0.3333,True,"It's nice, but it's too small; I should have sized up."
+Malaki Ang size na napili ko para sa 5yrs old ko bunso.. order nlang ulit aq Ng small size..,0.6875,0.3125,True,The size I chose is too big for my 5-year-old youngest. I'll just order a small size instead.
+Nagustuhan ng mga anak ko thank you seller,0.75,0.25,True,"My kids loved it, thank you seller!"
+Maganda Po nagustuhan Po sya ng anak makapal den ...thank you po,0.8182,0.1818,True,"It's nice! My child liked it, and it's thick too. Thank you!"
+napasobra ang pinili kong size malaki sa anak ko na magtatalong taon,0.6667,0.3333,True,"I picked a size that's too big for my child, who is turning three."
+Super cute na gustohan ng anak ko thank you seller,0.6,0.4,True,"It's super cute and my child loves it, thank you seller!"
+Maganda medyo malaki palang sa anak ko pero ok naman perfect,0.8,0.2,True,"It's nice; it's still a bit too big for my child, but it's okay. Perfect."
+I received the parcel already..at nagustuhan ng anak..mabilis alng mag ship out sa shop na to..at maganda ang quality...salamat seller..keep it up..,0.5909,0.4091,True,"I've already received the package, and my child loves it. This shop ships out quickly, and the quality is great. Thanks, seller! Keep it up."
+"Photo and video not related kinuha n kc Ng pmangkin q,,ngustuhan nya salamat shopee seller at kua rider",0.6,0.4,True,The photo and video are unrelated because my nephew/niece already took the item; they liked it. Thanks to the Shopee seller and the rider!
+Tnx seller mukhang matibay sakto lng s paa ng anak q.,0.7143,0.2857,True,"Thanks, seller! It looks durable and fits my child's foot perfectly."
+Very nice.d q n pic.tnx delivery man,0.25,0.75,True,Very nice. I didn't take a photo. Thanks to the delivery man.
+Medyo malaki lng size niya compare sa iba tsinelas..pero mgnda sya at thru color nia sa pics.at personal....,0.4706,0.5294,True,"The size is a bit large compared to other slippers, but they're nice and the color is true to the photos and in person."
+"nagustuhan ng toddler ko , thank you seller",0.5714,0.4286,True,"My toddler liked it, thank you seller!"
+"Maganda ang quality pati kulay, nagustuhan Ng apo ko thank you seller at sa rider na nagdeliver",0.6875,0.3125,True,The quality and color are great; my grandchild loved it. Thank you to the seller and the delivery rider.
+what you sew is waht you get buy yours na,0.1111,0.8889,True,What you see is what you get. Buy yours now!
+Maganda siya sakto sa anak ko.,0.8333,0.1667,True,It's nice and fits my child perfectly.
+Ganda ng product and quality.,0.4,0.6,True,The product and quality are great.
+All goods fast delivery rin what u see is what u get.,0.1,0.9,True,"Everything is great, delivery was fast, and what you see is what you get."
+Ok CIA....magaan....tell next I order,0.5,0.5,True,It's good and lightweight. I'll order again next time.
+Malambot Po sa paa very nice Po.,0.7143,0.2857,True,It's soft on the feet and very nice.
+"Maganda, mali lng ako Ng order Ng size",0.7143,0.2857,True,"It's nice, I just ordered the wrong size."
+Maganda po sya nagustuhan ng anak ko hehe,0.875,0.125,True,"It's nice, my child liked it hehe."
+Ang Ganda at mukhang matibay,0.8,0.2,True,It looks great and sturdy.
+thank you seller sa uulitin ulit.... ntuwa junakis ko,0.5714,0.4286,True,"Thank you, seller! I'll definitely order again. My child is so happy."
+Maganda siya Malaki lang size nabili namin,0.8571,0.1429,True,"It's nice, but the size we bought is too big."
+Maganda thanks to the seller at super bilis dumating.,0.5,0.5,True,"It's great, thanks to the seller, and it arrived super fast."
+Thanks din sa rider napakabait at magalang,0.8571,0.1429,True,Thanks also to the rider; they were very kind and polite.
+Thank you seller sa piso item,0.5,0.5,True,"Thank you, seller, for the 1-peso item."
+Satisfied costumer kaya 5 star,0.25,0.75,True,"Satisfied customer, so 5 stars."
+sana magustuhan ng pamangkin ko thanks!,0.8333,0.1667,True,"I hope my niece/nephew likes it, thanks!"
+Cute siya snaa magustuhan ng anak ko,0.8333,0.1667,True,"It's cute, I hope my child likes it."
+"Thank you po seller,nagustuhan po Ng pamangkin...thank you din Kay kuya rider,at shopee..",0.7333,0.2667,True,"Thank you, seller! My niece/nephew liked it. Thanks also to the rider and Shopee."
+Thank you so much Seller Size are Fit to my Son..Same Color and design arrived..Good Quality,0.0625,0.9375,True,"Thank you so much, seller! The size fits my son perfectly. The color and design are exactly as ordered, and the quality is great."
+Cute at maganda super like,0.4,0.6,True,"It's cute and beautiful, I really like it."
+Super ganda nagustuhan ng mga bagets thank u po,0.625,0.375,True,It's really beautiful; the kids loved it. Thank you!
+maganda po kaya bibili ako ulit para sa boy ko..thank you seller,0.75,0.25,True,"It's nice, so I'll buy another one for my boy. Thank you, seller!"
+Thank you so much po,0.2,0.8,True,Thank you so much.
+All goods naman *Pictures are not related but overall good naman,0.1818,0.8182,True,"Everything is fine. *The pictures are unrelated, but overall, it's good."
+Cute at gusto n baby,0.75,0.25,True,It's cute and the baby likes it.
+Fast delivery good items and complete even the material is quality thank you seller,0.1429,0.8571,True,Fast delivery good items and complete even the material is quality thank you seller
+maganda nagustuhan ko at love din ng anak ko salamat,0.9,0.1,True,"It's nice; I like it, and my child loves it too. Thank you!"
+"Super love ng anak ko, thank you",0.4286,0.5714,True,"My child really loves it, thank you!"
+Good quality kaso maling size binigay sa akin..pero maganda...,0.5,0.5,True,"Good quality, but I was sent the wrong size... it's still nice, though."
+Nice quality and affordable pa.,0.2,0.8,True,Nice quality and affordable too.
+Maganda quality at tama lahat ng sizes.,0.7143,0.2857,True,Good quality and all the sizes are correct.
+Ok yung products maganda malambot.,0.75,0.25,True,The products are good; they're nice and soft.
+All in goods pa rin naman Thankyou Seller.,0.5714,0.4286,True,"Everything is still in good condition. Thank you, seller."
+"Maganda yung slipper,malambot at mall quality,will order again inthis shop,picture and video not related kc nasa labas ang slipper thank u seller.at slamat sa Hopee",0.3704,0.6296,True,"The slippers are great—soft and mall quality. I'll definitely order from this shop again. The photo and video aren't related since the slippers are outside. Thank you, seller, and thanks to Shopee!"
+Super cute nagustuhan ng anak ko tama s kanya ung size bagay sa paa nya thank you seller!,0.6471,0.3529,True,"It's super cute! My child loves it; the size is perfect and it fits their feet well. Thank you, seller!"
+"hindi kona napicturan kc lagi ng soot ng anakq hehe , maganda kc xa at malambot sa paa",0.7143,0.2857,True,"I wasn't able to take a photo because my child is always wearing them, haha. They're really nice and soft on the feet."
+Laki ng napili kong size pero ok na din magagamit pa din ng baby ko paglaki nya,0.8125,0.1875,True,"The size I chose is too big, but it's okay since my baby can still use it as they grow."
+Excellent quality its worth the price.super duper cute para sa mga chikiting.maraming salamat seller at rider.bili uli ako pang tinda naman,0.4783,0.5217,True,"Excellent quality, it's worth the price. Super cute for the little ones. Thank you so much to the seller and the rider. I'll buy again to resell."
+Ang ganda tuwang tuwa baby ko True to size.,0.7143,0.2857,True,"It's so beautiful, and my baby loves it! True to size."
+Sa uulitin mapapabili ulit ako .,0.8,0.2,True,I'll definitely buy again.
+fast delivery Thanks din po kay Kuya Delivery Rider,0.5,0.5,True,Fast delivery. Thanks also to the delivery rider.
+ang gandaaa pati ng color and ang lambot sa paa diko na napicturan kasi sinuot agad ng anak ko,0.7222,0.2778,True,"It's so beautiful, including the color, and it's soft on the feet. I wasn't able to take a photo because my child wore them right away."
+kasyang kasya lang sa anak ko hehe I will buy mas malaking size again mejo matagal lang talaga sya ship,0.6471,0.3529,True,"It fits my child perfectly, but I'll buy a larger size next time. Shipping just took a bit too long."
+kaso magkaiba yung size na dumating tas ang tagal pa ng shipping,0.7273,0.2727,True,"But the sizes that arrived are different, and the shipping took a long time."
+Thank u superrr bet ng anak ko order ulit ako dito,0.7778,0.2222,True,Thank you! My child really loves it; I'll order from here again.
+Masyado pla sila malaki size.,0.75,0.25,True,They're actually too big.
+Binenta ko nalnag s iba,0.6667,0.3333,True,I just sold it to someone else.
+Thank you seller at kay kuya rider complete order legit seller kaya dito na kayo umorderang ganda ng mga items,0.7895,0.2105,True,"Thank you to the seller and the rider! The order is complete and the seller is legit, so you should order from here. The items are so beautiful!"
+"Ganda, bagay sa, baby ko.. Marming slmat sa uulitin po",0.7,0.3,True,"It's beautiful and looks great on my baby. Thank you so much, I'll definitely order again!"
+Complete order Kaso ang laki ng naorder ko po Overall goods naman po ung items.,0.6,0.4,True,"The order is complete, but I ordered a size that's too big. Overall, the items are good."
+My baby boy love the slipper...,0.2,0.8,True,My baby boy love the slipper...
+"Thank you po seller,,shoppe at Kay kuya rider...",0.625,0.375,True,"Thank you to the seller, Shopee, and the delivery rider."
+"masyadong maganda yung sa pictures, pero fair enough naman sa price",0.7778,0.2222,True,"It looks too good in the pictures, but it's fair enough for the price."
+Sana lhat ng shop ktulad nyo maaus at mganda ang quality,0.5556,0.4444,True,I wish all shops were like yours—reliable and with great quality.
+Maganda sya at mukang matibay but ang liit sizes nila .,0.6667,0.3333,True,"It's nice and looks durable, but the sizes run small."
+!Thankyou Seller at kay kuyang Rider,0.6,0.4,True,Thank you to the seller and the rider!
+good item order received well pack no damage thank you very much,0.0909,0.9091,True,good item order received well pack no damage thank you very much
+Very nice ng product bilis dumating Ganda Niya nagustuhan Ng anak ko,0.6667,0.3333,True,"The product is very nice and arrived quickly. It's beautiful, and my child loves it."
+Very good ang item....sipag ni kuya kahit gabi na ehh diniliver parin,0.4545,0.5455,True,The item is great. The rider was so hardworking; they still delivered it even though it was already late.
+True to size Super sulit piso deal,0.3333,0.6667,True,True to size. A great value for a one-peso deal.
+High quality parang sa mall pero mura lng sulit bayad,0.5556,0.4444,True,"High quality, just like the ones in the mall, but affordable. It's definitely worth the money."
+maganda po malambot cya at sakto ang color pinadala at wlang damage salamat seller,0.6154,0.3846,True,"It's nice and soft, the color sent is correct, and there's no damage. Thank you, seller!"
+"My order is dinosaur base on your available variation, but I received paw-patrol.",0.1818,0.8182,True,"My order is dinosaur base on your available variation, but I received paw-patrol."
+Pls remove na lang to your ads kung wala na kayong stock,0.6667,0.3333,True,Please just remove this from your ads if you're out of stock.
+"For example, the text design displayed says ""dinosaur"" while the actual item says ""happy baby"".",0.0667,0.9333,True,"For example, the text design displayed says ""dinosaur"" while the actual item says ""happy baby""."
+Maganda super like ng anak ko..what you see is what you get.. thanks much seller..legit seller po kayo..and shoppee..God bless..,0.3913,0.6087,True,"It's great, and my child really loves it. What you see is what you get. Thank you so much, seller. You're a legit seller, and so is Shopee. God bless."
+Expecting sept 18 dadating parcel i order ng madali kase need pero tagal dumatig pinaikot ikot ung parcel,0.5,0.5,True,"I expected the parcel to arrive on Sept 18. I ordered it urgently because I needed it, but it took so long to arrive because it kept getting routed around."
+maganda naman ang item..pero makapit masyado ang dumi at mahirap i brush...pero okay din naman..thanks seller and shoppee,0.65,0.35,True,"The item is nice, but dirt sticks to it too easily and it's hard to brush off... but it's still okay. Thanks to the seller and Shopee!"
+"Sobrang nagustuhan ng dalawang kiddo namin Nag add 1 size kami, sakto lang sa paa nila.",0.6667,0.3333,True,"Our two kids really loved them. We sized up by one, and they fit their feet perfectly."
+Ang gnda ng product ngustuhan ng ank qo..ung sukat tama s inorder qo..slmat po seller at kuya rider .oorder po aq ulit,0.7895,0.2105,True,"The product is great, and my child loves it. The size is exactly what I ordered. Thank you to the seller and the rider. I'll definitely order again!"
+Sobrang ganda po ng product.,0.75,0.25,True,The product is really beautiful.
+Nakuha ko sya 1 peso.,0.75,0.25,True,I got it for 1 peso.
+Thank you so much seller kahit yung isa items mali ng color masaya pa din panganay ko thank you po sa magnda slippers,0.5652,0.4348,True,"Thank you so much, seller! Even though one of the items was the wrong color, my eldest is still happy. Thank you for the beautiful slippers!"
+I'm satisfied to my order thank you seller and to delivery man the color is but the size is big pro ok ndin,0.1667,0.8333,True,"I'm satisfied with my order. Thank you to the seller and the delivery rider. The color is fine, but the size is a bit too big; it's still okay, though."
+Maganda po xha at want n want po ng anak ko..,0.7778,0.2222,True,It's beautiful and my child really loves it.
+Maganda po sobra.. Sakto lang din yung sizes na nabili ko.,0.8182,0.1818,True,It's really beautiful. The sizes I bought fit perfectly too.
+2yrs old plng anak ko ..sakto sknya size 28-29 .. At nagustuhan nia design.,0.4444,0.5556,True,"My child is only 2 years old, and size 28-29 fits them perfectly. They also liked the design."
+Suuupeer Cute ang lambot sa paa at ang ganda ng color..bagay na bagay sa baby q..I will order again!..,0.6111,0.3889,True,Super cute! They're soft on the feet and the color is lovely. They look perfect on my baby. I'll definitely order again!
+Ang Ganda ng slippers kaso dalawa binili ko Malaki Yung Isa ok na sana mali Yung Isa,0.75,0.25,True,"The slippers are beautiful, but I bought two and one of them is too big. It would've been great, but one is the wrong size."
+Maganda Sana Yung slippers kaso ibang size nmn binigay dapat sinusunod NYU Kung Anu ang inorder ..,0.5385,0.4615,True,"The slippers are actually nice, but they sent the wrong size. You should follow what was ordered."
+Ang ganda at malambot sa paa kaya nagus2han NG bunso ko,0.9,0.1,True,"It's beautiful and soft on the feet, so my youngest child loves it."
+Antagal natengga sa delivery hub.,0.5,0.5,True,It was stuck at the delivery hub for so long.
+Ok naman ang items maganda ang style.,0.6667,0.3333,True,"The items are okay, and the style is nice."
+"Sobrang tagal dumating,pero maganda siya sakto sa anak ko maganda quality niya",0.8333,0.1667,True,"It took forever to arrive, but it's nice and fits my child perfectly. The quality is great."
+"Maganda po lahat,thank u shoppee,thanks seller,oorder ako ulit sa susunod",0.6667,0.3333,True,"Everything is great! Thank you, Shopee and seller. I'll order again next time."
+Nice.. highly recommended ang shop na ito.,0.5,0.5,True,Nice.. I highly recommend this shop.
+Ang gnda sulit na sulit ang bayad,0.7143,0.2857,True,It's so beautiful and definitely worth the money.
+Sobrang laki ng size.. hehe pero maganda po ang tsinelas.,0.5556,0.4444,True,"The size is way too big, haha, but the slippers are nice."
+Maganda ung item pero super tagal dumating.,0.7143,0.2857,True,"The item is nice, but it took a really long time to arrive."
+Hnd na nkaabot pang gift,0.3333,0.6667,True,It didn't arrive in time to be a gift.
+Maganda yung products pero dapat add size ka masungit yung rider,0.6667,0.3333,True,"The products are great, but you should size up. The rider was rude."
+Tnxz seller n gustuhan ng baby q un sleeper nya mganda at malambot,0.7,0.3,True,Thanks seller! My baby likes the sleeper; it's nice and soft.
+Ang cute Ng design..maganda xa bili Ako ulit iBang kulay nmn,0.6,0.4,True,The design is so cute and it looks great. I'll buy it again in a different color.
+"Malambot po sa paa ng anak ko at nagustuhan nya,sakto lng ang size na nakuha ko sa kanya,order ako ulit sa sunod.. thank you po",0.8462,0.1538,True,It's soft on my child's feet and they like it. The size I got for them is just right. I'll order again next time. Thank you!
+Dinosaur cartoon design ang inorder ko size 26 pero crocs style slipper ang nareceive ko.,0.5385,0.4615,True,"I ordered the dinosaur cartoon design in size 26, but I received Crocs-style slippers instead."
+Sana po seller sa susunod tingnan nyo muna po yung order bago nyo ideliver.,0.8333,0.1667,True,I hope the seller checks the order first before delivering it next time.
+Nalungkot tuloy anak ko.excited pa naman sya sa bago nyang slipper tapos ganun ang nangyari.,0.75,0.25,True,"My child is sad now. They were so excited for their new slippers, and then this happened."
+Ang lalaki masyado ng pag ka sizes nya Mas malaki doon sa totoong size !,0.6667,0.3333,True,The sizing is way too big. It's larger than the actual size!
+"2nd purchase, but this time not the same quality as the 1st order.",0.1,0.9,True,"2nd purchase, but this time not the same quality as the 1st order."
+Its cheap though so maybe its fair.,0.2,0.8,True,Its cheap though so maybe its fair.
+iba ang dumating tas ang laki pa ewan ko nga sa seller but good nman tong dumating tsaka nya gagamitin pag malaki na xa,0.619,0.381,True,"I received the wrong item and it's way too big—I don't know what the seller was thinking—but the one that arrived is actually good, so they'll just use it once they've grown."
+okay naman kaso need mag adjust ng size kasi mejo maliit sa anak ko ung size ...,0.5714,0.4286,True,"It's okay, but I need to adjust the size because it's a bit too small for my child."
+Maganda Naman Mali lng siguro ung size akala ko malaki na Yung zise 25 para sa 3 years old maliit Pala,0.6875,0.3125,True,"It's nice, but I think the size is wrong. I thought size 25 would be big enough for a 3-year-old, but it turns out it's too small."
+Oorder ako uli dito sa store na itotnx u seller.,0.625,0.375,True,I'll order from this store and seller again.
+Wrong size pinadala nyu sayang di kasya sa anak ko.. Order ko size 30-31 ang pinadala 32-33 ..,0.6154,0.3846,True,"You sent the wrong size; it's a shame it doesn't fit my child. I ordered size 30-31, but you sent 32-33 instead."
+"Iba lang yung nasa picture,mas maganda yung nasa picture,iba yung naka sulat sa gilid.pero ok na din.",0.5625,0.4375,True,"It's different from the photo; the one in the picture looks better, and the text on the side is different too. But it's still okay."
+Seller dont provide complete details and put false information!,0.25,0.75,True,Seller dont provide complete details and put false information!
+"Ang ganda nya sa personal nakaka tuwa , what you see is what you get.. thank you",0.3333,0.6667,True,It looks great in person and I'm really happy with it. What you see is what you get. Thank you!
+Napaka ganda po for its small price kala ko malaki sa anak ko dipala salamat seller,0.625,0.375,True,"It's really beautiful for such a low price. I thought it would be too big for my child, but it's not. Thank you, seller!"
+Order ako ulit iba kulay ang ganda,0.8333,0.1667,True,I'll order again in a different color; it's so beautiful.
+ok namn kaso wrong color aky blue Sabi ko pink dumating,0.2222,0.7778,True,"It's okay, but the color is wrong. I ordered pink, but blue arrived."
+basa yung loob nung slippers pagdating,0.5,0.5,True,The inside of the slippers were wet when they arrived.
+Maganda po parehas.. Thankyou seller at mabilis lang dumating.,0.8889,0.1111,True,"Both are great. Thank you, seller! It arrived quickly."
+"Kakadismaya wrong size pinadala ng seller kainis, sana icheck mabuti kung anong size un inorder at double check pa ulit bago ipaship",0.65,0.35,True,This is so disappointing; the seller sent the wrong size. It's so frustrating. I wish they would check carefully which size was ordered and double-check it again before shipping.
+Thank you very much for this product seller!,0.125,0.875,True,Thank you very much for this product seller!
+Dito na ako bibili ng mga needs namin,0.75,0.25,True,I'll just buy our essentials here.
+Sakto lang sa anak ko kabilis din dumating thankyou kuya rider,0.8182,0.1818,True,It fits my child perfectly and arrived quickly. Thank you to the rider!
+Ang ganda ng quality for its price.,0.4286,0.5714,True,The quality is great for the price.
+thank u seller happy si baby s pink dino slides nia,0.2857,0.7143,True,"Thank you, seller! The baby is happy with their pink dino slides."
+"Okay naman masaya ang kids ko, maganda naman sya kaso mali ako ng size na napindot, malaki pala yung sizes heehehhe",0.6667,0.3333,True,"It's okay, my kids are happy. It's nice, but I accidentally selected the wrong size; it turns out the sizes run large, haha."
+Ang cute then yung quality goods na goods for its price,0.2727,0.7273,True,"It's cute, and the quality is great for the price."
+Thank you seller super ganda at maayos ang item kasyang kasya sa anak oorder po ako ulit,0.7059,0.2941,True,"Thank you, seller! The item is beautiful and in great condition. It fits my child perfectly. I'll definitely order again!"
+goods naman medyo may allowance pa sakanila kala q kase hindi ganun kalaki ung 34-35 tas 32-33 overall okay naman nagustuhan nila ung slippers,0.5,0.5,True,"It's good; there's still a bit of extra room for them. I thought the 34-35 and 32-33 sizes wouldn't be that big. Overall, it's fine, and they liked the slippers."
+maganda sya ang lambot nagustuhan ng anak q super ganda thank you seller and thank you so much shopee dahil sa 70% off,0.55,0.45,True,"It's beautiful and so soft; my child loves it. It's super nice! Thank you, seller, and thank you so much, Shopee, for the 70% off."
+"thank u po seller una di ako naniniwala but still totoo godbless po sa shop mo , nawa may madami kapo buyer",0.5294,0.4706,True,"Thank you, seller! At first, I didn't believe it, but it turned out to be true. God bless your shop; I hope you get many more buyers."
+Malaki pa sa anak ko pero okay lng kasi bilis naman nia lumaki.,0.7273,0.2727,True,"It's bigger than my child, but it's okay because they grow so fast."
+Thanks seller sa fast delivery.,0.4,0.6,True,"Thank you, seller, for the fast delivery."
+thankyou po nagustohn po ng baby ko.. super like po nia dinosour.,0.6364,0.3636,True,Thank you! My baby liked it... they really love the dinosaur.
+"Maganda malambot sa paa, sakto ang size sa anak ko",0.8,0.2,True,"It's nice and soft on the feet, and the size fits my child perfectly."
+Item received.maganda sya Thanks seller and kuya rider,0.5556,0.4444,True,Item received. It's nice. Thanks to the seller and the rider!
+maganda po cxa quality po sa susunod oorder ulit po ako para sa aking mga anak thanks po,0.7647,0.2353,True,The quality is great. I'll order again next time for my children. Thank you!
+"Ang ganda po nagustuhan ng anak ko, sakto lang sa kanya ang size.",0.8462,0.1538,True,It's beautiful and my child loves it; the size fits them perfectly.
+Maganda nagustohan Ng bbykotama lng dn sa paa nya.tnx seller and rider God bless,0.8,0.2,True,"It's nice and my baby likes it; it fits their foot perfectly. Thanks to the seller and rider, God bless."
+Tuwang tuwa ung bunso ko ang ganda ng kulay Well prder again thanks seller Eps sa lunes dala ako food kain tayo sa school hahahaha,0.4783,0.5217,True,"My youngest is so happy, the color is beautiful! I'll definitely order again, thanks seller. Eps, I'll bring food on Monday, let's eat at school hahahaha."
+.Thankyou nagustushan ng baby ko,0.8,0.2,True,"Thank you, my baby liked it."
+T.y kay seller ang bilis ng ship.. At kay kuya driver.,0.625,0.375,True,"Thanks to the seller for the fast shipping, and to the delivery driver as well."
+"Ang ganda ng quality ng slippers, thank you so much!",0.4,0.6,True,"The quality of the slippers is great, thank you so much!"
+Ang cuuuute Ang lambot sa Paa okay to sa mga kids na malalapad Ang Paa Thankyou shopee & seller,0.75,0.25,True,"So cute! It's really soft on the feet. This is great for kids with wide feet. Thank you, Shopee and seller!"
+"Super ganda parang sa mall ko nabili gustong gusto nang anak ko thank you seller,.",0.7333,0.2667,True,"It's really beautiful, it looks like I bought it from a mall. My child loves it! Thank you, seller."
+Magnda sya gustong gusto ng jonak8z ko salama kay seller at kay kuya na nag diliver,0.8333,0.1667,True,It's beautiful; my jonak8z really loves it. Thanks to the seller and the delivery rider.
+Thank you shoppe happy Ang baby ko,0.4286,0.5714,True,"Thank you, Shopee! My baby is happy."
+Magnda Po Yung tsinelas sakto sa anak ko mapapaorder uli,0.7778,0.2222,True,The slippers are nice and fit my child perfectly. I'll definitely order again.
+goods ang item.tnx seller..I'll by it again,0.3333,0.6667,True,"The item is great. Thanks, seller! I'll buy it again."
+"Responsive seller, honest, kung hindi avail yung variation na gusto mo mag update sya kung ano lng avail, what you see is what you get.",0.4286,0.5714,True,"The seller is responsive and honest; if the variation you want isn't available, they'll update you on what's in stock. What you see is what you get."
+"I love it, thank you ate seller",0.3333,0.6667,True,"I love it, thank you, seller!"
+To the highest levelv ang saya ng bunso ko ..kaya nag order pa ako ulit .,0.6154,0.3846,True,"My youngest is beyond happy, so I ordered again."
+maganda CIA Tama lng sa junakis q....pancin q sa iBang shop Mura lng cia ...over all maganda ung sleepers malambot lng.,0.6429,0.3571,True,"It's nice and fits my child perfectly. I noticed it's cheaper in other shops. Overall, the slippers are great and soft."
+Ang Ganda Ng slippers nagustuhan din Ng mga customers ko madami na ako nabili next time ulit bibili ulit ako kapag my Pera,0.6957,0.3043,True,"The slippers are great, and my customers love them too. I've already bought a lot, and I'll definitely buy more once I have the money."
+Ang cute and very comfy sa paa ng bata.,0.5556,0.4444,True,It's cute and very comfy on the child's feet.
+Kasing lambot ng unan gustong gusto ng anak ko,0.7778,0.2222,True,It's as soft as a pillow; my child really loves it.
+"Sobrang gnda po, ngustuhan ng mga anak ko, nxt tym po ulit",0.8889,0.1111,True,It's so beautiful! My kids loved it. I'll order again next time.
+Ang ganda po ng slipper at mura tnx po seller at kay kuya rider,0.9167,0.0833,True,The slippers are really nice and affordable. Thanks to the seller and the delivery rider!
+Maganda khit mdyo malaki konti sa baby boy q.,0.5714,0.4286,True,"It's nice, although it's a bit too big for my baby boy."
+ang ganda ng slippers nagustuhan ng anak ko tuwang tuwang,0.9,0.1,True,The slippers are so beautiful; my child loves them and is absolutely thrilled.
+Mhirap lng linisin mkpit dumi pero cute,0.1667,0.8333,True,"It's just hard to clean because dirt sticks to it, but it's cute."
+Salamat shopee bought it for only 5 pezosxzxcc,0.4,0.6,True,"Thanks, Shopee! I bought this for only 5 pesos."
+Sobrang nagustuhan ko ung slippers ng mga anak ko.,0.875,0.125,True,I really love my children's slippers.
+At syempre nsgustuhan dn tlga nla.,0.75,0.25,True,"And of course, they really liked it too."
+Next time mag order ulit ako ng mas malalaking sizes.,0.625,0.375,True,I'll order larger sizes next time.
+Good Nman subrang Tagal nga lang dumating,0.5714,0.4286,True,"It's good, it just took a really long time to arrive."
+What you see is what you get pero malambot sya baka maputol agad.,0.3846,0.6154,True,"What you see is what you get, but it's flimsy and might break easily."
+Salamat sa shoppe ks may new shinilas nman mga kids ko!,0.4444,0.5556,True,"Thanks to Shopee, my kids have new slippers!"
+Dito n ulit ako order para alam ko n sizes,0.75,0.25,True,I'm ordering from here again because I already know the sizes.
+Thank you tama po yung order ko sako sa anak ko nagustuhan po nya ..d na napicturan sinuot na po kasi agad slamat po,0.8261,0.1739,True,Thank you! My order for my child was correct and they loved it. I wasn't able to take a photo because they wore it right away. Thanks!
+Super cute and mukhang matibay namn.,0.1667,0.8333,True,Super cute and looks durable.
+Thank you seller and shoppee,0.2,0.8,True,Thank you seller and shoppee
+"Ang cute talga nito nakailang order na PO Ako ,thank you always Tama Yung pinadala nyo saakintill next transactions PO",0.5294,0.4706,True,This is really cute! I've ordered from here several times already. Thank you always. You sent the right item; until the next transaction!
+Maganda un item nkakatuwa ang cute nya malambot sya i think matibay sya i will order ulet nxtym...tnx u sa rider,0.625,0.375,True,"The item is great and so cute. It's soft, and I think it'll be durable. I'll order again next time... thanks to the rider!"
+Ang ganda ng slipper saktong sakto sa baby ko tuwang tuwa cya.salamat seller.sa uulitin.5 star kau skn,0.6667,0.3333,True,"The slippers are so nice and fit my baby perfectly; they're so happy with them. Thank you, seller! I'll definitely order again. 5 stars from me!"
+maganda ang quality ng slippers na ito gift ko para sa aking little baby boy sana magustuhan nya salamat ng marami sa seller,0.7727,0.2273,True,The quality of these slippers is great. This is a gift for my little baby boy; I hope they like them. Thank you so much to the seller!
+Maganda ung sinelas kaya lng hndi kasya maliit pala sya.hndi ko n npicturan kc nabenta ko agad s kapitbahay..sayang maganda p naman.,0.8421,0.1579,True,"The slippers are nice, but they didn't fit because they're too small. I wasn't able to take a photo since I sold them to my neighbor right away. It's a shame because they're actually really nice."
+mdyo malki lang unti sa anak ko pero magnda sya maganda dn quality tapos mura lang thankyou seller order ult ako,0.7895,0.2105,True,"It's a bit too big for my child, but it's nice and the quality is good. It's also affordable. Thank you, seller! I'll order again."
+Wala aqng masbi ang ganda Nia sakto lang din sa anak ko tuwang tuwa po sia,0.8462,0.1538,True,"I'm speechless, it's so beautiful! It fits my child perfectly, and they're so happy."
+Ang ganda ng slippers na to at nagustuhan ng anak ko..thank u shoppee at sa seller.,0.8,0.2,True,"These slippers are so nice and my child loves them. Thank you, Shopee and the seller!"
+mganda Tama lng ung sukat na inorder ko para sa 8 at 9yrold ko na anak..,0.9231,0.0769,True,It's nice. The size I ordered for my 8 and 9-year-old children fits perfectly.
+"Although i picked the correct measurement, malaki siya sa paa ng anak ko.",0.7,0.3,True,"Although I picked the correct measurement, it's too big for my child's foot."
+"True to size, sna magustuhan ng anak ko gift q s kanya..",0.625,0.375,True,"True to size, I hope my child likes the gift I got for them."
+Ang cute nya saka mgagamit ng anak ko ng matagal tama lang ung size thanks seller,0.6875,0.3125,True,"It's so cute, and my child will be able to use it for a long time. The size is just right. Thanks, seller!"
+"Bagay sa anak ko 4 yrsold, sakto ung size, order po ako ulit nextym",0.6154,0.3846,True,It fits my 4-year-old perfectly; the size is just right. I'll order again next time.
+Mura PA. Dami rin nagandahan na chizmosa sa slipper NG anak ko,0.75,0.25,True,It's so affordable. Even the nosy neighbors loved my child's slippers.
+"Ang Ganda ng item nagustuhan ng mga anak ko, kaso hindi ko nakunan ng picture",0.8,0.2,True,"The item is beautiful and my kids loved it, but I wasn't able to take a photo."
+Good quality napaka ganda dimo pag sisihan na dito ka umorder ty po seller,0.8182,0.1818,True,"Good quality and very beautiful. You won't regret ordering from here. Thank you, seller!"
+Ganda ng item super lambot Sya.,0.5,0.5,True,The item is beautiful and super soft.
+Nagustuhan ng Anak ko thank u seller.,0.8333,0.1667,True,"My child liked it, thank you seller."
+Ang ganda ng tsinelas napaka lambot sa paa ng apo ko tywang tuwa cya,0.7273,0.2727,True,The slippers are beautiful and very soft on my grandchild's feet; they are so happy.
+Maganda sya bagay sa anak kong pogi favorite color nya kc ito salamat shoppee,0.5385,0.4615,True,"It's beautiful and it suits my handsome son because this is their favorite color. Thank you, Shopee!"
+Super Ganda po nang dumatengthanyou seller sobrang nagustuhan ng anak ko,0.9,0.1,True,"It looks great now that it's arrived! Thank you, seller. My child really loves it."
+Super Ganda sa murang halaga Wala ako masabi Godbless you more Po,0.5,0.5,True,It's super beautiful for such an affordable price. I'm speechless. God bless you more!
+"Sarap isuot ,,npkalambot,,ngustuhan ng ank ko ,,,worth it...",0.5,0.5,True,So comfortable to wear and very soft. My child liked it; it's worth it.
+Thank you po nagustuhan Ng mga ank ko maganda po good quality,0.6364,0.3636,True,Thank you! My kids loved it; it's beautiful and of good quality.
+Saktong sakto ang size 31 sa 4yrsold kong anak...laki kase syang bata...salamat po.,0.4615,0.5385,True,Size 31 fits my 4-year-old perfectly... they're quite big for their age... thank you.
+Ang ganda nya sakto lang yon size para sa anak ko 3yo 28/29,0.8,0.2,True,"It's really nice, and the size is just right for my 3-year-old (size 28/29)."
+thank you po.saktong sakto ang size sa baby kung 4yrs old.at nagustuhan nya.,0.6154,0.3846,True,"Thank you! The size is a perfect fit for my 4-year-old, and they love it."
+Thanks super nagustuhan ng anak q .,0.6,0.4,True,"Thanks, my child really liked it."
+love na love ng anak ko.. thank u seller sa fast delivery,0.5455,0.4545,True,"My child loves it so much! Thank you, seller, for the fast delivery."
+Ang Ganda tama Ang size n bnigay...ngudyhan Ng ank ko,0.875,0.125,True,It's beautiful and the size sent was correct... my child liked it.
+happy nNman po ang collector ng dinausor..thankyou seller more sales to come,0.4545,0.5455,True,"The dinosaur collector is happy once again. Thank you, seller! Wishing you more sales to come."
+Ang lambot at ang ganda ng quality nya gusto ng anak ko,0.8333,0.1667,True,It's so soft and the quality is great; my child loves it.
+Super ganda love na love sha anak ko.,0.5714,0.4286,True,It's super beautiful; my child loves it so much.
+Mgnda nagustuhan Ng anak ko Kase Ang tagal lang madeliver,0.8,0.2,True,"It's nice and my child liked it, it just took a long time to be delivered."
+Good quality hndi na pinabayaran ng rider slmat seller,0.5556,0.4444,True,"Good quality. The rider didn't ask for payment. Thanks, seller!"
+Goods na goods mabilis dumating natuwa anak ko,0.75,0.25,True,"It's great, it arrived quickly, and my child loved it."
+Maganda quality kaya lang kulang item delivered Hayy sayang,0.4444,0.5556,True,"The quality is good, but some items were missing from the delivery. Such a shame."
+Super love nya mga dinosaurs,0.4,0.6,True,They really love dinosaurs.
+thank you seller ang comfy sa paa ng baby ko,0.7,0.3,True,"Thank you, seller! These are so comfy on my baby's feet."
+Ang cute po ..skto s paa ng baby q,0.7143,0.2857,True,So cute! It fits my baby's feet perfectly.
+Maganda LNG kaso IBA yung size,0.5,0.5,True,"It's nice, but the size is wrong."
+Okay naman sya sakto yung size,0.5,0.5,True,"It's okay, the size is just right."
+Thank you seller piso q lang xa nbili sayang at isa lang nbili q...sana next time may piso deals po ulit....,0.6111,0.3889,True,"Thank you, seller! I only bought this for one peso. It's a shame I only got one... I hope there are one-peso deals again next time."
+Malaki pa sa apo ko ang size na napili ko.pero ang ganda nya hinde barat.hinde mabigat.salamat,0.7778,0.2222,True,"The size I chose is even bigger than my grandchild, but it's really nice and doesn't look cheap. It's not heavy, either. Thank you."
+Maganda siya big size ngs lang hehe pero okay lang magagamit din naman ng anak ko pag lumaki laki na,0.6842,0.3158,True,"It's nice, just a bit too big, but that's okay—my child can use it once they grow a bit more."
+"NDRRMC: (8:30PM, 09Dec22) Orange Rainfall Warning sa Eastern Samar at Samar.",0.2222,0.7778,True,"NDRRMC: (8:30PM, 09Dec22) Orange Rainfall Warning for Eastern Samar and Samar."
+"Nagbabanta ang matinding pag-ulan, pagbaha, at pagguho ng lupa.",0.8,0.2,True,"Heavy rain, flooding, and landslides are looming."
+"ok naman, kaya lang over size yung na order ko malaki pa sa nga anak ko,",0.8667,0.1333,True,"It's okay, but the one I ordered is oversized—it's even bigger than my kids."
+"Thank you po seller and the delivery boy , max is so happy to wear it..",0.1667,0.8333,True,Thank you to the seller and the delivery rider; Max is so happy to wear it.
+"Subrang nagustuhan po ng anak kuh,.at sakto lang po sa paa nya verry nice po",0.7333,0.2667,True,"My child really loved it, and it fits their foot perfectly. Very nice!"
+Hndi pala totoo ang 17cm na size.. Malaki pa sa baby ko..dapat pala 28-29 yung inorder ko,0.8125,0.1875,True,The 17cm size isn't actually accurate. It's even bigger than my baby. I should have ordered the 28-29 instead.
+Ang ganda sana kaso malaki pa pla ang naorder ko..next time order ulit ako,0.7857,0.2143,True,"It's really nice, but it turns out I ordered a size too big. I'll order again next time."
+Super hganda at saktu sa paa ng anak ko.,0.6667,0.3333,True,Super beautiful and fits my child's feet perfectly.
+Thank you seller must buy again,0.1667,0.8333,True,"Thank you, seller! I'll definitely buy from you again."
+Nagustuhan ng baby ko tuwang tuwa xa..OK naman ang size salamat,0.8889,0.1111,True,"My baby loves it and is so happy. The size is fine, thank you."
+Sobrang tagal dumating at hndi responsive si seller,0.6667,0.3333,True,"It took forever to arrive, and the seller was unresponsive."
+Sobrang ganda po nagustuhan ng anak ko...thankyou shoppe,0.75,0.25,True,"It's so beautiful, my child loved it... thank you Shopee."
+maganda tlaga xa nagustuhan ng mga umorder sa akin salamat po ng marame,0.9167,0.0833,True,It's really beautiful; the people who ordered from me loved it. Thank you so much!
+Medyo malaki sya sa anak ko.,0.8333,0.1667,True,It's a bit too big for my child.
+"super ganda, thanks seller at sa mamang driver na naghatid.",0.7,0.3,True,It's super beautiful! Thanks to the seller and the driver who delivered it.
+Anq qanda nya malambot xia sa paa..qus2nq qus2 nq bunso qko..naqpapabili tuloy unq kua namin..,0.6667,0.3333,True,"It's so beautiful and soft on the feet. My youngest really loves it, and now our eldest wants one too."
+very nice po lab it,0.25,0.75,True,"It's very nice, I love it!"
+Maganda at sakto lang sa baby ko.,0.8571,0.1429,True,It's nice and fits my baby perfectly.
+Ang cute.....tuwang tuwa Ang bebelaove ko ayaw n nga Nia hubarin...,0.6667,0.3333,True,So cute! My baby loves it so much they don't even want to take it off.
+Sobrang ganda po.. wala na akung masabi sobrang salamat po,0.8889,0.1111,True,It's so beautiful... I'm speechless. Thank you so much!
+Ganda Po..gustong gusto ng Anak ko..Gaan sa paa at malambot daw..thanks seller..,0.8667,0.1333,True,"It's beautiful! My child really loves it. They said it's lightweight and soft on the feet. Thanks, seller!"
+My baby likes it a lot.,0.25,0.75,True,My baby likes it a lot.
+Ang ganda.. malaki lng ng onti pero ayos na rin po..thanks seller God Bless.,0.6923,0.3077,True,"It's beautiful. It's a bit too big, but it's still okay. Thanks, seller! God bless."
+Nice siya kung ano nasa pic.,0.5,0.5,True,It looks just like the picture.
+Yon talaga ang ma received mo.,0.75,0.25,True,That's exactly what you'll receive.
+Pwede sya pang regalothank you seller,0.3333,0.6667,True,"This would make a great gift. Thank you, seller!"
+Thankyou seller ..Super Ganda at lambot sa paa Ng mga kids ..worth it,0.5385,0.4615,True,"Thank you, seller! These are really beautiful and soft on the kids' feet. Definitely worth it."
+ang gaganda at ang lalambot sarap to sa paa ng bata salamat seller,0.75,0.25,True,"They're so pretty and soft! These feel great on the child's feet. Thank you, seller!"
+"Thank you po seller,,subrang ngustuhan Ng anak ko,,tuwang tuwa po xia",0.7273,0.2727,True,"Thank you, seller! My child really loved it; they're so happy."
+Ang ganda salamat seller at kay kuya rider more sales to come pa po sa shop mo,0.7333,0.2667,True,It's beautiful! Thank you to the seller and the rider. Wishing your shop more sales!
+What you see is what you get..saktong sakto sa paa ng anak ko,0.3571,0.6429,True,What you see is what you get. It fits my child's foot perfectly.
+piso lang pero super ganda at sulit ang item,0.7778,0.2222,True,"It only cost one peso, but the item is beautiful and totally worth it."
+Sobrang ganda po at sakto lang ang size,0.7143,0.2857,True,It's really beautiful and the size is just right.
+Ang cute quality xa padalaang order qna to,0.6,0.4,True,It's so cute and the quality is great; this is the order I received.
+Ganda nung Dino na chinelas malambot sya,0.7143,0.2857,True,The Dino slippers are great; they're so soft.
+Ang bilis dmating sktobs anak ko..,0.5,0.5,True,My child's order arrived so fast.
+Good product Ok rin ung price,0.4,0.6,True,Good product. The price is also okay.
+Super cute ng slippers legit..!,0.4,0.6,True,"These slippers are super cute, legit!"
+Ang cute hehe Sana nagustuhan nung umorder salamat shopee seller at sa lahat sa uulitin po,0.8125,0.1875,True,"It's so cute hehe. I hope the person who ordered liked it. Thank you to the Shopee seller and everyone, until next time!"
+Ganda po ng quality I love it thank you po,0.4444,0.5556,True,"The quality is great! I love it, thank you."
+thank you seller nakuha ko lang sya ng piso,0.7778,0.2222,True,"Thank you, seller! I only got it for one peso."
+Ganda item...sakto2 s baby nmin Ganda s paa,0.6667,0.3333,True,The item is lovely... it fits our baby perfectly. It looks great on their feet.
+Ang gnda ng sleeper's ng anak ko slamt seller,0.6667,0.3333,True,"My child's slippers are so nice, thank you seller!"
+Nagustuhan ng anak ko ang ganda ng tsinelas,0.875,0.125,True,My child loves how beautiful the slippers are.
+Ang gnda po xa tama po sa sukat,0.8571,0.1429,True,It's beautiful and fits perfectly.
+Mag and a po at tama ang size,0.6667,0.3333,True,It's nice and the size is correct.
+Super Ganda worth it to buy,0.2,0.8,True,It's really beautiful and worth buying.
+Thank you po quality po ung item,0.4286,0.5714,True,"Thank you, the item is of good quality."
+Tama lang size my allowance pa,0.6,0.4,True,"The size is just right, and there's still some extra room."
+Ang Ganda sakto size sa anak ko,0.7143,0.2857,True,It's beautiful and fits my child perfectly.
+Thank u seler at kua rider,0.5,0.5,True,Thank you to the seller and the rider.
+Nice gustong gusto ng anak ko.good quality,0.625,0.375,True,"Nice, my child really loves it. Good quality."
+Thank u po maganda yng product,0.5,0.5,True,"Thank you, the product is nice."
+Good guality Sakto SA asking anak,0.3333,0.6667,True,Good quality. It fits my child perfectly.
+Good quality Poh sya tnx seller,0.5,0.5,True,"It's good quality. Thanks, seller!"
+Good quality po sya salamaat,0.6,0.4,True,"It's good quality, thank you."
+maganda sya true s pic,0.6667,0.3333,True,It's beautiful and looks just like the picture.
+maganda at sakto ung sukat,0.8,0.2,True,It's nice and the size is just right.
+Ang Ganda tsinelas salamat po,0.8,0.2,True,"The slippers are beautiful, thank you!"
+"Super nice, maliit lang na order k sa anak k",0.75,0.25,True,"Super nice, just a small order for my child."
+Thank you seller for the 1 peso price.,0.1429,0.8571,True,Thank you seller for the 1 peso price.
+Photo not related sobrang laki pala ng sizes,0.375,0.625,True,The photo is unrelated; the sizes are actually way too big.
+Bhay s anak ko tsinilas Ang ganda nya,0.7143,0.2857,True,"Bestie, I got these slippers for my child. They're so beautiful!"
+Thank youu po 1 lang po binayaran ki,0.6667,0.3333,True,"Thank you, I only paid for one."
+wrong color boy Yung anak ko pink dumating,0.5714,0.4286,True,"Wrong color. I bought this for my son, but it arrived in pink."
+Kng 33 an size ng paa ng +1,0.75,0.25,True,If the +1's shoe size is 33.
+Sakto SA lang sa paa ng anak ko,0.875,0.125,True,It fits my child's foot perfectly.
+Maganda naman po sya kaso malaki size nya,0.75,0.25,True,"It's nice, but it's too big."
+Medyo malaki yung pambata pero ok lang,0.8333,0.1667,True,"The child's size is a bit big, but it's okay."
+ok nman kso malaki pla naorder ko,0.75,0.25,True,"It's okay, but it turns out I ordered a size that's too big."
+Maling size ang binigay nakakadismaya,0.6,0.4,True,They sent the wrong size; it's disappointing.
+maliit ang size ng slippers,0.6,0.4,True,The slippers are too small.
+Iba nasa photo sa fake.,0.25,0.75,True,The fake one is different from the photo.
+"Super ganda, ayaw n hubarin ng chikiting.",0.5,0.5,True,"It's so beautiful, the little one doesn't want to take it off."
+maganda kung ano yung nasa picture iyon din nakuha ko,0.7778,0.2222,True,It's great; I got exactly what was shown in the picture.
+Perfect love2x ng mga anak ko thank you po,0.625,0.375,True,"My kids love it, it's perfect. Thank you!"
+Cute saktong sakto sa paa ng anak ko,0.625,0.375,True,"Cute, it fits my child's feet perfectly."
+"Kung merong ZERO rate, ZERO dapat to eh!",0.1667,0.8333,True,"If zero were an option, this should be a zero!"
+sinungaling tong seller na to!,0.75,0.25,True,This seller is a liar!
+hnd to HONEST sa mga buyer nya!,0.6,0.4,True,They aren't honest with their buyers!
+"KUDOS dito sa ""SELLER daw kuno"" Napaka sinungaling!",0.8571,0.1429,True,"Kudos to this ""so-called seller."" Such a liar!"
+"Super cute at napaka colorful, gustong gusto ng mga kids at saka comfortable naman sa paa.",0.625,0.375,True,"It's super cute and very colorful; the kids love it, and it's comfortable on their feet."
+I will surely order again ng item na ito.,0.5,0.5,True,I will definitely order this item again.
+"Medjo kasya sa baby ko, good thing is may allowance pa para kasya hanggang pag 3 years old nya hehe.",0.6667,0.3333,True,"It fits my baby, and luckily there's some extra room so they can wear it until they're 3 hehe."
+Sobrang ganda Thanks po Saktong sakto sa 6yrs old son ko Thanks shoppee and sa store na to.. God bless po,0.4667,0.5333,True,It's really beautiful! Thank you. It fits my 6-year-old son perfectly. Thanks to Shopee and this store. God bless!
+Thank you so much seller d q na napicturan kasi excited yung mga pamangkin q.. thanks you also Kay kuya rider .,0.5294,0.4706,True,"Thank you so much, seller! I wasn't able to take a photo because my nieces and nephews were too excited. Thanks also to the rider!"
+Sa halagang isang piso nagka tsinelas ang anak ko hindi ko talaga inaasahan na totoo pala to maraming salamat po,0.9444,0.0556,True,My child got slippers for only one peso; I really didn't expect this to be true. Thank you so much!
+Medyo maliit nga lng pero good's nmn maganda order ulit aq mag adjust aq ng size sa sunod thank you po,0.625,0.375,True,"It's a bit small, but it's still good and looks nice. I'll order again and just adjust the size next time. Thank you!"
+Ang laki para sa 2 yrs old.. 31 sukat ng paa.. 31 order ko pero pang 5 yrs old,0.8182,0.1818,True,"It's too big for a 2-year-old. The foot measurement is 31, and I ordered size 31, but it's more like it's for a 5-year-old."
+Thanks shopee seller at kuya rider super like ng grandson kowe will order again this shop Godbless...,0.4118,0.5882,True,Thanks to the Shopee seller and the rider! My grandson really loves it. We will definitely order from this shop again. God bless!
+"Thank you Po seller maganda at tamang tama lng Po sa baby ko,,ty again",0.6923,0.3077,True,"Thank you, seller! It's lovely and fits my baby perfectly. Thanks again!"
+Sakto lang sa paa Ng anak at maganda Sia thanks Po sa uulitin Po ulit,0.7857,0.2143,True,"It fits my child's foot perfectly and it looks great. Thank you, I'll definitely order again!"
+"Pang 3rd order ko na to ang ganda kasi talaga at ang lambot magaan din,.",0.8462,0.1538,True,"This is my third time ordering this because it's really beautiful, soft, and lightweight."
+mganda sha... natiempuhan nbili ko sya ng piso:-):-):-):-):-)(∀),0.7143,0.2857,True,It's beautiful... I timed it right and got it for only one peso! :) :) :) :) :) (∀)
+"What you see, is what you get Thank you kaayo seller",0.1818,0.8182,True,"What you see is what you get. Thank you so much, seller!"
+Legit i order again later...sakto lang din sa kuya ko,0.7,0.3,True,"It's legit, I'll order again later... it fits my older brother just right too."
+Ok siya tuwang tuwa mga anak ko at malambot sa paa thankyou seller .,0.9091,0.0909,True,"It's great! My kids love it, and it's soft on the feet. Thank you, seller!"
+"Thankyou so much seller,saktu at gustong gusto ng anak Ko 2yrold...",0.6364,0.3636,True,"Thank you so much, seller! It fits perfectly and my 2-year-old really loves it."
+Happy ang aking kiddo.kasya kasya sa paa nya.thankyou seller,0.6364,0.3636,True,"My kid is happy. It fits their feet perfectly. Thank you, seller!"
+Maganda sya sulit po Nxt time order po ulit aq green nman,0.7,0.3,True,It's nice and worth it. I'll order the green one next time.
+Magnda Sana kaso maliit Pala s anak ko dapt pala 26_27 inorder ko,0.8182,0.1818,True,"It's nice, but it turned out to be too small for my child. I should have ordered size 26-27."
+Mejo maluwag lang ng konti sa baby ko.,0.75,0.25,True,It's just a little bit loose on my baby.
+Thankyou Po sobrang Ganda nagustuhan ng anak ko.,0.875,0.125,True,"Thank you! It's so beautiful, my child loved it."
+Mejo malaki sa anak ko ok na din ..maganda at mukuang maribay,0.8182,0.1818,True,"It's a bit too big for my child, but it's still okay. It's nice and looks durable."
+Ok.sya maganda at sakto lng sa junakis qothank you rin po kuya rider,0.7273,0.2727,True,It's nice and fits my child perfectly. Thank you too to the delivery rider.
+"Swak na Swak sa pamangkin ko, Ty seller and shopee",0.6667,0.3333,True,It fits my niece/nephew perfectly. Thank you to the seller and Shopee!
+Ang Ganda salamat seller what un see Is wat u got,0.5,0.5,True,"It's beautiful! Thank you, seller. What you see is what you get."
+Pangatlong beses Kuna po tong order.,0.6667,0.3333,True,This is my third time ordering this.
+Ang ganfa malambot sa paa salamat kuya rider at ki seller,0.9,0.1,True,It's so beautiful and soft on the feet. Thank you to the rider and the seller!
+Cuuuuttteeee.. love na love Ng mga kiddos..,0.6,0.4,True,So cute! The kids absolutely love it.
+Bet na bet ng aking anak.,0.75,0.25,True,My child really loves it.
+maganda lahat kaya lang namali ako ng pag pili ng design,0.8182,0.1818,True,"Everything is great, but I chose the wrong design."
+Ang Ganda Kala ko d kasya sakto lang pala sa kanya,0.8,0.2,True,"It's beautiful. I thought it wouldn't fit, but it actually fits them just right."
+Thank you seller nagustuhan po ng anak ko.. godbless,0.6667,0.3333,True,"Thank you, seller! My child liked it. God bless."
+Gandaaaa sakto sa anak ko order ako ulit blue naman haha,0.7,0.3,True,"It's so beautiful and fits my child perfectly! I'll order another one, but in blue this time haha."
+maganda sya hehehe thank u sa seller sa uulitin,0.7143,0.2857,True,"It's really nice, hehehe. Thank you to the seller, I'll definitely order again!"
+"Super ganda, nagustuhan ng anak ko salamat seller",0.875,0.125,True,"It's really beautiful; my child loved it. Thank you, seller!"
+maganda sobrang nagustuhan ng mga anak ko oorder uli ako,0.8889,0.1111,True,It's great! My kids really loved it. I'll be ordering again.
+wow thank u so much nagustuhan ng anak q ang ganda nya very affordable,0.5,0.5,True,"Wow, thank you so much! My child loved it; it's so beautiful and very affordable."
+Ang cute nagustuhan baby boy ko,0.8,0.2,True,"It's so cute, my baby boy loved it."
+"Super satisfied here .salamat tuwang tuwa bunso ko,Kya di na napicturan sinuot n po .sa uulitin po at bilis ng shipping",0.6111,0.3889,True,"I'm super satisfied. Thank you! My youngest is so happy that they already wore it, which is why I wasn't able to take a photo. I'll definitely order again. Shipping was also fast!"
+"Wrong item, wrong measurement indicated.",0.25,0.75,True,"Wrong item, wrong measurement indicated."
+Thank you seller and thank you shopee for the online shopping and discounts..God bless,0.1429,0.8571,True,Thank you seller and thank you shopee for the online shopping and discounts..God bless
+Kasya sa first born ko na dapat sa bunso ko yon.,0.6,0.4,True,"It fits my firstborn, but it was supposed to be for my youngest."
+"Thank you shopee nkuha ko lng cya ng piso kc new account+ shipping, and thank you seller and kuya rider n mabait.",0.5,0.5,True,"Thank you Shopee! I only got this for one peso because of my new account, plus shipping. Thanks also to the seller and the kind delivery rider."
+"Akala nya dinasour ., Bet n bet nya suotin medyo maluwag nmn sa paa nya pero okey lang..",0.6667,0.3333,True,"They thought it was a dinosaur. They really love wearing it; it's a bit loose on their feet, but it's okay."
+Nagustuhan ng sobra ng nephew kong 4yrs old.,0.6667,0.3333,True,My 4-year-old nephew absolutely loved it.
+Saktong sakto sakanya ang size na naorder ko.,0.5,0.5,True,The size I ordered fits them perfectly.
+At higit sa lahat nabili ko lang sya for only ₱1!!,0.7,0.3,True,"And best of all, I got it for only ₱1!!"
+Maganda yung product at napaka ayos ng customer service nila,0.6,0.4,True,The product is great and their customer service is excellent.
+goods na goods at sakto lang sa anak ko salamat po,0.7273,0.2727,True,"It's great and fits my child perfectly, thank you."
+...ganda nagustuhan ng baby q.ang bilis din dumating thanks sa seller at nag uupdate din.,0.7857,0.2143,True,It's beautiful and my baby loved it. It also arrived quickly; thanks to the seller for providing updates.
+"Okay naman, medyo malaki nga lang siguro mistake ko na yun dpat mga 28/29 lng yung size pero okay lang.",0.6471,0.3529,True,"It's fine, it's just a bit too big. It was probably my mistake; I should have gotten size 28 or 29, but it's okay."
+Ang ganda Ng tsinelas sobra nagustuhan na baby ko sakto lang ung size and Piso ko lang sya nabili,0.7895,0.2105,True,"These slippers are so beautiful! My baby loves them, the size is just right, and I only bought them for one peso."
+Maganda..magaan sa paa at malabot..nagustuhan ng aking anak..slamat po!,0.8333,0.1667,True,It's nice... lightweight and soft on the feet... my child liked it... thank you!
+Ang Gandaa Tamang Tama Lng sa mga Junakis koo Thank youu,0.5714,0.4286,True,It's so beautiful! It fits my kids perfectly. Thank you!
+Legit seller Salamat shoppee More sales sa seller Thank you,0.5,0.5,True,"Legit seller. Thanks, Shopee! Wishing the seller more sales. Thank you!"
+Tagal ng delivery.. Delay kc sya..,0.6,0.4,True,The delivery took a long time.. It was delayed..
+Nice shop.....bilis pa ng delivery ty,0.3333,0.6667,True,"Great shop! The delivery was fast too, thanks."
+Maganda Ang quality at malabot din siya sa paa nagustuhan Ng anak ko at mura lang siya kaya good job seller and Kay kuyang rider,0.8261,0.1739,True,"The quality is great and it's soft on the feet. My child likes it, and it's affordable too, so good job to the seller and the delivery rider!"
+mabilis lang nakarating order ko ang lambot nya sa paa tama lang ang size na napili ko walang damage atang ganda ng print nya,0.75,0.25,True,"My order arrived quickly. They're soft on the feet, the size I chose fits perfectly, there's no damage, and the print looks great."
+thank you seller super legit at super ganda,0.5,0.5,True,"Thank you, seller! It's super legit and really beautiful."
+Thank you po seller nagustuhan ng anak ko,0.75,0.25,True,"Thank you, seller! My child loved it."
+Thanks shopee thanks kay rider,0.5,0.5,True,"Thanks Shopee, thanks to the rider."
+Ang Ganda nagustohan ng anak ko thank you,0.75,0.25,True,"It's beautiful! My child loved it, thank you."
+"Tama lang sa anak ko,thank you",0.7143,0.2857,True,"It fits my child perfectly, thank you."
+super duper nice nagustohan ng mga kapatid ko,0.625,0.375,True,It's super nice; my siblings loved it.
+Ang ganda po .thank you,0.6,0.4,True,It's beautiful. Thank you.
+Ganda I love it Matibay din at magaan sa paa,0.7778,0.2222,True,"It's beautiful, I love it! It's also durable and lightweight on the feet."
+"Smooth,nice and comfortable sa tiil sa bta",0.2857,0.7143,True,"Smooth, nice, and comfortable on the child's feet."
+Maganda bagy sa kanya sakto -sakto po,0.5714,0.4286,True,It looks great on them and fits perfectly.
+Literal na Piso Thank you Seller,0.5,0.5,True,"It was literally one peso. Thank you, seller!"
+Hassle kz pag ibalik ko pa.,0.6,0.4,True,It's too much of a hassle to return it.
+mganda xa mura pa....tnx...bbili ko ulit nyan...,0.7143,0.2857,True,It's nice and affordable... thanks... I'll buy this again...
+Ganda po what u see is what u get thank u po,0.3333,0.6667,True,It's beautiful! What you see is what you get. Thank you!
+thank you seller and sa nagdeliver.,0.5,0.5,True,Thank you to the seller and the delivery rider.
+Maganda po sya tuwang tuwa anak ko thank yuo po,0.875,0.125,True,It's beautiful! My child is so happy. Thank you!
+Ang cute.. nagustuhan ng baby ko.. salamat po,0.875,0.125,True,It's so cute! My baby loves it. Thank you!
+ganda po ayaw na hubarin ng.anak ko,0.875,0.125,True,It's beautiful; my child doesn't want to take it off.
+"Ang laki pala, akala ko pang kids siya.",0.5,0.5,True,It's actually quite big; I thought it was for kids.
+maganda po at saktong sakto sa anak ko.,0.75,0.25,True,It's nice and fits my child perfectly.
+ok na ok nagustuhan ng mga kids!,0.8,0.2,True,"It's great, the kids loved it!"
+ang ganda sakto lng sa anak ko at ngustuhan nya,0.8889,0.1111,True,"It's beautiful, fits my child perfectly, and they love it."
+"Very nice and cute po, thank you",0.1429,0.8571,True,"It's very nice and cute, thank you."
+thank you ang ganda bagay sa anak ko,0.625,0.375,True,Thank you! It's beautiful and it looks great on my child.
+swak na swak hehe ty seller and Shopee,0.4286,0.5714,True,It fits perfectly! Thanks to the seller and Shopee.
+Thank you Seller Thank you Rider Thank you Shopee,0.3333,0.6667,True,Thank you Seller Thank you Rider Thank you Shopee
+Napaka gand po wla ako msbi sa ganda,0.7143,0.2857,True,"It's so beautiful, I'm speechless."
+Nagustuhan ng anak q .thank u po,0.8,0.2,True,My child liked it. Thank you!
+Maganda sya sakto lng sa anak ko,0.8333,0.1667,True,It's nice and fits my child perfectly.
+Ang ganda po subra nagustohan Ng anak ko,0.875,0.125,True,It's so beautiful; my child really loved it.
+Super like it para sa princess ko...,0.4286,0.5714,True,I really love it for my princess...
+Sobrang Ganda Po thank you po seller,0.6667,0.3333,True,"It's so beautiful! Thank you, seller."
+Maganda namn siya maliit lang sa anak ko,0.875,0.125,True,"It's nice, but it's just a bit small for my child."
+Thanks seller mganda xa sakto s anak ko,0.5,0.5,True,"Thank you, seller! It's nice and fits my child perfectly."
+Ang ganda mukhang tatagal talaga... Love it,0.4286,0.5714,True,It looks great and seems like it'll really last... Love it.
+cute malaki lng hintayin n lng kkumasya,0.25,0.75,True,"It's cute, just a bit too big; I'll just wait until it fits."
+Legit... Maganda saka malambot xa..,0.75,0.25,True,Legit... It's beautiful and soft.
+Super Ganda Sobranq nagustuhan ko thankyyy,0.75,0.25,True,"It's super beautiful! I really love it, thank you!"
+Thank you kuya rider at sa seller,0.7143,0.2857,True,Thank you to the rider and the seller.
+Thank you seller ang Ganda po,0.6667,0.3333,True,"Thank you seller, it's beautiful."
+maganda order uli aq ng ibng kulay,0.6,0.4,True,It's nice; I'll order another color.
+"Kasya sa ank ko nakakapogi , yayamanin",0.8,0.2,True,It fits my child and makes them look handsome and classy.
+Nagustohan ng dalawa kung anak thanks,0.6667,0.3333,True,"My two children liked it, thanks."
+Ang gaganda nagustuhan ng mga anak ko,0.8571,0.1429,True,They're so beautiful; my kids loved them.
+maganda at sakto sa anak ko,0.8333,0.1667,True,It's nice and fits my child perfectly.
+super nice nagustuhan ko lalo ng kids,0.4286,0.5714,True,"Super nice, I loved it, and the kids loved it even more."
+sobran ganda nagustuhan ng bebe ko,0.8333,0.1667,True,"It's so beautiful, my baby loved it."
+Tuwang tuwa baba dale ko Salamuch po,0.5,0.5,True,My baby is so happy. Thank you so much!
+sobrang ganda sakto lang sa anak ko,0.8571,0.1429,True,It's really beautiful and fits my child perfectly.
+Thanks seller I will order again,0.4,0.6,True,Thanks seller I will order again
+Maganda kagaya Ng nasa pic okc,0.75,0.25,True,It's as beautiful as the one in the picture.
+Maganda po sya thank you po,0.6667,0.3333,True,"It's nice, thank you!"
+Ang cute nya sa paa ..,0.8,0.2,True,It looks cute on the feet.
+Super nice talaga as in,0.3333,0.6667,True,"It's really super nice, seriously."
+Thank you seller maganda Po cya,0.6,0.4,True,"Thank you, seller! It's beautiful."
+Thank u seller and to rider,0.5,0.5,True,Thank you to the seller and the rider.
+Ang GAnda nya thank u po,0.8,0.2,True,"It's so beautiful, thank you!"
+Super ganda ..order ulit ako..,0.8,0.2,True,It's really beautiful! I'll order again.
+Ang cute pero medyo malaki,0.6,0.4,True,"It's cute, but a bit big."
+Ganda sakto sa anak ko,0.8,0.2,True,It's beautiful and fits my child perfectly.
+Ang ganda Thank you po...,0.6,0.4,True,It's so beautiful! Thank you.
+Maganda sakto sa anak ko,0.8,0.2,True,It's nice and fits my child perfectly.
+"Ayus na ayus mukang matibay,,",0.4,0.6,True,"It's great, looks durable."
+Maliit ung size prang ndi 30/31,0.5,0.5,True,The size is too small; it doesn't seem like a 30/31.
+My baby boy like it so much thankyou.,0.1429,0.8571,True,My baby boy like it so much thankyou.
+Super ganda tuwang tuwa baby ko,0.8,0.2,True,"It's really beautiful, and my baby loves it!"
+Ang Ganda sakto ang size.,0.6,0.4,True,It's beautiful and the size is perfect.
+Buy po ult Ako thank u,0.5,0.5,True,"I'll buy again, thank you."
+Mukha syang matibay at kasya sa anak ko,0.75,0.25,True,It looks sturdy and fits my child.
+"Thank you po,kasya sa anak Kong 6yrs old",0.5714,0.4286,True,"Thank you, it fits my 6-year-old."
+Access the GlobeOne app at to register.,0.2,0.8,True,Access the GlobeOne app at to register.
+Saktongsaktosa mga anak ko thankyouso much seller at ky kuyang rider,0.6,0.4,True,It fits my kids perfectly! Thank you so much to the seller and the delivery rider.
+Thank you seller sobrang gandaaaaaaaa kasyang kasya sa baby ko,0.7778,0.2222,True,"Thank you, seller! It's so beautiful and fits my baby perfectly."
+Get EXTRA 20 SMAC points when you redeem a 100 SMAC e-voucher in the PLDT Home Rewards marketplace.,0.0769,0.9231,True,Get EXTRA 20 SMAC points when you redeem a 100 SMAC e-voucher in the PLDT Home Rewards marketplace.
+Sobrang ganda tuwang tuwa anak ko at sakto kulay na binigay ni seller slamat po hnd aq nagcc n ng order sobrang sulit,0.7647,0.2353,True,"It's so beautiful! My child is so happy, and the seller sent the exact color. Thank you! I didn't even have to message them about the order. It's so worth it!"
+Wag kayong umorder sa buiset na shop na eto pinadalhan ako ng kulang at wala ko marefund kay sabe nila napadala din nila.,0.8,0.2,True,"Don't order from this terrible shop. They sent me an incomplete order, and I can't get a refund because they claim they sent everything."
+Gaga clear sa vedio peo busit,0.2,0.8,True,"It looks clear in the video, but it's so frustrating."
+Thanks seller sakto lng Po s twins ko Ang ganda,0.625,0.375,True,"Thanks, seller! It fits my twins perfectly. It's so beautiful."
+Sobrang gana saktong sakto lang sa baby ko oorder ako ulit thank you seller!,0.5385,0.4615,True,"It's so nice and fits my baby perfectly. I'll order again, thank you seller!"
+Thanks seller ang Ganda Ng item at ang design thank you sa uulitin,0.5385,0.4615,True,"Thanks, seller! The item and the design are both beautiful. Thank you, I'll definitely order again!"
+Nagsend pa talaga sya ng pic bago niya pinadala.,0.875,0.125,True,They actually sent a photo before shipping it.
+Mabilis dumating at magaganda lahat ng items at hindi pa ulit-ulit yong kulay.,0.7857,0.2143,True,"It arrived quickly, all the items are beautiful, and the colors aren't repetitive."
+Expect na oorder ako ulit.,0.6,0.4,True,Expect me to order again.
+Ang bilis talaga dumating ng parcel koag naka GOGO EXPRESS.,0.5,0.5,True,My parcel arrived really fast since it was shipped via Gogo Express.
+Thanks din po seller sa mabulis at tamang items ang gaganda pa ng items kka inlove.,0.6667,0.3333,True,"Thank you too, seller, for the fast shipping and for sending the correct items. They're so beautiful; I'm in love with them!"
+Sana may pang 5yrs old din hehe.,0.5,0.5,True,"I hope there's one for 5-year-olds too, hehe."
+Atska din ko alam if freebie yung isamg terno or sumobra lang sa pag pack tyyyy,0.5,0.5,True,I'm also not sure if the other matching set was a freebie or if they just packed an extra one by mistake. Thank you!
+Ang ganda nagustuhan q po tru to size po ganda rin nang quality salamat shoppe seller and rider i like it subra Godbless po,0.6,0.4,True,It's so beautiful and I really like it. It's true to size and the quality is great too. Thank you to the Shopee seller and the rider. I love it so much! God bless.
+Ganda rin ng quality eh cotton xa.,0.6,0.4,True,The quality is also great since it's cotton.
+Two thumbs up seller .,0.5,0.5,True,Two thumbs up for the seller!
+liget si seller ang ganda nag tela kasya ky baby nakatuwa lang kasi isang design at iba ibang kulay lang panay kme tawa mag asawa,0.6667,0.3333,True,"The seller is legit and the fabric is great; it fits the baby perfectly. It's just funny because it's the same design in different colors, so my spouse and I couldn't stop laughing."
+"The item is so soft, it's good for the baby.",0.1,0.9,True,"The item is so soft, it's good for the baby."
+Ang bilis dumating 2 days lang dumating na agad sakin at saktong sakto ang deliver ni kuya kasi naglalaba ako hehe.,0.6316,0.3684,True,"It arrived so fast! It only took 2 days to get to me, and the delivery guy's timing was perfect since I was doing laundry hehe."
+"Complete orders, walang sira maganda ang mga designs di siya ganun kakapal pero di din ganun kanipis sulit na para sa presyo nya.",0.6667,0.3333,True,"The order is complete and nothing is damaged. The designs are nice; it's not too thick, but not too thin either. It's definitely worth the price."
+Excited n ko masuot ng baby ko ito mapapabili ulit ako,0.9,0.1,True,I'm so excited for my baby to wear this; I'll definitely be buying more.
+"Cute din ng mga designs nito, pang baby talaga.",0.5556,0.4444,True,The designs are also cute; they're really for babies.
+"Salamat seller, sana lang my double na wrap besides the black plastic",0.4167,0.5833,True,"Thanks, seller. I just wish it had double wrapping in addition to the black plastic."
+"Get exclusive discounts, and online deals when you use your BPI Prepaid Card at participating merchants this Father's Day season: • The Bist",0.1111,0.8889,True,"Get exclusive discounts, and online deals when you use your BPI Prepaid Card at participating merchants this Father's Day season: • The Bist"
+For sure Sakto lang ang mga damit sa baby ko na 2mos and 1week old with 6.8kls.,0.6154,0.3846,True,The clothes definitely fit my 2-month and 1-week-old baby who weighs 6.8kg.
+I love the designs din presko sa mata at makapal ang tela pero hindi rin mainit sa katawan.,0.6471,0.3529,True,"I also love the designs; they're pleasing to the eye, and the fabric is thick yet breathable."
+Will order again pag need ulit ni baby ng mas malaking size ng damit,0.6667,0.3333,True,I'll order again when the baby needs a larger size of clothes.
+"Super Ganda nang tela, super affordable at good quality nang products.",0.3636,0.6364,True,"The fabric is gorgeous, super affordable, and the products are of good quality."
+Super mura at Affordable order po Kami ulit sa store na ito.,0.75,0.25,True,Super cheap and affordable! We'll definitely order from this store again.
+Salamat din kay seller very accommodating din niya thankyou po.,0.6667,0.3333,True,Thanks to the seller as well; they were very accommodating. Thank you!
+Salamat PO super satisfied customer here .,0.3333,0.6667,True,Thank you! Super satisfied customer here.
+Ang gaganda po Ng terno at Ang lalambot pa .,0.6667,0.3333,True,"The matching sets are so beautiful and really soft, too."
+"Maganda yung damit, ma presko tama lng sa summer.",0.7143,0.2857,True,"The dress is nice and breathable, perfect for summer."
+Mabilis rin na paship ni seller yung items kaya mabilis ko rin na recieve.,0.8462,0.1538,True,"The seller shipped the items quickly, so I received them quickly too."
+Napakaganda ng tela hindi ako nagsisi nag order ng ganito... Saktong sakto sa anak ko... Salamat shoppee uurder ako ulit,0.7222,0.2778,True,"The fabric is lovely; I don't regret ordering this. It fits my child perfectly. Thank you, Shopee! I'll order again."
+Cute sya and kasya sa baby ko.,0.7143,0.2857,True,It's cute and fits my baby.
+Maganda din ang tela kaya comfy para kay baby,0.75,0.25,True,"The fabric is also nice, so it's comfortable for the baby."
+Cotton and comfortable ang damit.,0.4,0.6,True,The clothes are cotton and comfortable.
+Good quality sa abot kayang halaga buti nalang may ganito terno na ang cute pa ng mga design.,0.4706,0.5294,True,"Great quality for an affordable price. I'm glad there's a matching set like this, and the designs are really cute."
+"Nice quality at a very affordable price, though may makikitang overlap ng mga sinulid but overall is magaganda naman.",0.375,0.625,True,"Great quality at a very affordable price; although there are some overlapping threads, they're overall quite nice."
+Baka mapa order ako ulit pag malaki laki na si baby soon.,0.6364,0.3636,True,I might order again once the baby gets a bit bigger.
+Maganda siya nagustuhan ko Yung tela and affordable.,0.625,0.375,True,"It's beautiful; I like the fabric, and it's affordable."
+Sobrang cute ng mga damit nagustuhan ng hipag ko order dw cia ulit tnx time,0.7273,0.2727,True,The clothes are so cute! My sister-in-law loved them and says they'll order again. Thanks!
+Bagay sa climate ng Phil.,0.4,0.6,True,Perfect for the Philippine climate.
+Okay sya pang Araw Araw na suotan since manipis at mainit sa Phil.,0.5385,0.4615,True,It's great for everyday wear since it's thin and it's hot in the Philippines.
+kaso hindi ganun ka cottony ang tela but okay pa din sa price nya thanks.,0.4286,0.5714,True,"The fabric isn't that cottony, but it's still okay for the price. Thanks."
+Ok lng namn kulay i like bagay sa anak ko.,0.4286,0.5714,True,"The color is fine; I like it, and it suits my child."
+Kasya nya 2 months old.,0.6667,0.3333,True,It fits their 2-month-old.
+Thanks shopee at sa supplier.,0.6,0.4,True,Thanks to Shopee and the supplier.
+"received my parcel in a good conditions no damages and complete, fast shipping and super affordable.",0.0769,0.9231,True,"received my parcel in a good conditions no damages and complete, fast shipping and super affordable."
+thank you so much seller magaganda po yung na receive ko na damit for my baby more blessings po will definitely order again,0.4783,0.5217,True,"Thank you so much, seller! The clothes I received for my baby are lovely. More blessings to you; I'll definitely order again."
+Note : Ugaliin maghayag ng komento sa bawat item na inorder positibo man o negatibo upang makatulong dn tayo sa iba na hndi maloko.,0.6316,0.3684,True,"Note: Make it a habit to leave a review for every item you order, whether positive or negative, so we can help others avoid getting scammed."
+Feel ko maganda naman ang quality nya wag lang masyadong batakin yung garter all in all good at complete ang items.,0.5263,0.4737,True,"I think the quality is pretty good; just don't stretch the garter too much. Overall, everything is good and the items are complete."
+Bili ako uli dito psg may budget ako thank u seller,0.8333,0.1667,True,"I'll buy from here again since I have the budget, thank you seller."
+"Ang ganda po , 2nd order ko na to , sana magustuhan ng pagreregaluhan ko heheh salamat po seller .",0.9333,0.0667,True,"It's so beautiful! This is my second time ordering. I hope the person I'm giving it to likes it, hehe. Thank you, seller!"
+Ang ganda ng design at makapal tela .,0.7143,0.2857,True,The design is beautiful and the fabric is thick.
+Thank you seller God bless and may pa freebies din po sana next,0.4545,0.5455,True,"Thank you, seller! God bless. I hope there are some freebies next time!"
+Fast delivery kahapon ko lng inorder (12.30.21) damting din agad (12.31.21).,0.625,0.375,True,Fast delivery! I only ordered it yesterday (12.30.21) and it arrived right away (12.31.21).
+Maganda naman yung tela hnd makapal hnd manipis sakto lng the problem is yung tahi niya may part na hnd natahe.,0.5625,0.4375,True,"The fabric is actually nice—it's not too thick or too thin, just right. The only problem is the stitching; there's a part that wasn't sewn."
+Thank you padin seller at mabilis maka order will order again.,0.5455,0.4545,True,"Thanks anyway, seller! Ordering was fast. I'll order again."
+Okay yung item maganda yung quality maaayos yung packaging nia.surely will order again Yung size pang new born to 1 month.,0.3684,0.6316,True,"The item is good, the quality is great, and the packaging is neat. I'll definitely order again. The size is for newborns up to 1 month."
+Affordable pa mas mahal pa yung sa bayan kesa dito,0.7778,0.2222,True,It's affordable; the ones in town are even more expensive than here.
+Maganda po ang Tela Ng MGA Damit .,0.8571,0.1429,True,The fabric of the clothes is nice.
+And Comfortable for baby .,0.25,0.75,True,And Comfortable for baby .
+And ok din Ang pag pack.,0.6,0.4,True,The packaging was also okay.
+Ang ganda ng mga color and design nya nagustuhan ko lahat .,0.7273,0.2727,True,The colors and designs are beautiful; I love them all.
+Yun nga lng malaki pa sya sa 2 months old Kung baby di pa nya masusuot .,0.9167,0.0833,True,"The only thing is, it's still too big for a 2-month-old, so they can't wear it yet."
+Mukha naman syang comfortable para sa baby ko.,0.625,0.375,True,It looks comfortable for my baby.
+Best budol ever Ang gaganda ng colors at designs complete ang dumating mabilis shipping at okay ang quality ng tela.,0.4737,0.5263,True,"Best purchase ever! The colors and designs are beautiful, the order arrived complete, shipping was fast, and the fabric quality is good."
+"Mapapabili ka pa ulit sa susunod pag ganto, Salamat seller",0.8889,0.1111,True,"I'll definitely buy again next time if it's like this. Thanks, seller!"
+Ang ganda ng quality ng damit .,0.8333,0.1667,True,The quality of the clothes is great.
+Must recommended sya sa mga momshies like me .. thank you seller must buy again pag naka labas na si baby .,0.4118,0.5882,True,"Highly recommended for moms like me. Thank you, seller! I'll definitely buy again once the baby is born."
+Napakaganda ng pinadala nyong terno ni baby.,0.5,0.5,True,The baby's matching outfit you sent is so beautiful.
+Nagsesend din ng picture si seller bago iship .,0.7143,0.2857,True,The seller also sends a photo before shipping.
+Ang gaganda ng designs lalo na ung mga sando na nabili ko.,0.6667,0.3333,True,"The designs are beautiful, especially the tank tops I bought."
+Okay din ang tela presko sa katawan ni baby.,0.625,0.375,True,The fabric is also good; it's breathable for the baby.
+Thanks to the seller and shopee!,0.4,0.6,True,Thanks to the seller and shopee!
+Twice na akong nag order kasi maganda yung quality for its price.,0.4545,0.5455,True,I've ordered twice now because the quality is great for the price.
+Saktong pang bahay ni baby.,0.25,0.75,True,Perfect for the baby to wear at home.
+3 months old na baby ko and kasya na sa kanya naman.,0.8,0.2,True,My baby is 3 months old and it fits them now.
+The prints are nice and you can tell the seller if gusto mo pang boy or girl na prints.,0.25,0.75,True,"The prints are nice, and you can let the seller know if you want boy or girl prints."
+"Maganda lahat, makapal medyo ang tela not bad kasi mura lang di na lugi.",0.6667,0.3333,True,"Everything is great; the fabric is somewhat thick, which isn't bad since it's cheap, so it's definitely worth it."
+hindi mainit sa balat ang tela mapresko will order again thank you seller god bless,0.5,0.5,True,"The fabric isn't hot on the skin and feels breathable. I'll order again. Thank you, seller! God bless."
+Gusto ko sanang bumili ulit kaso baka same lang ang dumating.,0.6364,0.3636,True,"I wanted to buy it again, but I'm afraid I'll just get the same thing."
+Super cute ng mga design.,0.4,0.6,True,The designs are super cute.
+Highly recommended na bumili sa shop na to.,0.6667,0.3333,True,I highly recommend buying from this shop.
+ang gaganda ng mga damit.,0.8,0.2,True,The clothes are so beautiful.
+Hindi pa na labas ang baby namin.,0.8571,0.1429,True,Our baby hasn't been born yet.
+Sulit talaga ang binayad ko.,0.8,0.2,True,It was definitely worth the money.
+Hindi ako nagkamali sa napiling kong shop.,0.7143,0.2857,True,I didn't make a mistake in choosing this shop.
+Secured package at walang damage lahat ng sando shorts terno.,0.4,0.6,True,The package was secure and all the matching tank top and shorts sets were undamaged.
+Hindi lang sya gano kakapal gaya ng mga nasa ratings hehe pero okay na rin for its price.,0.5,0.5,True,"It's not as thick as the ones in the reviews, but it's still okay for the price."
+Hindi ako na- disappoint sa expectation ko.,0.8333,0.1667,True,It lived up to my expectations.
+"Maganda ung tela, tamang tama sa mainit n panahon Mabilis din shipping ni seller.",0.75,0.25,True,The fabric is nice and perfect for hot weather. The seller also shipped it quickly.
+Gaganda ng design tamang tama lang para sa bata lalo na kung mainit ang panahon bilis din dumating thankyou seller,0.7,0.3,True,"The design is beautiful and it's perfect for kids, especially in hot weather. It also arrived quickly. Thank you, seller!"
+Okay naman ang quality ng tela.,0.5,0.5,True,The fabric quality is okay.
+So excited to use this for my baby.,0.1667,0.8333,True,So excited to use this for my baby.
+"Sorry ngayon lang na pag rate,,,nilabhan ko kasipero maganda sya maganda din yung pag ka tahi at yung tela,,thank you seller",0.6818,0.3182,True,"Sorry for the late rating; I washed it first. It's really nice, and the stitching and fabric are also great. Thank you, seller!"
+"Thank you Seller/Shopee these items are so good,nice quality and very comfortable to my baby to wear this.Surely will order again soon,thank you",0.16,0.84,True,"Thank you Seller/Shopee these items are so good,nice quality and very comfortable to my baby to wear this.Surely will order again soon,thank you"
+Buy na kayo di kayo magsisisi.,0.8,0.2,True,"Buy it now, you won't regret it."
+God bless sa mabuting rider at seller.,0.8333,0.1667,True,God bless the kind rider and seller.
+"My baby haven't used it, I just finish to do laundry.",0.1667,0.8333,True,"My baby haven't used it, I just finish to do laundry."
+The shirts are so good it has a good quality at a affordable price Thank you and God bless gonna order again soon,0.1,0.9,True,The shirts are so good it has a good quality at a affordable price Thank you and God bless gonna order again soon
+"Worth it po ang bayad and sulit , will buy in the future thank you seller !",0.2857,0.7143,True,"It's worth the price and a great value; I'll buy again in the future. Thank you, seller!"
+Ang ganda neto kaso saktong lang siguro lalo na sa panahon Ngayon presko kapag sinuot.,0.5714,0.4286,True,"This is beautiful, and it's probably just the right thickness for the current weather since it feels cool when worn."
+Ganda ng quality for it's affordable price magamit talaga ni baby to.,0.5,0.5,True,Great quality for such an affordable price; the baby will definitely be able to use this.
+"Recommended itonh shop, worth to but bili na din kayo mga mommies thankyou shopee thanks seller at sa mabait na rider uwu",0.6316,0.3684,True,"I highly recommend this shop; it's worth buying from. You should get some too, fellow moms! Thank you Shopee, thanks to the seller, and to the kind rider uwu."
+Thank u seller nasunod mga kulay ng dmit para ky baby Ang fresh tugnan ng mga kulay nila,0.6875,0.3125,True,"Thank you, seller! You got the colors of the baby clothes right. The colors look so fresh and match perfectly."
+Very nice seller thankyouuuu so much.,0.2,0.8,True,Very nice seller thankyouuuu so much.
+I order again and again nice quality super cuttie Love it so much.,0.0833,0.9167,True,I order again and again nice quality super cuttie Love it so much.
+"ordered it yestarday 10.15 got it today 10.16 for me, sakto lang yung thickness ng cloth perfect for our weather.",0.1765,0.8235,True,"I ordered it yesterday, 10/15, and received it today, 10/16. For me, the thickness of the fabric is just right and perfect for our weather."
+"iba-iba naman yung designs na pinadala tho medyo mag kamukha yung iba, but it's okay.",0.4545,0.5455,True,"The designs sent were varied, although some look a bit similar, but it's okay."
+will order again soon so sana walang kaparehong makuha next time.,0.3636,0.6364,True,"I'll order again soon, so I hope I don't get the same one next time."
+Ganda ng Items hahahaha kasya kay Baby kahit 2 months pa lang sia.,0.7,0.3,True,"The items are so nice hahaha, they fit the baby even though they're only 2 months old."
+What You See is what you get.. mabilis din mashipped hahaha maganda din ung pagkakatahi,0.4667,0.5333,True,"What you see is what you get. It was shipped quickly too, haha, and the stitching is also great."
+Super ganda ng mga damit at super nagustuhan ko.,0.7778,0.2222,True,The clothes are so beautiful and I really love them.
+"Malaki sya, pang 6 months to 1 year.",0.4,0.6,True,"It's big, for 6 months to 1 year."
+Very responsive ng seller at ang bilis dumating ng order ko.,0.7273,0.2727,True,"The seller was very responsive, and my order arrived quickly."
+Ang gaganda ng design at tela nya.,0.5714,0.4286,True,The design and fabric are beautiful.
+Sobrang sulit ang pag order ko dito Will order again soon.,0.7,0.3,True,Ordering from here was totally worth it. I'll order again soon.
+Thank you seller sa magandang items sana hndi magbago pang 2x nako nagorder dto pero hndi ako nabigo,0.5625,0.4375,True,"Thank you seller for the great items! I hope the quality stays the same. This is my second time ordering from here, and I haven't been disappointed."
+Tama lang ang nipis nya.,0.8,0.2,True,It's just the right thickness.
+1 week lang bago dumating ang order.,0.8333,0.1667,True,The order arrived in just one week.
+Ang ganda po ng order ko.... Ang cute....,0.875,0.125,True,My order is so beautiful... It's so cute...
+Thanks po seller magaganda po ung mga pinadala nyo.... Salamat din po sa ngdeliver... Oorder po ako ulit,0.7647,0.2353,True,"Thank you, seller! The items you sent are lovely. Thanks also to the delivery rider. I'll definitely order again."
+"all goods, maganda tela cute rin ng mga design thankyou seller, surely will order again",0.4,0.6,True,"Everything's great! The fabric is nice and the designs are cute too. Thank you, seller! I'll definitely order again."
+Received my order complete and in good condition.,0.1429,0.8571,True,Received my order complete and in good condition.
+Okay na okay ang quality for it's price.,0.25,0.75,True,The quality is great for the price.
+Ang cute pa ng designs.,0.6,0.4,True,"The designs are cute, too."
+"Kakapick up lang kahapon, nadeliver agad today.. ang bilis!",0.75,0.25,True,It was just picked up yesterday and delivered today.. so fast!
+Date ordered: Nov. 11 Date received: Nov. 13 Thanks sa smooth transaction and cute items.,0.0909,0.9091,True,Date ordered: Nov. 11 Date received: Nov. 13 Thanks for the smooth transaction and cute items.
+"Preggy pa lng ako nasa cart ko na to, ngayon ko lng nacheck out.",0.6,0.4,True,This has been in my cart since I was pregnant; I only just checked it out now.
+and im super satisfied.. Puro lang dinosaurs ang napunta sakin pero all goods!,0.3333,0.6667,True,"And I'm super satisfied.. I only got dinosaurs, but it's all good!"
+sana meron din pang 4years old,0.75,0.25,True,I hope there's one for 4-year-olds too.
+Thank you po na received kuna po yung order ko.,0.6,0.4,True,"Thank you, I've already received my order."
+Super ganda ng terno at napaka mura.,0.7143,0.2857,True,The matching set is really beautiful and very affordable.
+Good quality din dahil cotton yung tela nya.,0.5,0.5,True,It's also good quality because the fabric is cotton.
+Comfi sya for my baby boy,0.4,0.6,True,It's comfortable for my baby boy.
+Nice for its price po.,0.2,0.8,True,It's nice for the price.
+Salamat sa nagdeliver muntik na po magkasalisi.,0.8571,0.1429,True,Thanks to the delivery person; we almost missed each other.
+Pasensya na walang tip hehe ganda proof of delivery ko hahahaha,0.4444,0.5556,True,"Sorry I didn't leave a tip, but my proof of delivery photo looks great haha."
+"Pati mga design, ang gaganda din ng binigay ni Seller.",0.5556,0.4444,True,The designs the seller provided are also beautiful.
+"Siguro kung inorder ko to before Dec. 31, mabilis lang to dumating, naabutan lang talaga ng Holiday pag order ko.",0.8125,0.1875,True,"Maybe if I had ordered this before Dec. 31, it would have arrived quickly; it just happened to be the holidays when I placed my order."
+"Super nice ng mga damit, mura lang at maganda quality and mabilis lang din na shipped.",0.6875,0.3125,True,"The clothes are super nice, affordable, and high quality, and they were shipped quickly too."
+Ang cucute ng designs nong mga damit haha Maganda din ang quality ng product.,0.5714,0.4286,True,The clothing designs are so cute haha. The product quality is also great.
+Kumpleto din na dumating ang order ko.,0.8571,0.1429,True,My order arrived complete.
+"Sakto lang yung size, hindi ako sure kung cotton ba ito maghihimulmol eventually after ilang laba Anyway thenkyoi",0.4375,0.5625,True,"The size is just right. I'm not sure if this is cotton, so it might pill after a few washes. Anyway, thanks!"
+"Parang mall quality, mas manipis lang ng konti to sa mga binebente sa mall pero cotton din siya.",0.6667,0.3333,True,"It feels like mall quality; it's just a bit thinner than the ones sold in malls, but it's still cotton."
+Ang gaganda ng design na dumating sakin.,0.5714,0.4286,True,The designs I received are beautiful.
+Thankyouuuuuu ang gaganda ng items bagay na bagay kay baby maganda din yung quality salamat seller at kay kuyang rider,0.6471,0.3529,True,Thank you so much! The items are beautiful and look perfect on the baby. The quality is also great. Thanks to the seller and the rider!
+Maganda nman tela worth the price.,0.1667,0.8333,True,The fabric is nice and worth the price.
+"Super cute ng mga designs, good quality.",0.2857,0.7143,True,The designs are super cute and the quality is good.
+I am looking forward to order again.,0.25,0.75,True,I am looking forward to order again.
+"The quality of the items are good, the items was shipped immediately, this is my first time ordering in this shop, will order again.",0.0455,0.9545,True,"The quality of the items are good, the items was shipped immediately, this is my first time ordering in this shop, will order again."
+kasi so pretty naman ng mga colors na binigay.,0.625,0.375,True,Because the colors provided are so pretty.
+Ok naman yung mga tela niya.,0.8,0.2,True,The fabrics are okay.
+pinaorder lang saken ng sis ko.,0.75,0.25,True,My sister just asked me to order this.
+Pangalawang order kona to na always satisfied,0.5,0.5,True,This is my second order and I'm always satisfied.
+Till next transaction again seller.,0.2,0.8,True,"Until our next transaction, seller!"
+Magaganda mga tela at designs.,0.6,0.4,True,The fabrics and designs are beautiful.
+Second time ko na umorder dto sa shop ni seller saktong sakto tlga yung mga sizes gamg mah 1 yr c baby ko.,0.5294,0.4706,True,This is my second time ordering from this shop; the sizes are a perfect fit for my 1-year-old baby.
+Happy ako sa pagpurchased sa product ang gaganda ng design.,0.6,0.4,True,I'm happy with my purchase; the designs are beautiful.
+Tuwang tuwa ako at excited na ako maisuot ke baby.,0.875,0.125,True,I'm so happy and excited for the baby to wear this.
+Thank you sa uulitin po!,0.4,0.6,True,"Thank you, I'll definitely order again!"
+Malamig sa katawan perfect fpr my baby going 1 month tom.,0.5,0.5,True,"It feels cool on the skin, perfect for my baby who turns one month old tomorrow."
+"Maganda po, maganda den tela sana kasya sa inaanak ko hehe sakto yung dating e, panregalo kase bukas.",0.625,0.375,True,"It's nice, and the fabric is great too. I hope it fits my godchild, haha. It arrived just in time since it's a gift for tomorrow."
+Maganda naman siya at midyo makapal.,0.8333,0.1667,True,It's actually quite nice and a bit thick.
+Sana lang waglang siyang magnipis pagkatapis labahan... Salamat sa reseller at sa delevery boy... Tama yong item na dinilever saakin..,0.5789,0.4211,True,I just hope it doesn't thin out after washing. Thanks to the reseller and the delivery rider. I received the correct item.
+"Ang gaganda po ng tela at quality..sobrang thank u..bagay na bagay sa anak ko...mukhang mamahalin...salamat seller and shopee,will definitely order again..",0.56,0.44,True,The fabric and quality are lovely. Thank you so much! It suits my child perfectly and looks expensive. Thanks to the seller and Shopee; I will definitely order again.
+"Nagustuhan ko ang tela, bagay sa anak ko sakto lng size na may allowance pa mtagal pa masusuot ng baby ko...",0.7222,0.2778,True,"I like the fabric, and it looks great on my child. The size is just right with some extra room, so my baby can wear it for a long time."
+Very fast delivery Nice prints Cute designs Ok din ang tela hindi mainit Perfect pang gift sa Christmas Thank you Seller,0.3,0.7,True,"Very fast delivery. Nice prints and cute designs. The fabric is also good and breathable. Perfect as a Christmas gift. Thank you, seller!"
+Maganda Ang quality Ng products makapal at malambot Ang telahighly recommended,0.8,0.2,True,The product quality is great; the fabric is thick and soft. Highly recommended!
+Thank you Seller and Shoppe ang ganda po ng tela cotton sya ...,0.5,0.5,True,Thank you to the seller and Shopee! The fabric is so nice; it's cotton.
+Maganda ang item and super affordable quality ang tela thank you seller ang kay kuya rider for the fast delivery,0.3684,0.6316,True,"The item is nice and super affordable, and the fabric is high quality. Thank you to the seller and the rider for the fast delivery."
+Sakto lang for its price thank you seller.,0.25,0.75,True,"It's decent for the price, thank you seller."
+Nice quality super sulit will buy again.,0.1429,0.8571,True,Great quality and totally worth it. I'll buy again.
+"This is the first time, I had enjoyed what, I payed for keep it up and stay safe",0.0769,0.9231,True,"This is the first time, I had enjoyed what, I payed for keep it up and stay safe"
+Naka-smile siya eh fast shipping and delivery.,0.1429,0.8571,True,"They were smiling, and the shipping and delivery were fast."
+Definitely will order again and again.,0.1667,0.8333,True,Definitely will order again and again.
+Mukhang promising din kasi yung ibang items sa shop.,0.4444,0.5556,True,The other items in the shop look promising too.
+Thank you seller .. Ang ganda Ng tela at ang mga kulay,0.6364,0.3636,True,"Thank you, seller! The fabric and the colors are beautiful."
+Maganda ung damit for my baby..okay nmn ung tela di nman mainit sa katawan..actually sakto lang sa baby ko.,0.6667,0.3333,True,The clothes for my baby are nice. The fabric is good and doesn't feel hot on the skin; it actually fits my baby perfectly.
+"Thank you shopee, seller and kuya rider",0.5714,0.4286,True,"Thank you Shopee, the seller, and the delivery rider."
+Ang gaganda ng mga terno.,0.6,0.4,True,The matching sets are so beautiful.
+Sulit para sa price kahit na may nahalong isang pambabae though understandable naman dahil random naman ang designs,0.8,0.2,True,"It's worth the price, even though one women's item was mixed in, which is understandable since the designs are random."
+satisfied customer here.sakto Lang tela niya di makapag di manipis.,0.4444,0.5556,True,Satisfied customer here. The fabric is just right—not too thick and not too thin.
+maganda din prints thank you seller and Kuya delivery.,0.4444,0.5556,True,The prints are also nice. Thank you to the seller and the delivery rider.
+kailanGan na ni baby ng mga bagong damit godbless,0.75,0.25,True,The baby needs new clothes now. God bless.
+.sobrang ganda mag bili ako ulit dto sa shop nto.sakto lng sa new born baby boy ko thank you seller and rider,0.6111,0.3889,True,It's so beautiful! I'll definitely buy from this shop again. It fits my newborn baby boy perfectly. Thank you to the seller and the rider!
+thank you seller sana sa sunod complete na double check nlng po pag papadala ng item.,0.5625,0.4375,True,"Thank you, seller. I hope the order is complete next time; please just double-check before shipping the item."
+Ayaw na nga hubadin pinasukat ko lang.,0.8571,0.1429,True,"They don't even want to take it off, and I only let them try it on."
+Very affordable prize fast shipping den thankyou kay seller at riders godbless.,0.2,0.8,True,"Very affordable price and fast shipping too. Thank you to the seller and the riders, God bless."
+i wiil surely order it again,0.2,0.8,True,i wiil surely order it again
+Ang cute ng mga design very nice din mga color gusto gusto nung pinagbigyan ko thank seller at s rider I'm very satisfied...,0.619,0.381,True,The designs are so cute and the colors are really nice. The person I gave it to loves them. Thanks to the seller and the rider; I'm very satisfied...
+Ang ganda at mabilis dumating ma bait pa ang delivery riders.,0.7778,0.2222,True,It's beautiful and arrived quickly; the delivery riders were also very kind.
+Thank you so much seller HIGHLY RECOMMEND THIS SHOP.,0.1111,0.8889,True,Thank you so much seller HIGHLY RECOMMEND THIS SHOP.
+"Mabilis lang dumating.Lalabhan ko na po agad para magamit ng twins ko.Will order again,ibang size naman.",0.7368,0.2632,True,"It arrived quickly. I'll wash it right away so my twins can use it. I'll order again, but in a different size."
+Ang gaganda nila cotton pa ang telasulit ang Pera mo Thank you godbless at kuyang rider always ride safe,0.4211,0.5789,True,"They're so beautiful and the fabric is cotton, so it's really worth the money. Thank you, God bless, and to the rider, always ride safe!"
+Maganda ang tela saka mga designs.,0.5,0.5,True,The fabric and the designs are beautiful.
+Tamang tama sa baby boy ko.,0.8,0.2,True,It fits my baby boy perfectly.
+"The quality of the fabric e makapal, and yung pagkakatahi wala namang palpak.",0.5455,0.4545,True,"The fabric is thick, and the stitching is flawless."
+E tama rin yung binigay ni seller na variation of clothes.,0.625,0.375,True,The seller also sent the correct clothing variation.
+"Will order again, sana marami pang design na available for baby boys.",0.4167,0.5833,True,I'll order again; I hope more designs for baby boys become available.
+Excellent quality good condition well-packaged item shipped immediately accomodating seller definitely will order again,0.2,0.8,True,Excellent quality good condition well-packaged item shipped immediately accomodating seller definitely will order again
+Wooooooooow super nice po ng tela po.,0.4286,0.5714,True,"Wow, the fabric is super nice!"
+Salamat seller sa fast transactions and nice quality sa item.,0.4444,0.5556,True,"Thank you, seller, for the fast transaction and the great quality of the item."
+Excited na ako pagamit sa baby ko.. Well satisfied costumer.,0.6,0.4,True,I'm excited for my baby to use this. I'm a very satisfied customer.
+Order Recieve Akala ko manipis yung tela.,0.5714,0.4286,True,Order received. I thought the fabric would be thin.
+Makapal pala Oorder ulit ako ditO sa Shop na to.,0.7778,0.2222,True,It's actually thick. I'll order from this shop again.
+NagustOhan nang tita Ko yung Quality nang Damit ThankYou seller.,0.7,0.3,True,"My aunt liked the quality of the clothes. Thank you, seller."
+"Ang ganda po sakto lang sa kapal ,kompleto 6 pairs lahat ,worth to buy itemssalamat sa seller,sa courier at sa shoppee",0.65,0.35,True,"It's really nice and the thickness is just right. All 6 pairs are complete. This is a great purchase! Thanks to the seller, the courier, and Shopee."
+ty seller at kay kuyang rider i recommended this shop,0.5,0.5,True,Thank you to the seller and the rider! I recommend this shop.
+Sabi iba2 ang kuLay nia.,0.3333,0.6667,True,They said the color varies.
+Ang ganda ng mga terno nila cotton na cotton hindi mainit sa katawan.,0.7692,0.2308,True,Their matching sets are so beautiful; they're really cottony and breathable.
+Maganda yung quality.ang ganda talaga.,0.8333,0.1667,True,The quality is great. It's really beautiful.
+Oorder pa ako ulit soon.,0.6,0.4,True,I'll order again soon.
+Salamat seller at salamat po shoppee.,0.8333,0.1667,True,"Thank you to the seller and thank you, Shopee."
+"Maganda Yung tela Niya at Hindi Mainit sa baby ko Kaya bibigyan ko Kayo ng 5stars..salamat rider,seller at sa shopee",0.9524,0.0476,True,"The fabric is nice and breathable for my baby, so I'm giving you 5 stars. Thanks to the rider, seller, and Shopee."
+"Will order again next time, salaamaaat seller and riderr",0.3333,0.6667,True,I'll order again next time! Thank you so much to the seller and the rider.
+Satisfied naman ako nung natanggap ko na,0.8571,0.1429,True,I was satisfied once I received it.
+ang thank u seller maraming dino designs.. ganda pa ng tela cotton,0.5455,0.4545,True,"Thank you, seller! There are so many dino designs, and the cotton fabric is really nice."
+Maganda ang design at sakto lang ang teka nya presko sa baby.thank you seller and manong rider..,0.6111,0.3889,True,The design is nice and the fabric is just right; it's breathable for the baby. Thank you to the seller and the rider.
+Thank you seller maganda at mura ung items sakto sa baby ko siguro mga 2months kasya na sa kanya to.,0.7647,0.2353,True,"Thank you, seller! The items are nice and affordable. They're just right for my baby; they'll probably fit them in about two months."
+Thank you din kay kuya rider.,0.6,0.4,True,Thanks to the delivery rider as well.
+Maganda po ang tel nya.salamat din seller sa pagsend ng maaga pang regalo koto,0.7857,0.2143,True,The fabric is nice. Thanks also to the seller for shipping it early; this is for a gift.
+Same Dino designs ang binigay.,0.2,0.8,True,They gave me the same dinosaur designs.
+Sabi u 0-10 months pero feeling ko 0-3/5 lang sya.,0.5714,0.4286,True,"It says 0-10 months, but I feel like it's only for 0-3/5 months."
+Pag kaka print lang talaga yung maganda hehe,0.625,0.375,True,It's only really good right after it's printed hehe.
+Okay lang yung quality worth the price.,0.2857,0.7143,True,The quality is decent and worth the price.
+thankyou narecieve q na po ung order q...sobrang nagustuhan q po talaga...maganda ung tela po at color at design,0.7778,0.2222,True,"Thank you! I've received my order and I really love it. The fabric, color, and design are all beautiful."
+..Thank you seller.. biLis nang process 11.11 ko iinorder pero 11.13 andto ang galing.. heheh maganda din sya sulit na sa price.. nice one seller.,0.5455,0.4545,True,"Thank you, seller! The processing was so fast. I ordered it on 11.11 and it arrived by 11.13—impressive! Hehe. It's also really nice and definitely worth the price. Great job, seller!"
+"Very satisfied buyer here, nagustuhan ko po Yung dumating at comfy din ang tela.",0.5714,0.4286,True,"Very satisfied buyer here; I love the item I received, and the fabric is also comfy."
+The items are complete and well packed.sulit na sulit sa price niya...cute ng designs.. Maganda naman yung quality niya..,0.4762,0.5238,True,The items are complete and well packed. It's definitely worth the price... the designs are cute... and the quality is good too.
+Thank you seller and thankyou sa rider..,0.4286,0.5714,True,Thank you to the seller and the rider.
+Ok ung tela nya pati ang color nagustohan ko hnd mainit isuot sa baby..thank seller at Kay kuya rider na nagdeliver,0.7895,0.2105,True,The fabric is good and I love the color. It's not too hot for the baby to wear. Thanks to the seller and the delivery rider.
+Ang ganda ng quality hindi nakakadismaya sulit na sulit yung perang pinangbili ko.,0.7692,0.2308,True,The quality is great and not disappointing at all; it's totally worth the money.
+Ang ganda kasi ng quality ng tela niya.,0.75,0.25,True,The fabric quality is really great.
+Maganda yung quality at sulit yung price niya.,0.75,0.25,True,The quality is good and it's worth the price.
+Maganda din pagka pack ng parcel.,0.8333,0.1667,True,The parcel was also packed well.
+Ang bilis din ng pagka deliver niya.,0.7143,0.2857,True,It was delivered really fast too.
+Na tangap qohh na Po Ganda Ng mga damit order ulit aqohh sa ssunod salamt seller,0.8125,0.1875,True,"I've received my order! The clothes are beautiful. I'll definitely order again next time. Thanks, seller!"
+Ang cute ng mga design.,0.6,0.4,True,The designs are so cute.
+"Naglagay ako ng message na pang baby boy, thanks sa seller kasi pang boy din lahat.",0.7143,0.2857,True,"I left a note saying it's for a baby boy, and thanks to the seller because everything I received was for a boy."
+Mukhang presko pag nasuot na.,0.6,0.4,True,It looks like it'll be breathable once worn.
+Maganda Yung mga items and will order Po ulit .,0.6667,0.3333,True,"The items are nice, and I will order again."
+Medyo Malaki lang SA baby ko Kasi mag 2 months pa lang siya,0.8182,0.1818,True,It's a bit too big for my baby since they're only almost 2 months old.
+Maganda nmn yung mga damit medyo manipis nga lng yung ibang tela..and my mantsa yung isang damit.,0.6875,0.3125,True,"The clothes are nice, although some of the fabrics are a bit thin, and one of them has a stain."
+Thankyou very much sa rider and also to the seller ang gaganda ng mga design highly recommended soon bili ulit ako.,0.4737,0.5263,True,Thank you so much to the rider and the seller! The designs are beautiful. Highly recommended; I'll definitely buy again soon.
+At ang lambot nung tela nya.,0.6667,0.3333,True,And the fabric is so soft.
+maganda syaa rate ko sya 10/9 bet ko mga kulay at design nya makapal ang tela order ako ulit,0.7059,0.2941,True,"It's really nice! I'd rate it 10/9. I love the colors and design, and the fabric is thick. I'll definitely order again."
+"Ang cute, tamang tama sa boy ang kulay, magaganda cya.",0.625,0.375,True,"It's so cute, the color is perfect for the boy, and they look great."
+.hndi ako binigo ni seller and assorted color cya.,0.2857,0.7143,True,"The seller didn't let me down, and it came in assorted colors."
+Super excited ako dto para sa baby ko and di ako nadisappoint!,0.7,0.3,True,"I was super excited for this for my baby, and I wasn't disappointed!"
+Napakacute nya though manipis ang tela eh okay lang sakin kasi mainit ang panahon.,0.75,0.25,True,"It's so cute, although the fabric is thin; I don't mind, though, because the weather is hot."
+Di sya cotton pero worth it naman ang presyo.,0.625,0.375,True,"It's not cotton, but it's worth the price."
+Ang ganda ng mga damit kasya sa baby ko ganda ng mga design bilis din nadeliver order ako ulit tnx,0.8947,0.1053,True,"The clothes are so beautiful and they fit my baby perfectly. The designs are lovely and the delivery was fast. I'll definitely order again, thanks!"
+Maganda yung tela at pulido yung pagkakatahi.,0.7143,0.2857,True,The fabric is nice and the stitching is neat.
+Nagsend ng picture ang seller before shipped.,0.5714,0.4286,True,The seller sent a photo before shipping.
+Inirecomenda ko po itong shop NATO..super mganda tlga..thank seller,0.3636,0.6364,True,"I highly recommend this shop. It's really great. Thank you, seller!"
+Super satisfied sa sando and shorts na na order ko from your shop.,0.4167,0.5833,True,I'm super satisfied with the tank top and shorts I ordered from your shop.
+"Magaganda ang kulay, design and okay naman ang tela.",0.4444,0.5556,True,"The colors and design are beautiful, and the fabric is okay."
+Will definitely order again and recommend you.,0.1429,0.8571,True,Will definitely order again and recommend you.
+"% maganda ang quality,makapal ang tela,malambot at verry attractive ang kulay ng mga damit,comfortable sya isuot... thank u seller,& thank u shoppee!!!",0.5909,0.4091,True,"The quality is great, the fabric is thick and soft, and the colors of the clothes are very attractive. They're comfortable to wear... thank you seller, and thank you Shopee!!!"
+thank u din sa freebies!,0.5,0.5,True,Thanks for the freebies too!
+Nagustuhan ko talaga siya mura na maganda pa ang quality sakto sa 3 months old kong baby .. presko ang damit,0.7222,0.2778,True,"I really like it; it's affordable and the quality is great. It fits my 3-month-old baby perfectly, and the fabric is breathable."
+We will definitely order again for my son's clothing.,0.1667,0.8333,True,We will definitely order again for my son's clothing.
+"kompleto naman sya,ang ganda den ng quality then sulit kase anim na sya puro terno hehe thankyouuu sa uulitin po",0.5263,0.4737,True,"Everything is complete and the quality is great. It's a great deal since there are six matching sets. Hehe, thank you! I'll definitely order again."
+Sobrang gaganda ng design na pinadala ni seller.,0.5,0.5,True,The designs the seller sent are absolutely beautiful.
+Super happy din ako sa tela.,0.5,0.5,True,I'm also super happy with the fabric.
