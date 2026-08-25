@@ -1,28 +1,37 @@
-import Stepper from './components/Stepper.jsx'
-import Funnel from './components/Funnel.jsx'
-import ModelComparison from './components/ModelComparison.jsx'
-import Results from './components/Results.jsx'
+import { AnimatePresence } from 'framer-motion'
+import { usePipelineStore } from './store/pipeline'
+import StageLayout from './components/StageLayout'
+import StartScreen from './components/StartScreen'
+import CollectionStage from './components/stages/CollectionStage'
+import SplittingStage from './components/stages/SplittingStage'
+import DetectionStage from './components/stages/DetectionStage'
+import TranslationStage from './components/stages/TranslationStage'
+import AlignmentStage from './components/stages/AlignmentStage'
+import SummaryStage from './components/stages/SummaryStage'
+
+function StageContent({ phase }) {
+  switch (phase) {
+    case "start": return <StartScreen />
+    case "collection": return <CollectionStage />
+    case "splitting": return <SplittingStage />
+    case "detection": return <DetectionStage />
+    case "translation": return <TranslationStage />
+    case "alignment": return <AlignmentStage />
+    case "summary": return <SummaryStage />
+    default: return <StartScreen />
+  }
+}
 
 export default function App() {
+  const phase = usePipelineStore((s) => s.phase)
+
   return (
-    <>
-      <header className="site">
-        <span className="tagchip">AILRC 2026 · DLSU</span>
-        <h1>Taglish → English: Where Does the Feeling Go?</h1>
-        <p className="sub">
-          A visual walkthrough of our machine-proposed, human-validated Taglish-English parallel
-          corpus pipeline — from raw e-commerce reviews to cross-lingual sentiment alignment across
-          Gemma 4 31B, Llama 3.3 70B, and Google Translate.
-        </p>
-      </header>
-      <Stepper />
-      <Funnel />
-      <ModelComparison />
-      <Results />
-      <footer className="site">
-        Data: 02-preprocessing &amp; 03-analysis outputs · Chavez, Lee, Sadiarin Jr., Gonda — De La
-        Salle University Manila. Sentiment labels via XLM-RoBERTa; semantic scores via LaBSE.
-      </footer>
-    </>
+    <div className="min-h-screen bg-surface font-sans text-slate-200">
+      <AnimatePresence mode="wait">
+        <StageLayout key={`stage-${phase}`} phase={phase}>
+          <StageContent phase={phase} />
+        </StageLayout>
+      </AnimatePresence>
+    </div>
   )
 }
