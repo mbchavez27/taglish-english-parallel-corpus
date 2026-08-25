@@ -73,7 +73,7 @@ export default function StartScreen() {
 
       <motion.button
         variants={item}
-        onClick={() => setPhase("collection")}
+        onClick={() => setPhase("preprocessing")}
         className="flex items-center gap-3 text-lg font-semibold px-8 py-4 rounded-2xl bg-gradient-to-r from-primary-light to-primary text-surface hover:from-primary hover:to-primary-dark transition-all shadow-lg shadow-primary/20"
       >
         <Play className="w-5 h-5" /> Enter Pipeline <ArrowRight className="w-5 h-5" />

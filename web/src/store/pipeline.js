@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-const PHASE_ORDER = ["start", "collection", "splitting", "detection", "translation", "alignment", "summary"]
+const PHASE_ORDER = ["start", "preprocessing", "detection", "translation", "alignment", "summary"]
 
 export const usePipelineStore = create((set) => ({
   phase: "start",

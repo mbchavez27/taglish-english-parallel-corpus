@@ -2,8 +2,7 @@ import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react'
 import { usePipelineStore } from '../store/pipeline'
 const STEPS = [
-  { id: "collection", label: "Collect" },
-  { id: "splitting", label: "Split" },
+  { id: "preprocessing", label: "Preprocess" },
   { id: "detection", label: "Detect" },
   { id: "translation", label: "Translate" },
   { id: "alignment", label: "Align" },
@@ -51,7 +50,7 @@ function ProgressBar({ currentPhase }) {
 }
 
 function BottomNav({ phase, onPrev, onNext, onReset }) {
-  const isFirst = phase === "collection"
+  const isFirst = phase === "preprocessing"
   const isLast = phase === "summary"
 
   return (
