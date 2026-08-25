@@ -3,93 +3,106 @@ export const pipelineSteps = [
     id: "collection",
     label: "Data Collection",
     icon: "Database",
-    description: "Scraping 56,026 Shopee & Lazada reviews across Philippine e-commerce platforms.",
+    description: "Scraping product reviews from Philippine e-commerce platforms.",
     color: "blue",
     stats: [
       { label: "Raw Reviews", value: "60,883" },
       { label: "After Cleaning", value: "56,026" },
-      { label: "Platforms", value: "2" },
-    ],
-    details: [
-      { tool: "Python", desc: "Requests + BeautifulSoup scraping" },
-      { tool: "Shopee API", desc: "Product review endpoints" },
-      { tool: "Lazada API", desc: "Product review endpoints" },
+      { label: "Char Range", value: "3–1,000" },
     ],
   },
   {
     id: "splitting",
     label: "Sentence Splitting",
     icon: "Scissors",
-    description: "Splitting reviews into individual sentences for token-level analysis.",
+    description: "NLTK sentence tokenization with 5–25 word count filter.",
     color: "teal",
     stats: [
-      { label: "Input", value: "56,026" },
-      { label: "Output", value: "62,366" },
-      { label: "Avg Sent/Review", value: "1.11" },
-    ],
-    details: [
-      { tool: "NLTK", desc: "Sentence tokenizer" },
-      { tool: "Regex", desc: "Custom split rules" },
+      { label: "Input Reviews", value: "56,026" },
+      { label: "Unique Sentences", value: "62,366" },
+      { label: "Word Filter", value: "5–25" },
     ],
   },
   {
     id: "detection",
     label: "Taglish Detection",
     icon: "Languages",
-    description: "3-tier token-level classification identifying code-switched sentences.",
+    description: "3-tier token-level classification for code-switched sentences.",
     color: "purple",
     stats: [
       { label: "Taglish Found", value: "49,139" },
-      { label: "Percentage", value: "78.8%" },
-      { label: "Tiers", value: "3" },
-    ],
-    tiers: [
-      { name: "Tier 1", desc: "Tagalog script detection (Baybayin-aware)", threshold: "≥0.3" },
-      { name: "Tier 2", desc: "Token-level language tagging (spaCy + custom)", threshold: "≥0.2" },
-      { name: "Tier 3", desc: "Context-aware classification (rule-based + ML)", threshold: "≥0.15" },
+      { label: "Detection Rate", value: "78.8%" },
+      { label: "Mean TL Ratio", value: "0.53" },
     ],
   },
   {
     id: "translation",
     label: "Translation",
     icon: "ArrowRightLeft",
-    description: "Gemma-based translation with sentiment-preserving system prompt.",
+    description: "Machine-proposed, human-validated translation workflow.",
     color: "amber",
     stats: [
-      { label: "Model", value: "Gemma" },
-      { label: "Method", value: "Zero-shot" },
-      { label: "Pairs Validated", value: "2,184" },
-    ],
-    promptRules: [
-      "Maintain original sentiment polarity",
-      "Preserve intensifiers and hedging markers",
-      "Keep brand/product names untranslated",
-      "Tagalog filler words → English equivalents",
+      { label: "Translated", value: "2,500" },
+      { label: "Validated", value: "2,184" },
+      { label: "Accepted", value: "99.6%" },
     ],
   },
   {
     id: "alignment",
-    label: "Alignment Scoring",
+    label: "Alignment Analysis",
     icon: "BarChart3",
-    description: "Measuring sentiment consistency between Taglish source and English translation.",
+    description: "Semantic (LaBSE) and sentiment (XLM-RoBERTa) alignment scoring.",
     color: "green",
     stats: [
-      { label: "LaBSE Cosine", value: "0.87" },
-      { label: "XLM-R Accuracy", value: "82.4%" },
-      { label: "Models Compared", value: "3" },
+      { label: "LaBSE Mean", value: "0.760" },
+      { label: "Sentiment Preserved", value: "89.0%" },
+      { label: "Methods Compared", value: "3" },
     ],
   },
 ]
 
-export const comparisonMethods = [
-  { id: "gemma", name: "Gemma (Proposed)", color: "teal" },
-  { id: "llama", name: "LLaMA 3.1", color: "blue" },
-  { id: "google", name: "Google Translate", color: "amber" },
-]
+export const sentimentPreservation = {
+  overall: [
+    { method: "Gemma 4 31B", rate: 89.0, positive: 96.9, neutral: 51.2, negative: 47.8, best: true },
+    { method: "LLaMA 3.3 70B", rate: 88.6, positive: 95.8, neutral: 52.2, negative: 53.4, best: false },
+    { method: "Google Translate", rate: 88.1, positive: 95.1, neutral: 62.4, negative: 41.6, best: false },
+  ],
+  shiftPatterns: [
+    { from: "Neutral", to: "Positive", count: 72, desc: "Over-translation of satisfaction" },
+    { from: "Negative", to: "Positive", count: 61, desc: "Intensifier loss flattens complaints" },
+  ],
+}
 
 export const failureModes = [
-  { mode: "Negation Flip", count: 142, pct: "5.7%", example: "'Hindi talaga maganda' → 'Not really beautiful'" },
-  { mode: "Slang Loss", count: 89, pct: "3.6%", example: "'Ang lulublub!' → lost intensity" },
-  { mode: "Brand Mistranslation", count: 34, pct: "1.4%", example: "'Shopee scam' → 'Shopee scene'" },
-  { mode: "Filler Overtranslation", count: 67, pct: "2.7%", example: "'Ewan ko' → 'I don't know, I guess'" },
+  {
+    mode: "Intensifier Loss",
+    severity: "high",
+    desc: "Discourse markers (grabe, sobrang) carry pragmatic force with no direct English equivalents. Models flatten these into generic modifiers — high LaBSE similarity but lost pragmatic framing.",
+    example: "Ang Ganda malaki sya... → It's beautiful, but it's a bit too big",
+  },
+  {
+    mode: "Over-Translation",
+    severity: "high",
+    desc: "Neutral, descriptive Taglish statements conveying satisfaction get inflated into unwarranted positive sentiment. Consumers acknowledge receipt without emotional markers, yet translations default to promotional register.",
+    example: "Tama lang yung size... → The size is just right! (POSITIVE)",
+  },
+  {
+    mode: "Positivity Bias",
+    severity: "medium",
+    desc: "Structural absence of English pragmatic downgraders causes neutral observations and nuanced complaints to be misinterpreted as positive assertions. Most frequent shift: Neutral→Positive (n=72).",
+    example: "Will order again ng marami pa → I'll order more again! (POSITIVE)",
+  },
+  {
+    mode: "Hedging Marker Flattening",
+    severity: "medium",
+    desc: "Filipino particles (naman, raw, pala) indicate nuanced stance but are stripped during translation. These structural markers carry the user's true sentiment orientation.",
+    example: "Medyo malaki lang siya... → It's a bit big... (loses 'lang' hedging)",
+  },
 ]
+
+export const semanticAlignment = {
+  gemma: { mean: 0.760, sd: 0.102 },
+  preserved: { mean: 0.763 },
+  shifted: { mean: 0.732 },
+  mannWhitney: { U: 273896, p: "< 0.0001", significant: true },
+}

@@ -26,7 +26,7 @@ export default function StartScreen() {
           Taglish Sentiment Pipeline
         </h1>
         <p className="text-slate-400 max-w-xl mx-auto text-lg">
-          Affective alignment in Philippine e-commerce reviews through code-switched sentiment analysis
+          A machine-proposed, human-validated Taglish-English parallel corpus for Philippine e-commerce alignment analysis
         </p>
       </motion.div>
 
@@ -41,9 +41,9 @@ export default function StartScreen() {
       </motion.div>
 
       <motion.div variants={item} className="w-full max-w-3xl mb-8">
-        <h2 className="text-sm font-semibold text-slate-400 mb-3 text-center uppercase tracking-wider">Sample Sentences</h2>
+        <h2 className="text-sm font-semibold text-slate-400 mb-3 text-center uppercase tracking-wider">Sample Parallel Pairs</h2>
         <div className="grid gap-3">
-          {examples.slice(0, 3).map((ex) => (
+          {examples.slice(0, 4).map((ex) => (
             <div key={ex.id} className="bg-surface-elevated rounded-xl border border-border p-4 flex items-center gap-4">
               <div className="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center shrink-0">
                 <MessageSquare className="w-4 h-4 text-purple-400" />
@@ -60,6 +60,11 @@ export default function StartScreen() {
                 }`}>
                   {ex.gemma.label}
                 </span>
+                {ex.similarity && (
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-surface text-slate-500 font-mono">
+                    cos={ex.similarity}
+                  </span>
+                )}
               </div>
             </div>
           ))}
