@@ -1,0 +1,4 @@
+Method,Mean Cosine,SD
+Human (Gemma),0.7597,0.1023
+Llama 3.3 70B,0.7565,0.1074
+Google Translate,0.8738,0.0690
