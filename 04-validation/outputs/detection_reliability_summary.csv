@@ -1,4 +1,12 @@
 metric,value
+audit_n,450.0
+eval_n,414.0
+excluded_n,36.0
+kappa_ann1 vs ann2,0.98
+kappa_ann1 vs ann3,0.9664
+kappa_ann2 vs ann3,0.9531
+kappa_MEAN,0.9665
+overall_accuracy,0.7053
 taglish_prevalence,0.2923
 false_negative_count,121.0
 total_excluded,13227.0
