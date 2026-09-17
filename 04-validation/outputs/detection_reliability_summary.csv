@@ -1,0 +1,9 @@
+metric,value
+kappa_ann1 vs ann2,0.98
+kappa_ann1 vs ann3,0.9664
+kappa_ann2 vs ann3,0.9531
+kappa_MEAN,0.9665
+overall_accuracy,0.7053
+false_negative_rate,1.0
+false_negative_count,121.0
+estimated_fn_full_corpus,49139.0
