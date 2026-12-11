@@ -1,5 +1,0 @@
-model,macro_f1,fold_mean,fold_se,accuracy,f1_FIL,f1_ENG,f1_OTH,selected
-logreg_C1,0.8467,0.846,0.0023,0.9522,0.98,0.8421,0.7178,False
-logreg_C4,0.8645,0.8639,0.002,0.9617,0.9857,0.8626,0.7452,False
-logreg_C16,0.8684,0.8678,0.0048,0.9644,0.9876,0.8648,0.7527,False
-random_forest,0.8736,0.8733,0.0025,0.965,0.9854,0.8678,0.7676,True

@@ -1,9 +1,0 @@
-split,system,class,precision,recall,f1,support
-train_cv,v1,FIL,0.9829,0.7241,0.8339,17888
-train_cv,v1,ENG,0.2567,0.7805,0.3863,1900
-train_cv,v1,OTH,0.1826,0.3301,0.2352,1033
-train_cv,v1,macro,0.4741,0.6116,0.4851,20821
-train_cv,v2_random_forest,FIL,0.9788,0.9922,0.9854,17888
-train_cv,v2_random_forest,ENG,0.8808,0.8553,0.8678,1900
-train_cv,v2_random_forest,OTH,0.8541,0.697,0.7676,1033
-train_cv,v2_random_forest,macro,0.9045,0.8481,0.8736,20821

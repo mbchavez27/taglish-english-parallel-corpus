@@ -11,36 +11,34 @@ data/raw/shopee_reviews.xlsx                       71,978 reviews (provided data
        ├─ data/processed/taglish-sentences.csv     49,139 detected Taglish
        └─ data/processed/excluded-sentences.csv    13,227 excluded
             │
-            ├─ [API] 03-corpus-construction/01-gemma-translation
+            ├─ [API] 02-corpus-construction/01-gemma-translation
             │    └─ data/interim/gemma_checkpoint.csv        frozen; 5,992 rows translated
-            │         └─ 03-corpus-construction/02-annotation-batch   (deterministic rule)
+            │         └─ 02-corpus-construction/02-annotation-batch   (deterministic rule)
             │              └─ data/processed/annotation_batch.csv   2,500 pairs
             │                   + data/raw/annotations/translation_validation.xlsx (A1–A3)
-            │                   └─ 03-corpus-construction/03-annotation-adjudication
+            │                   └─ 02-corpus-construction/03-annotation-adjudication
             │                        └─ corpus/tagenpc.csv     2,184 pairs (released)
-            │                             ├─ [API] 04-baselines/01-google-translate-baseline → data/interim/google_translated.csv
-            │                             └─ [API] 04-baselines/02-llama70b-baseline         → data/interim/llama70b_translated.csv
+            │                             ├─ [API] 03-baselines/01-google-translate-baseline → data/interim/google_translated.csv
+            │                             └─ [API] 03-baselines/02-llama70b-baseline         → data/interim/llama70b_translated.csv
             │
             └─ audit sample (script not kept) → data/raw/annotations/detection_audit_key.csv (450)
                  + data/raw/annotations/detection_audit.csv (ann1–ann3)
-                 └─ 05-evaluation/01-detection-reliability
+                 └─ 04-evaluation/01-detection-reliability
 
 01-preprocessing/01-preprocessing
-  └─ data/processed/sentence-pool.csv              62,366 sentences with v1 labels (deterministic)
-       ├─ 02-language-identification/01-token-annotation-sample  (seed 42)
-       │    └─ docs/annotation/token_lid_blank.csv   1,988 tokens / 200 sentences, to be labelled
-       │         → data/raw/annotations/token_lid.csv (not yet labelled)
-       └─ 02-language-identification/02-word-lid-training         (seeded; not hashed)
-            + data/external/pinoybot/final_annotations.csv          23,150 labelled words (PinoyBot @ 5789725)
-            └─ outputs/models/word_lid.joblib                       rebuilt by `make lid`, not committed
-                 └─ 02-language-identification/03-taglish-detection
-                      ├─ data/processed/taglish-sentences-v2.csv
-                      └─ data/processed/excluded-sentences-v2.csv
-                           └─ 05-evaluation/04-detector-comparison  (v1 vs v2 + ablation on the same gold)
+  └─ data/processed/sentence-pool.csv              62,366 sentences with v1 and v2 labels (deterministic)
+       └─ 02-corpus-construction/02-annotation-batch  (batch 2: random sample, seed 42)
+            └─ data/processed/annotation_batch_2_candidates.csv   500 v2-Taglish sentences
+                 └─ [API] 02-corpus-construction/01-gemma-translation (RUN = "batch2")
+                      └─ data/interim/gemma_batch2.csv                  (not yet run)
+                           └─ docs/annotation/translation_validation_batch2_blank.xlsx → annotators
+                                → data/raw/annotations/translation_validation_batch2.xlsx (pending)
 ```
 
-The released corpus was selected by the **v1** detector. v2 does not change it: human `not_taglish`
-judgements are final, and v2 only decides what goes to future annotation rounds.
+The released 2,184 pairs were selected by the **v1** detector, and its outputs stay frozen. **v2**
+is v1 with five loanwords moved to the English lexicon (`src/tagenpc/detector.py`). Human
+`not_taglish` judgements are final in every batch. The detector only decides what is sent to
+annotation.
 
 ## Verified reproductions (refactor of 2026-12-11)
 
@@ -79,4 +77,4 @@ reconstructed afterwards and matches the annotators' sheet exactly, as asserted 
 
 Python 3.11 (`.python-version`), dependencies locked in `uv.lock`. `langid` is constrained to
 `tl`/`en`; `DetectorFactory.seed = 42`. Hugging Face model revisions are pinned in
-`05-evaluation/02-alignment-metrics`.
+`04-evaluation/02-alignment-metrics`.

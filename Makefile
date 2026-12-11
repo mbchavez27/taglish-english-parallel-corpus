@@ -2,7 +2,6 @@
 #
 #   make setup       install the locked environment
 #   make reproduce   rebuild every derived file from data/raw + data/interim, then verify checksums
-#   make lid         train the word-level language identifier (v2) and run it over the sentence pool
 #   make verify      only check checksums
 #
 # API notebooks (Gemma, Llama, Google) are NOT part of `reproduce`; their outputs are frozen in
@@ -11,37 +10,30 @@
 RUN_NB = uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1
 
 PRE    = notebooks/01-preprocessing
-LID    = notebooks/02-language-identification
-CORPUS = notebooks/03-corpus-construction
-BASE   = notebooks/04-baselines
-EVAL   = notebooks/05-evaluation
+CORPUS = notebooks/02-corpus-construction
+BASE   = notebooks/03-baselines
+EVAL   = notebooks/04-evaluation
 
-.PHONY: setup reproduce corpus lid evaluate verify checksums api
+.PHONY: setup reproduce corpus evaluate verify checksums api
 
 setup:
 	uv sync --frozen
 
-reproduce: corpus lid evaluate verify
+reproduce: corpus evaluate verify
 
-# Raw reviews -> detected sentences -> annotation batch -> adjudicated corpus
+# Raw reviews -> detected sentences -> annotation batches -> adjudicated corpus
 corpus:
 	$(RUN_NB) $(PRE)/01-preprocessing.ipynb
 	$(RUN_NB) $(CORPUS)/02-annotation-batch.ipynb
 	$(RUN_NB) $(CORPUS)/03-annotation-adjudication.ipynb
 
-# Word-level language ID: token annotation sheet, model training (PinoyBot + Shopee words), v2 detection
-lid:
-	$(RUN_NB) $(LID)/01-token-annotation-sample.ipynb
-	$(RUN_NB) $(LID)/02-word-lid-training.ipynb
-	$(RUN_NB) $(LID)/03-taglish-detection.ipynb
-
 # Detector reliability, reference-free alignment (downloads ~2.3 GB of models once), MT benchmark,
-# v1 vs v2 detector comparison and ablation (needs `make lid` first)
+# detector ablation and v1 vs v2
 evaluate:
 	$(RUN_NB) $(EVAL)/01-detection-reliability.ipynb
 	$(RUN_NB) $(EVAL)/02-alignment-metrics.ipynb
 	$(RUN_NB) $(EVAL)/03-benchmark.ipynb
-	$(RUN_NB) $(EVAL)/04-detector-comparison.ipynb
+	$(RUN_NB) $(EVAL)/04-detector-ablation.ipynb
 
 verify:
 	uv run python scripts/verify.py

@@ -35,7 +35,7 @@ The raw file is grouped by product listing (44 listings), so the corpus is skewe
 listings and their product categories. TODO(authors): list the product categories.
 
 **Sentiment balance.** The source reviews are mostly positive. See the source-sentiment distribution
-in `05-evaluation/03-benchmark`.
+in `04-evaluation/03-benchmark`.
 
 **Personal information.** Usernames, dates and ratings in the raw file are never carried into derived
 files. Review text may still contain names or order details. TODO(authors): run a PII scan before
@@ -70,17 +70,19 @@ characters.
 **Detector reliability.** Precision 0.874, recall 0.971, F1 0.920 for the `taglish` class (stratum-weighted
 population estimates with 95% bootstrap intervals in `outputs/results/detection_reliability_summary.csv`).
 
-**Detector v2 and ablation.** `notebooks/02-language-identification` trains a word-level FIL / ENG / OTH
-classifier in the style of PinoyBot, on PinoyBot's 23,150 labelled words (`data/external/pinoybot/`).
-Hand-labelled Shopee tokens will be added once they are annotated. `05-evaluation/04-detector-comparison`
-scores v1, v2 and ablations of both on the same gold (`outputs/results/detector_ablation.csv`). The
-released corpus was selected by v1.
+**Detector v2 and ablation.** v1 listed five English e-commerce loanwords (`seller`, `order`, `baby`,
+`rider`, `shopee`) as Tagalog, which made sentences such as "Thank you seller" look like Taglish. v2
+moves them to the English lexicon. Measured on the same gold, v2 has precision 0.920 (vs 0.874) and
+F1 0.947 (vs 0.920), with no loss in recall (`notebooks/04-evaluation/04-detector-ablation.ipynb`). The
+fix was found by inspecting v1's errors, so batch 2, a random sample of v2's output, is its
+independent test. The released corpus was selected by v1. In every batch, human `not_taglish`
+judgements decide membership.
 
 **Translation validation.** 3 annotators. Guidelines: `docs/annotation/translation_validation_guidelines.md`.
 
 ## Uses
 
-* Test set for Taglish→English MT (`05-evaluation/03-benchmark`).
+* Test set for Taglish→English MT (`04-evaluation/03-benchmark`).
 * Cross-lingual semantic and sentiment alignment analysis.
 
 **Do not use** the corpus to judge whether Gemma beats other systems on reference-based metrics: the

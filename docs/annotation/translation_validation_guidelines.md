@@ -6,7 +6,7 @@ The guidelines given to annotators A1–A3, as written on the `📖 Instructions
 ## Task
 
 Validate 2,500 machine-proposed Taglish→English translations of Shopee product reviews
-(proposals by Gemma 4 31B, `notebooks/03-corpus-construction/01-gemma-translation.ipynb`). Each annotator
+(proposals by Gemma 4 31B, `notebooks/02-corpus-construction/01-gemma-translation.ipynb`). Each annotator
 works in their own sheet (`A1`, `A2`, `A3`).
 
 ## Columns
@@ -19,6 +19,13 @@ works in their own sheet (`A1`, `A2`, `A3`).
 | `is_correct` | TRUE if the translation is accurate and natural. FALSE if it is inaccurate, misleading or unnatural. |
 | `corrected_translation` | Only when `is_correct` = FALSE: the correct English translation. |
 | `not_taglish` | TRUE if the sentence is not genuine Taglish (purely English, purely Filipino, gibberish, spam). Otherwise leave blank. |
+
+**What counts as Taglish (batch 2 onward).** A sentence is Taglish if it has at least one Filipino
+word and at least one English word. A single switched word is enough. English e-commerce words
+(`seller`, `order`, `baby`, `rider`, `item`, `size`) count as **English**, even inside an otherwise
+Filipino sentence, so "Mabait po ung seller" is Taglish. Brand and shop names (`Shopee`, `J&T`) count
+as neither. This is the rule of the detection-audit codebook (`codebook_detection_audit.md`).
+Batch 1 was annotated before this rule was written down.
 | `notes` | Optional: sarcasm, ambiguous slang, untranslatable terms, mixed meaning. |
 
 ## Annotator profile
@@ -35,7 +42,7 @@ Taglish (product-review and social-media register).
 * Final label: majority vote. Final translation: the proposal if accepted, otherwise the first
   correction in annotator order A1 → A2 → A3.
 
-Implemented in `notebooks/03-corpus-construction/03-annotation-adjudication.ipynb`.
+Implemented in `notebooks/02-corpus-construction/03-annotation-adjudication.ipynb`.
 
 ## Note on κ
 

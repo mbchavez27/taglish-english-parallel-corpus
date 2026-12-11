@@ -1,8 +1,12 @@
-"""Rule-based three-tier Taglish detector (v1) used to build TagEnPC v1.
+"""Rule-based three-tier Taglish detector: lexicon -> Tagalog affixes -> langid.
 
-Moved verbatim from ``notebooks/01-preprocessing/01-preprocessing.ipynb`` so the language-identification
-stage and the evaluation notebooks can reuse and ablate it. Any change here changes
-``data/processed/taglish-sentences.csv``, which ``make verify`` checks.
+* **v1** selected the 2,184 released pairs. Its lexicons and ``token_level_split`` were moved
+  verbatim from ``notebooks/01-preprocessing/01-preprocessing.ipynb``. Do not edit them: any change
+  alters ``data/processed/taglish-sentences.csv``, which ``make verify`` checks.
+* **v2** is v1 with five e-commerce loanwords moved from the Tagalog to the English lexicon. The
+  detection-audit codebook counts them as English, and v1 counted them as Tagalog. This was the
+  largest source of v1 false positives ("Thank you seller"). v2 selects sentences for new
+  annotation batches.
 """
 
 import re
@@ -161,11 +165,29 @@ def sentence_label_from_tags(labels: list[str | None]) -> str:
     Map per-token labels to the sentence label used throughout the pipeline.
 
     Args:
-        labels: Token labels; "tl"/"FIL" count as Tagalog, "en"/"ENG" as English, "CS" as both.
+        labels: Token labels from ``tag_tokens_v1`` ("tl", "en" or None).
 
     Returns:
         "taglish", "pure_tl", "pure_en" or "undetermined".
     """
-    has_tl = any(l in ("tl", "FIL", "CS") for l in labels)
-    has_en = any(l in ("en", "ENG", "CS") for l in labels)
-    return predicted_label(float(has_tl), float(has_en))
+    return predicted_label(float("tl" in labels), float("en" in labels))
+
+
+# v2: English loanwords that v1 listed as Tagalog (see module docstring)
+LOANWORDS = frozenset({"baby", "order", "seller", "rider", "shopee"})
+TAGALOG_LEXICON_V2 = frozenset(TAGALOG_LEXICON - LOANWORDS)
+ENGLISH_LEXICON_V2 = frozenset(ENGLISH_LEXICON | LOANWORDS)
+
+
+def detect_v2(sentence: str) -> str:
+    """
+    Sentence label from the v2 detector (v1 tiers with the loanword fix).
+
+    Args:
+        sentence: Raw sentence text.
+
+    Returns:
+        "taglish", "pure_tl", "pure_en" or "undetermined".
+    """
+    tags = tag_tokens_v1(sentence, tagalog_lexicon=TAGALOG_LEXICON_V2, english_lexicon=ENGLISH_LEXICON_V2)
+    return sentence_label_from_tags([lab for _, lab in tags])

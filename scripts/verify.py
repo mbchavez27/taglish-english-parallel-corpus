@@ -4,9 +4,8 @@ Usage:
     uv run python scripts/verify.py           # verify against checksums.sha256
     uv run python scripts/verify.py --update  # rewrite checksums.sha256 from the current files
 
-Model-based outputs are not hashed: the alignment metrics and benchmark tables, the word-level
-language-ID model and everything it labels (``*-v2.csv``, detector comparison tables). Their
-floating-point results can differ in the last digits across CPUs and library builds.
+Model-based outputs (alignment metrics and the benchmark tables built from them) are not hashed.
+Their floating-point results can differ in the last digits across CPUs and library builds.
 """
 
 import argparse
@@ -20,18 +19,14 @@ MANIFEST = ROOT / "checksums.sha256"
 # Everything whose bytes must be identical on every machine
 TRACKED_GLOBS = [
     "data/raw/**/*",
-    "data/external/**/*.csv",
     "data/interim/*.csv",
     "data/processed/*.csv",
     "corpus/tagenpc.csv",
     "outputs/results/corpus_statistics.csv",
     "outputs/results/translation_validation_iaa.csv",
     "outputs/results/detection_reliability_summary.csv",
-]
-
-# Model-labelled files that a glob above would otherwise pick up
-EXCLUDED_GLOBS = [
-    "data/processed/*-v2.csv",
+    "outputs/results/detector_ablation.csv",
+    "outputs/results/detector_v1_vs_v2.csv",
 ]
 
 
@@ -47,7 +42,6 @@ def sha256(path: Path) -> str:
 def tracked_files() -> list[Path]:
     """All files matched by TRACKED_GLOBS, sorted for a stable manifest."""
     files = {p for pattern in TRACKED_GLOBS for p in ROOT.glob(pattern) if p.is_file()}
-    files -= {p for pattern in EXCLUDED_GLOBS for p in ROOT.glob(pattern)}
     return sorted(files)
 
 
