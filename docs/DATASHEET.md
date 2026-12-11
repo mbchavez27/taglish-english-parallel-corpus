@@ -1,7 +1,7 @@
 # Datasheet: TagEnPC
 
 The structure follows *Datasheets for Datasets* (Gebru et al., 2021). Items marked **TODO(authors)**
-need information that is not in the repository. Reviewer 2 asked about several of them directly.
+need information that is not in the repository.
 
 ## Motivation
 
@@ -48,12 +48,10 @@ public release.
 was provided to us as an existing dataset, so this repository has no collection stage and the
 pipeline starts at preprocessing. TODO(authors): name who provided the dataset, cite it if it has a
 citation, and record what is known about how they collected it (tool, date range, how the 44
-listings were chosen, any inclusion criteria). Reviewer 2 asked: *"How were the product reviews
-collected? Did you use any criteria to select the reviews?"*
+listings were chosen, any inclusion criteria).
 
 **Permission.** TODO(authors): the terms under which the dataset was provided to us, Shopee's terms
-of service, and the legal basis for redistributing review text. Reviewer 2 asked: *"Do you have permission to get these
-reviews?"*
+of service, and the legal basis for redistributing review text.
 
 **Raw data distribution.** `data/raw/shopee_reviews.xlsx` contains usernames. The repository is
 private. Before it is made public, decide whether to release the raw file at all, or a version with
@@ -66,8 +64,7 @@ token-level detector (lexicon → Tagalog morphology → `langid`).
 
 **Lexicons.** The Tagalog (≈150 entries) and English (≈75 entries) lexicons were hand-curated from
 tokens that `langid` mislabelled in this data. TODO(authors): confirm their origin and state it in the
-paper. Reviewer 2 asked: *"Where did you get the lexicon?"* Words missing from the lexicons are **not
-removed**. They fall through to the morphology and `langid` tiers, or are skipped when they have 2–3
+paper. Words missing from the lexicons are **not removed**. They fall through to the morphology and `langid` tiers, or are skipped when they have 2–3
 characters.
 
 **Detector reliability.** Precision 0.874, recall 0.971, F1 0.920 for the `taglish` class (stratum-weighted
@@ -86,5 +83,4 @@ references are validated Gemma outputs.
 ## Distribution and maintenance
 
 **Will the corpus be public?** TODO(authors): decide where (GitHub release, Hugging Face, Zenodo DOI)
-and under which data licence. The MIT licence in `LICENSE` covers the code only. Reviewer 2 asked:
-*"Will the results be made publicly available?"*
+and under which data licence. The MIT licence in `LICENSE` covers the code only.

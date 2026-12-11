@@ -10,7 +10,7 @@ test set.
 | Corpus file | [`corpus/tagenpc.csv`](corpus/tagenpc.csv) |
 | Datasheet | [`docs/DATASHEET.md`](docs/DATASHEET.md) |
 | Provenance | [`docs/PROVENANCE.md`](docs/PROVENANCE.md) |
-| Revision tracker | [`docs/REVISION_PLAN.md`](docs/REVISION_PLAN.md) |
+| Roadmap | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
 
 ```csv
 id,taglish,english,mt_proposal,validation,accept_votes,tl_ratio,en_ratio
