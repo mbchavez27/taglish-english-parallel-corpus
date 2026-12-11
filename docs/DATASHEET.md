@@ -1,0 +1,86 @@
+# Datasheet: TagEnPC
+
+The structure follows *Datasheets for Datasets* (Gebru et al., 2021). Items marked **TODO(authors)**
+need information that is not in the repository. Reviewer 2 asked about several of them directly.
+
+## Motivation
+
+**Purpose.** A sentence-aligned parallel corpus of naturally occurring Taglish (Tagalog–English
+code-switched) text and English, for evaluating Taglish→English MT and studying how meaning and
+sentiment carry across the language boundary. Existing Taglish resources such as TweetTaglish
+(Herrera, Aich & Parde, 2022) are monolingual. Code-mixed parallel corpora exist for other language
+pairs, such as Hinglish in PHINC (Srivastava & Singh, 2020).
+
+**Creators / funding.** TODO(authors).
+
+## Composition
+
+| | |
+|---|---|
+| Instances | 2,184 sentence pairs (`corpus/tagenpc.csv`) |
+| Source side | Taglish sentences from Shopee product reviews, 5–25 words |
+| Target side | English: Gemma 4 31B proposal, validated by 3 annotators (2,176 accepted, 8 corrected) |
+| Tokens | 26,175 Taglish / 29,720 English (whitespace) |
+| Mean length | 11.98 Taglish / 13.61 English words |
+| Code-switching | mean 60.5% Tagalog / 39.5% English tokens (detector ratios) |
+
+The numbers are generated in `outputs/results/corpus_statistics.csv`.
+
+**Columns.** `id`, `taglish`, `english`, `mt_proposal`, `validation` (`accepted`/`corrected`/`tied`),
+`accept_votes` (0–3), `tl_ratio`, `en_ratio`.
+
+**Is it a sample?** Yes, a non-random one. Of the 49,139 sentences the detector flagged as Taglish, the
+first 2,500 in file order with a usable Gemma translation went to annotation (`docs/PROVENANCE.md`).
+The raw file is grouped by product listing (44 listings), so the corpus is skewed toward the earliest
+listings and their product categories. TODO(authors): list the product categories.
+
+**Sentiment balance.** The source reviews are mostly positive. See the source-sentiment distribution
+in `04-evaluation/03-benchmark`.
+
+**Personal information.** Usernames, dates and ratings in the raw file are never carried into derived
+files. Review text may still contain names or order details. TODO(authors): run a PII scan before
+public release.
+
+## Collection
+
+**How was the data collected?** TODO(authors): scraper or tool, date range, the 44 product listings
+and how they were chosen, and any inclusion criteria. Reviewer 2 asked:
+*"How were the product reviews collected? Did you use any criteria to select the reviews?"*
+
+**Permission.** TODO(authors): Shopee's terms of service, whether permission was obtained, and the
+legal basis for redistributing review text. Reviewer 2 asked: *"Do you have permission to get these
+reviews?"*
+
+**Raw data distribution.** `data/raw/shopee_reviews.xlsx` contains usernames. The repository is
+private. Before it is made public, decide whether to release the raw file at all, or a version with
+`username` removed.
+
+## Preprocessing and labelling
+
+See `notebooks/02-preprocessing/01-preprocessing.ipynb`: cleaning, sentence splitting and the three-tier
+token-level detector (lexicon → Tagalog morphology → `langid`).
+
+**Lexicons.** The Tagalog (≈150 entries) and English (≈75 entries) lexicons were hand-curated from
+tokens that `langid` mislabelled in this data. TODO(authors): confirm their origin and state it in the
+paper. Reviewer 2 asked: *"Where did you get the lexicon?"* Words missing from the lexicons are **not
+removed**. They fall through to the morphology and `langid` tiers, or are skipped when they have 2–3
+characters.
+
+**Detector reliability.** Precision 0.874, recall 0.971, F1 0.920 for the `taglish` class (stratum-weighted
+population estimates with 95% bootstrap intervals in `outputs/results/detection_reliability_summary.csv`).
+
+**Translation validation.** 3 annotators. Guidelines: `docs/annotation/translation_validation_guidelines.md`.
+
+## Uses
+
+* Test set for Taglish→English MT (`04-evaluation/03-benchmark`).
+* Cross-lingual semantic and sentiment alignment analysis.
+
+**Do not use** the corpus to judge whether Gemma beats other systems on reference-based metrics: the
+references are validated Gemma outputs.
+
+## Distribution and maintenance
+
+**Will the corpus be public?** TODO(authors): decide where (GitHub release, Hugging Face, Zenodo DOI)
+and under which data licence. The MIT licence in `LICENSE` covers the code only. Reviewer 2 asked:
+*"Will the results be made publicly available?"*

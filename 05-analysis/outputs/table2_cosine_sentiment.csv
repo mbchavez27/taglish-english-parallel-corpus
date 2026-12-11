@@ -1,4 +1,0 @@
-Method,Median (Preserved),Median (Shifted),U,p-value,r (rank-biserial)
-Human (Gemma),0.7749,0.7465,"273,896",1.66e-05,-0.1698
-Llama 3.3 70B,0.7757,0.7511,"272,566",7.25e-04,-0.1314
-Google Translate,0.8878,0.8620,"314,287",1.78e-11,-0.2565

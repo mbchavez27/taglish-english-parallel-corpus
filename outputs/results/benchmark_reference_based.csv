@@ -1,0 +1,5 @@
+,BLEU,chrF,n,signature
+gemma (reference source),99.88,99.93,2184.0,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0 ‖ nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+llama,37.64,62.37,2184.0,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0 ‖ nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+google,22.6,48.75,2184.0,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0 ‖ nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+google (clean),22.22,48.5,2156.0,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0 ‖ nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0

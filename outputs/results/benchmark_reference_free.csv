@@ -1,0 +1,5 @@
+system,cosine_mean,cosine_sd,preserved_overall,preserved_negative,preserved_neutral,preserved_positive,preserved_macro
+reference,0.7597,0.1023,0.8897,0.4783,0.5122,0.9686,0.653
+gemma,0.7596,0.1023,0.8901,0.4783,0.5171,0.9686,0.6547
+llama,0.7565,0.1074,0.886,0.5342,0.522,0.9582,0.6714
+google,0.8738,0.069,0.881,0.4161,0.6244,0.951,0.6639

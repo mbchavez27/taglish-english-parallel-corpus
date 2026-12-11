@@ -1,18 +1,35 @@
 [project]
-name = "taglish-affective-alignment"
+name = "tagenpc"
 version = "0.1.0"
-description = "Add your description here"
+description = "TagEnPC: a machine-proposed, human-validated Taglish-English parallel corpus (corpus construction and reproduction pipeline)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "deep-translator>=1.11.4",
-    "ipykernel>=7.2.0",
+    "google-genai>=3.9.0",
+    "langdetect>=1.0.9",
+    "langid>=1.1.6",
     "matplotlib>=3.10.0",
+    "nltk>=3.10.4",
     "numpy>=2.3.0",
     "openai>=2.38.0",
+    "openpyxl>=3.1.5",
     "pandas>=3.0.3",
+    "protobuf>=7.37.0",
     "python-dotenv>=1.2.2",
+    "sacrebleu>=2.6.0",
     "scikit-learn>=1.7.0",
+    "scipy>=1.17.1",
     "seaborn>=0.13.0",
+    "sentence-transformers>=6.3.0",
+    "sentencepiece>=0.2.3",
+    "torch>=2.15.0",
     "tqdm>=4.67.3",
+    "transformers>=5.27.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.2.0",
+    "nbconvert>=7.18.0",
 ]
