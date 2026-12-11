@@ -3643,7 +3643,7 @@ wheels = [
 [[package]]
 name = "tagenpc"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "deep-translator" },
     { name = "google-genai" },

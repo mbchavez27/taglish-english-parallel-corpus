@@ -6,7 +6,7 @@ The guidelines given to annotators A1–A3, as written on the `📖 Instructions
 ## Task
 
 Validate 2,500 machine-proposed Taglish→English translations of Shopee product reviews
-(proposals by Gemma 4 31B, `notebooks/02-preprocessing/02-gemma-translation.ipynb`). Each annotator
+(proposals by Gemma 4 31B, `notebooks/03-corpus-construction/01-gemma-translation.ipynb`). Each annotator
 works in their own sheet (`A1`, `A2`, `A3`).
 
 ## Columns
@@ -35,7 +35,7 @@ Taglish (product-review and social-media register).
 * Final label: majority vote. Final translation: the proposal if accepted, otherwise the first
   correction in annotator order A1 → A2 → A3.
 
-Implemented in `notebooks/02-preprocessing/04-annotation-adjudication.ipynb`.
+Implemented in `notebooks/03-corpus-construction/03-annotation-adjudication.ipynb`.
 
 ## Note on κ
 

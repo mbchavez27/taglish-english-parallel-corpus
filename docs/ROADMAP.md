@@ -7,8 +7,9 @@ Open work, known limitations and corrections to earlier figures. **Status:** ✅
 
 | Item | Status | Where / what |
 |---|---|---|
-| Detector precision, recall and F1 on an annotated set | 🟡 | `04-evaluation/01-detection-reliability`: precision (batch false positives), recall (stratum-weighted false-negative audit), F1, bootstrap CIs. Open: precision comes from a non-random batch. A random sample of *detected* sentences would make it representative. |
-| Detector ablation | ⬜ | Re-run the detector on the audit sample + batch with the lexicon / morphology / `langid` tiers turned off one at a time. This also tests the Tier 3 short-string cutoff. |
+| Detector precision, recall and F1 on an annotated set | 🟡 | `05-evaluation/01-detection-reliability`: precision (batch false positives), recall (stratum-weighted false-negative audit), F1, bootstrap CIs. Open: precision comes from a non-random batch. A random sample of *detected* sentences would make it representative. |
+| Detector ablation | ✅ | `05-evaluation/04-detector-comparison` → `detector_ablation.csv`. Removing the lexicon or `langid` drops recall to 0.65 / 0.70. The 2–3-letter skip costs recall (0.971 → 0.985 without it). Moving the loanwords `seller`, `order`, `baby`, `rider` and `shopee` from the Tagalog to the English list raises F1 0.920 → 0.947. That fix came from inspecting batch errors, so it needs confirming on fresh gold. |
+| Word-level detector (v2, PinoyBot-style) | 🟡 | `02-language-identification`. The provisional model, trained on PinoyBot words only, is **worse** than v1 (ΔF1 −0.014 [−0.024, −0.005]). It tags common English words (`was`, `what`, `again`, `also`) as FIL, because PinoyBot has only 1,900 ENG words. Next: label `docs/annotation/token_lid_blank.csv` (1,988 Shopee tokens), retrain, and re-compare. |
 | Human evaluation of meaning and sentiment preservation | ⬜ | Humans rate adequacy (1–5) and sentiment of the source and each system's output on a random subset (e.g. 200 pairs × 3 systems). |
 | Fair baseline comparison | 🟡 | `03-benchmark` scores the **uncorrected** Gemma proposal (`mt_proposal`), labels Gemma as the reference source, and leaves the head-to-head to Llama vs Google. Full fix: references written independently of any system. |
 | Significance tests between systems | ✅ | Paired bootstrap (BLEU/chrF), Wilcoxon signed-rank (cosine), McNemar (sentiment preservation), Holm-corrected. |
@@ -23,7 +24,7 @@ Open work, known limitations and corrections to earlier figures. **Status:** ✅
 | Permission and terms of use | ⬜ | `DATASHEET.md` → Permission. |
 | Release venue and data licence | ⬜ | `DATASHEET.md` → Distribution. |
 | Lexicon source and size | 🟡 | `DATASHEET.md` explains that non-lexicon words are not removed. Their source still needs confirming. |
-| Justification for the Tier 3 short-string cutoff | ⬜ | A reference on character-n-gram LID being unreliable on very short strings, or the ablation above. |
+| Justification for the Tier 3 short-string cutoff | 🟡 | The ablation does not support the cutoff: sending 2–3-letter tokens to `langid` raises recall with no precision loss (F1 0.920 → 0.925). Either drop the cutoff in a future version or justify it another way. |
 | Comparison with existing Taglish resources | ⬜ | Size, domain, parallelism and validation vs TweetTaglish (Herrera, Aich & Parde, LREC 2022), PHINC (Srivastava & Singh, W-NUT 2020) and FiReCS. |
 
 ## Corrections to earlier figures

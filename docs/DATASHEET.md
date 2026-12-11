@@ -35,7 +35,7 @@ The raw file is grouped by product listing (44 listings), so the corpus is skewe
 listings and their product categories. TODO(authors): list the product categories.
 
 **Sentiment balance.** The source reviews are mostly positive. See the source-sentiment distribution
-in `04-evaluation/03-benchmark`.
+in `05-evaluation/03-benchmark`.
 
 **Personal information.** Usernames, dates and ratings in the raw file are never carried into derived
 files. Review text may still contain names or order details. TODO(authors): run a PII scan before
@@ -59,7 +59,7 @@ private. Before it is made public, decide whether to release the raw file at all
 
 ## Preprocessing and labelling
 
-See `notebooks/02-preprocessing/01-preprocessing.ipynb`: cleaning, sentence splitting and the three-tier
+See `notebooks/01-preprocessing/01-preprocessing.ipynb`: cleaning, sentence splitting and the three-tier
 token-level detector (lexicon → Tagalog morphology → `langid`).
 
 **Lexicons.** The Tagalog (≈150 entries) and English (≈75 entries) lexicons were hand-curated from
@@ -70,11 +70,17 @@ characters.
 **Detector reliability.** Precision 0.874, recall 0.971, F1 0.920 for the `taglish` class (stratum-weighted
 population estimates with 95% bootstrap intervals in `outputs/results/detection_reliability_summary.csv`).
 
+**Detector v2 and ablation.** `notebooks/02-language-identification` trains a word-level FIL / ENG / OTH
+classifier in the style of PinoyBot, on PinoyBot's 23,150 labelled words (`data/external/pinoybot/`).
+Hand-labelled Shopee tokens will be added once they are annotated. `05-evaluation/04-detector-comparison`
+scores v1, v2 and ablations of both on the same gold (`outputs/results/detector_ablation.csv`). The
+released corpus was selected by v1.
+
 **Translation validation.** 3 annotators. Guidelines: `docs/annotation/translation_validation_guidelines.md`.
 
 ## Uses
 
-* Test set for Taglish→English MT (`04-evaluation/03-benchmark`).
+* Test set for Taglish→English MT (`05-evaluation/03-benchmark`).
 * Cross-lingual semantic and sentiment alignment analysis.
 
 **Do not use** the corpus to judge whether Gemma beats other systems on reference-based metrics: the

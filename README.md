@@ -36,6 +36,7 @@ Face models once, and takes a few minutes on a laptop CPU.
 | Step | Deterministic? | Checked by |
 |---|---|---|
 | Preprocessing, batch selection, adjudication | yes | SHA-256 |
+| Word-level LID training and v2 detection (seeded) | yes on one machine | outputs committed for diffing |
 | Detection reliability (seeded bootstrap) | yes | SHA-256 |
 | LaBSE / XLM-R alignment, benchmark | yes on one machine; last-digit float drift across CPUs | outputs committed for diffing |
 | Gemma / Llama / Google translation | **no** (remote APIs) | frozen in `data/interim/`, SHA-256 |
@@ -48,16 +49,21 @@ The API notebooks are opt-in (`make api` lists them). Copy `.env.example` to `.e
 corpus/                     released corpus (tagenpc.csv)
 data/
   raw/                      immutable inputs: reviews + human annotations
+  external/                 third-party data (PinoyBot word-level language labels)
   interim/                  frozen outputs of the API steps
   processed/                deterministic intermediates
 notebooks/
-  02-preprocessing/         01 detect Taglish · 02 [API] Gemma proposals · 03 annotation batch · 04 adjudication → corpus
-  03-analysis/              01 [API] Google Translate baseline · 02 [API] Llama 3.3 70B baseline
-  04-evaluation/            01 detector reliability · 02 reference-free alignment · 03 MT benchmark
+  01-preprocessing/          clean → split → sentence pool; v1 rule-based Taglish detector
+  02-language-identification/ 01 token annotation sheet · 02 word-level LID training (v2) · 03 v2 detection
+  03-corpus-construction/    01 [API] Gemma proposals · 02 annotation batch · 03 adjudication → corpus
+  04-baselines/              01 [API] Google Translate · 02 [API] Llama 3.3 70B
+  05-evaluation/             01 detector reliability · 02 reference-free alignment · 03 MT benchmark · 04 detector comparison + ablation
+src/tagenpc/                shared code: v1 + v2 detectors, features, gold loaders, stratified estimators
 outputs/
+  models/                   word-level LID model (rebuilt by `make lid`, not committed)
   results/                  tables (CSV) used in the paper
   figures/                  figures used in the paper
-docs/                       datasheet, provenance, annotation guidelines and codebooks, revision plan
+docs/                       datasheet, provenance, roadmap, annotation guidelines and codebooks
 scripts/verify.py           checksum manifest check / update
 web/                        interactive pipeline explainer (React/Vite; separate from the pipeline)
 ```
@@ -68,7 +74,7 @@ web/                        interactive pipeline explainer (React/Vite; separate
 |---|---|
 | Raw reviews → sentence pool | 71,978 → 62,366 unique sentences (5–25 words) |
 | Detected Taglish | 49,139 (78.8%) |
-| Detector precision / recall / F1 (taglish) | 0.874 / 0.971 / 0.920 |
+| Detector precision / recall / F1 (taglish), v1 | 0.874 / 0.971 / 0.920 |
 | Annotated → released | 2,500 → 2,184 (314 not Taglish, 2 unannotated) |
 | Proposals accepted / corrected | 2,176 / 8 |
 

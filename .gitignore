@@ -219,3 +219,6 @@ __marimo__/
 
 # Node
 node_modules/
+
+# Fitted models are rebuilt by `make lid` (the word-LID forest is ~90 MB)
+outputs/models/*.joblib
