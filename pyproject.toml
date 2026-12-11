@@ -1,9 +1,27 @@
 [project]
 name = "tagenpc"
 version = "0.1.0"
-description = "TagEnPC: a machine-proposed, human-validated Taglish-English parallel corpus (corpus construction and reproduction pipeline)"
+description = "TagEnPC: a machine-proposed, human-validated Taglish-English parallel corpus of Shopee product reviews, with a reproducible construction and benchmark pipeline"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Max Chavez" }]
+keywords = [
+    "taglish",
+    "code-switching",
+    "tagalog",
+    "filipino",
+    "parallel-corpus",
+    "machine-translation",
+    "low-resource-nlp",
+    "sentiment-analysis",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
 dependencies = [
     "deep-translator>=1.11.4",
     "google-genai>=3.9.0",
@@ -27,6 +45,9 @@ dependencies = [
     "tqdm>=4.67.3",
     "transformers>=5.27.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/mbchavez27/taglish-english-parallel-corpus"
 
 [dependency-groups]
 dev = [

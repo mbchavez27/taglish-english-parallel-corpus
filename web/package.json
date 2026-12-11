@@ -1,7 +1,8 @@
 {
-  "name": "taglish-pipeline",
+  "name": "tagenpc-web",
   "private": true,
   "version": "1.0.0",
+  "description": "Interactive walkthrough of the TagEnPC corpus construction pipeline",
   "type": "module",
   "scripts": {
     "dev": "vite",
