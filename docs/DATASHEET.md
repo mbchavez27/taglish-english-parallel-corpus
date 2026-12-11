@@ -43,12 +43,16 @@ public release.
 
 ## Collection
 
-**How was the data collected?** TODO(authors): scraper or tool, date range, the 44 product listings
-and how they were chosen, and any inclusion criteria. Reviewer 2 asked:
-*"How were the product reviews collected? Did you use any criteria to select the reviews?"*
+**How was the data collected?** The authors did not collect the reviews. The raw file
+(`data/raw/shopee_reviews.xlsx`: 71,978 reviews from 44 product listings, `index_number` D101–D144)
+was provided to us as an existing dataset, so this repository has no collection stage and the
+pipeline starts at preprocessing. TODO(authors): name who provided the dataset, cite it if it has a
+citation, and record what is known about how they collected it (tool, date range, how the 44
+listings were chosen, any inclusion criteria). Reviewer 2 asked: *"How were the product reviews
+collected? Did you use any criteria to select the reviews?"*
 
-**Permission.** TODO(authors): Shopee's terms of service, whether permission was obtained, and the
-legal basis for redistributing review text. Reviewer 2 asked: *"Do you have permission to get these
+**Permission.** TODO(authors): the terms under which the dataset was provided to us, Shopee's terms
+of service, and the legal basis for redistributing review text. Reviewer 2 asked: *"Do you have permission to get these
 reviews?"*
 
 **Raw data distribution.** `data/raw/shopee_reviews.xlsx` contains usernames. The repository is

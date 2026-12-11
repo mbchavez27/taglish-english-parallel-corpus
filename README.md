@@ -51,7 +51,6 @@ data/
   interim/                  frozen outputs of the API steps
   processed/                deterministic intermediates
 notebooks/
-  01-collection/            how the reviews were collected
   02-preprocessing/         01 detect Taglish · 02 [API] Gemma proposals · 03 annotation batch · 04 adjudication → corpus
   03-analysis/              01 [API] Google Translate baseline · 02 [API] Llama 3.3 70B baseline
   04-evaluation/            01 detector reliability · 02 reference-free alignment · 03 MT benchmark

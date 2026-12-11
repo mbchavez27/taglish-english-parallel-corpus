@@ -22,7 +22,7 @@ strong reject). **Status:** ✅ done in this repo · 🟡 partly done or needs w
 | Establish need for the parallel corpus / gap in cross-lingual analysis | ⬜ | Writing. Cite Gowda et al. (2022), Srivastava & Singh (2020), Herrera, Aich & Parde (2022). |
 | Tone down "Philippine digital economy speaks Taglish" | ⬜ | Writing. |
 | Cite the uncited claims (models struggle with Taglish; localized classifiers) | ⬜ | Writing. |
-| How were reviews collected, and with what criteria? | ⬜ | `DATASHEET.md` → Collection (TODO). |
+| How were reviews collected, and with what criteria? | ⬜ | Reviews came from a provided dataset (no collection stage). `DATASHEET.md` → Collection: TODO name the provider and their collection procedure. |
 | Permission to collect the reviews? | ⬜ | `DATASHEET.md` → Permission (TODO). |
 | Tier 1: are non-lexicon words removed? Lexicon size and source? | 🟡 | Answered in `DATASHEET.md` (not removed; they fall through to later tiers). Source still TODO. |
 | Tier 3: cite support for the length cutoff | ⬜ | Find a citation for character-n-gram LID being unreliable on very short strings, or back the cutoff with the ablation. |
