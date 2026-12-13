@@ -1,0 +1,86 @@
+# Phase 5 · Human evaluation of MT outputs
+
+**Status:** draft · **Depends on:** 4 · **Hardware:** local · **Human time:** 60–80 h
+
+## Goal
+
+Collect human judgements of translation adequacy and sentiment preservation for three
+representative systems. These judgements are the primary Task 3 result, and the yardstick for
+checking the automatic metrics (Phase 6). They also answer the v1 reviewers' request for
+independent human evaluation.
+
+## Inputs
+
+* `corpus/tagenpc-v2/test.csv`: source sentences, the gold English and gold `sentiment_5`.
+* `data/interim/task3/{nllb-1.3B, llama-3.1-8b__p1, llama-sea-lion-v3-8b__p1}.jsonl`.
+* `docs/annotation/translation_checklist.md` and `sentiment_guidelines.md` (Phase 1).
+
+## Outputs
+
+| Path | Content | Hashed |
+|---|---|---|
+| `data/raw/annotations/keys/output_eval_key.csv` | `item_id` → (`sentence_id`, `system`), control answers | yes |
+| `docs/annotation/batches/output_eval/batch_XX/A{n}.xlsx` | blind sheets: `item_id`, `taglish`, `output`, blank judgement columns | yes |
+| `data/raw/annotations/output_eval/…` | filled sheets (raw) | yes |
+| `data/processed/output_eval_gold.csv` | adjudicated judgements per (`sentence_id`, `system`) | yes |
+
+**Judgement columns:**
+* `accept` (1 / 0)
+* `reason`
+* `severity` (minor / major / critical)
+* `output_sentiment_5`
+
+## Notebooks & code
+
+* **`notebooks/02-corpus-construction/07-output-eval-batches.ipynb`:**
+  * Builds the 4,500 items, shuffles them (seed 42), hides the system names, and plants controls.
+  * Exports batches of 300 and asserts that no key leaks.
+* **`notebooks/02-corpus-construction/08-output-eval-merge.ipynb`:** imports and adjudicates the
+  judgements.
+
+## Method
+
+**Items.**
+* 1,500 test items × 3 systems (NLLB 1.3B, Llama 3.1 8B with `p1`, Llama-SEA-LION-v3-8B with
+  `p1`) = 4,500.
+* One item = one source + one system output. The reference is **not shown**: the judgement is
+  against the source, so a Qwen-seeded reference cannot bias it.
+
+**Blinding.**
+* The system identity is hidden, and items are shuffled across systems.
+* One annotator never sees two outputs of the same source back to back.
+
+**Controls.**
+* About 3% of items, with known-bad outputs.
+* Each control is a gold reference with a planted meaning error or flipped sentiment.
+
+**Overlap and adjudication.**
+* 15% double-annotated.
+* The adjudicator resolves accept/reject and sentiment conflicts on that overlap.
+
+**Judgement.**
+* **Accept** means the output conveys the source meaning and sentiment with at most minor
+  fluency issues.
+* **Reject** needs a reason and a severity.
+* `output_sentiment_5` is labelled from the output alone, using the same scale as the source.
+
+## Human work
+
+* 4,500 + about 135 controls + about 675 overlap ≈ 5,300 judgements.
+* At about 45 s each, that is about 66 h.
+* Plus about 6 h of adjudication.
+
+## Acceptance criteria
+
+- [ ] Every (`sentence_id`, `system`) pair has an adjudicated judgement.
+- [ ] Control catch rate ≥ 90% per annotator.
+- [ ] Agreement on the overlap is reported: κ for accept, weighted κ for severity and sentiment,
+  and α.
+- [ ] No sheet contains a system name or a key column (asserted).
+
+## Risks & open questions
+
+* **Choice of three systems.** The three are the best seq2seq system plus the main LLM pair. If
+  Phase 6's automatic metrics show a very different ranking, consider swapping in the top Gemma
+  system before annotation starts. This is decided at review.
+* **Annotator fatigue at 4,500 items.** Use batches of 300 with a per-batch control check.
