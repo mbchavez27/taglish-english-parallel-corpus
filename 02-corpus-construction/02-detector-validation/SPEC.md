@@ -20,8 +20,8 @@ the pool, so the paper needs this independent check. The same gold is also the t
 | Path | Content | Hashed |
 |---|---|---|
 | `data/raw/annotations/keys/detector_validation_key.csv` | `sentence_id`, `detector_label`, `stratum`, `is_control`, `control_answer`, `overlap` | yes |
-| `02-corpus-construction/02-detector-validation/batches/A{1,2,3}.xlsx` | blind sheets: `item_id`, `sentence`, `label` (blank), `notes` | yes |
-| `data/raw/annotations/detector_validation/A{1,2,3}.xlsx` | filled sheets (raw) | yes |
+| `02-corpus-construction/02-detector-validation/batches/A{1,2}.xlsx` (A3 if a third annotator joins) | blind sheets: `item_id`, `sentence`, `label` (one of the Phase 1 labels: `taglish`, `pure_en`, `pure_tl`, `other_lang`, `unclear`), `notes` | no (xlsx embeds timestamps) |
+| `data/raw/annotations/detector_validation/A*.xlsx` | filled sheets (raw) | yes |
 | `data/processed/detector_gold.csv` | adjudicated gold per item | yes |
 | `02-corpus-construction/02-detector-validation/results/detector_validation.csv` | precision / recall / F1 with CIs, per-stratum rates | yes |
 | `02-corpus-construction/02-detector-validation/results/detector_errors.csv` | error breakdown by type | yes |
@@ -66,11 +66,15 @@ sampling script re-runs the Neyman allocation on these sizes, keeping the total 
 * The answer lives only in the key.
 
 **Overlap.**
-* 15% of non-control items go to all annotators.
+* 15% of non-control items go to every annotator (two, or three if a third joins).
 * The rest are split evenly across annotators.
 
+**Labels.** The Phase 1 Taglish labels. Only `taglish` counts as Taglish; `other_lang` (any Cebuano
+or other non-Tagalog Philippine-language word) and `unclear` count as not Taglish and are removed.
+
 **Adjudication.**
-* Majority vote on the overlap items, and the adjudicator decides ties.
+* On overlap items, agreement wins and the adjudicator decides disagreements (with two annotators,
+  every disagreement goes to the adjudicator).
 * Single-annotated items take that annotator's label.
 
 **Metrics.**
@@ -88,7 +92,8 @@ sampling script re-runs the Neyman allocation on these sizes, keeping the total 
 * langid error
 * lexicon gap
 * spelling variant
-* other language (e.g. Cebuano): the detector does not detect other languages, so this counts them
+* other language (e.g. Cebuano): the detector does not detect other languages, so this counts the
+  sentences annotators labelled `other_lang`
 * other
 
 **Ablation.** Each component of the detector, measured on the gold with `paired_difference`
@@ -105,8 +110,9 @@ against the full detector:
 
 ## Human work
 
-* 1,500 items + 120 controls + overlap (15% of 1,500 labelled by two more annotators ≈ 450 extra) ≈ 2,070 labels.
-* At about 25 s per label, that is about 14–15 h.
+* 1,500 items + 120 controls + overlap (15% of 1,500 labelled by the second annotator ≈ 225 extra) ≈ 1,850
+  labels across two annotators.
+* At about 25 s per label (to be replaced by the practice round's measured time), that is about 13 h.
 * Plus about 2 h of adjudication.
 
 ## Acceptance criteria

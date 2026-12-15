@@ -105,11 +105,15 @@ splits.
 **Annotation per item:**
 * accept/correct the translation, using the Phase 1 checklist
 * `sentiment_5`, `carrier`, `mixed`
-* the `not_taglish` flag, which removes the item
+* the `not_taglish` flag, which removes the item. It covers every Phase 1 non-Taglish label,
+  including `other_lang` (any Cebuano or other non-Tagalog Philippine-language word)
 
 **Overlap and adjudication.**
 * 15% double-annotated, plus 100% of test items double-annotated for sentiment.
-* The adjudicator resolves disagreements.
+* Two annotators (a third if one joins); the adjudicator resolves disagreements.
+* **Translation pilot:** the first 50 drafts are double-annotated before the rest go out. If
+  translation-accept κ < 0.6, `translation_checklist.md` is revised (logged in its `CHANGELOG.md`)
+  and re-piloted.
 
 **Splits.**
 * **Test:** the first 500 adjudicated items per polarity, in a seeded random order. Polarity is

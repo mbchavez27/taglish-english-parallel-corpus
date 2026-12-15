@@ -1,6 +1,6 @@
 # 02-corpus-construction / 01-annotation-guidelines · Phase 1
 
-**Spec:** [`SPEC.md`](SPEC.md) · **Hardware:** local CPU + annotators · **Status:** not built
+**Spec:** [`SPEC.md`](SPEC.md) · **Hardware:** local CPU + annotators · **Status:** built; waiting on the practice annotations
 
 ## Purpose
 
@@ -17,11 +17,31 @@ Writes the three annotation guidelines every later phase uses (Taglish definitio
 * `02-corpus-construction/01-annotation-guidelines/batches/`
 * `02-corpus-construction/01-annotation-guidelines/results/practice_agreement.csv`
 
-## Scripts (planned)
+## Scripts
 
 | Script | What it does |
 |---|---|
-| `practice_round.py` | draws the practice items, exports the sheets, then scores agreement |
+| `practice_round.py export` | draws 50 stratified pool items, writes the hidden key and one blind workbook per annotator (`batches/`) |
+| `practice_round.py score` | reads the filled workbooks, scores agreement, lists disagreements and minutes |
+
+```bash
+uv run python 02-corpus-construction/01-annotation-guidelines/practice_round.py export
+# annotators fill batches/practice_A1.xlsx and practice_A2.xlsx (A3 optional);
+# save the filled files unchanged in data/raw/annotations/practice/
+uv run python 02-corpus-construction/01-annotation-guidelines/practice_round.py score
+```
+
+## Guidelines
+
+* [`taglish_definition.md`](taglish_definition.md): five labels (`taglish`, `pure_en`, `pure_tl`,
+  `other_lang`, `unclear`); only `taglish` is kept, and any Cebuano word means `other_lang`.
+* [`sentiment_guidelines.md`](sentiment_guidelines.md): 5-point score, `carrier`, `mixed`.
+* [`translation_checklist.md`](translation_checklist.md): piloted on Phase 3's first 50 drafts.
+* [`CHANGELOG.md`](CHANGELOG.md): every revision and why.
+
+## Results
+
+Waiting on the practice annotations. Gates: Taglish κ ≥ 0.7, sentiment weighted κ ≥ 0.6.
 
 Every script follows the script documentation rule in [`PLAN.md`](../../PLAN.md): a module
 docstring (stage, purpose, inputs, outputs, run command), one documented function per step, and a

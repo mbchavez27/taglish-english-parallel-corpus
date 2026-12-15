@@ -1132,6 +1132,18 @@ wheels = [
 ]
 
 [[package]]
+name = "krippendorff"
+version = "0.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1c/bc/ca3aefd9240f0c306559fc5f74cf43f0a78c46b647aea4358ea63143d56e/krippendorff-0.9.0.tar.gz", hash = "sha256:574dd5af0dd0da54e3f6774f2cad279fbd38a92178324766a406536f1a0c8f7c", size = 18699, upload-time = "2026-10-07T04:23:17.343Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c1/38/f032217b046b9fd1b9d7acf0a574b8318b183ffd9818d47cf137d55de034/krippendorff-0.9.0-py3-none-any.whl", hash = "sha256:22ab549f5f05050080ea5c1a95be1401b64aaa01576fe61b2e8da666bc4e0034", size = 19021, upload-time = "2026-10-07T04:23:16.34Z" },
+]
+
+[[package]]
 name = "langid"
 version = "1.1.6"
 source = { registry = "https://pypi.org/simple" }
@@ -2958,6 +2970,7 @@ name = "tagenpc"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "krippendorff" },
     { name = "langid" },
     { name = "matplotlib" },
     { name = "nltk" },
@@ -2986,6 +2999,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "krippendorff", specifier = ">=0.9.0" },
     { name = "langid", specifier = ">=1.1.6" },
     { name = "matplotlib", specifier = ">=3.10.0" },
     { name = "nltk", specifier = ">=3.10.4" },

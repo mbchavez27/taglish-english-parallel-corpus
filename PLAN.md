@@ -9,7 +9,7 @@ phase gets its own branch and PR.
 | Phase | Spec | Part | Depends on | Status |
 |---|---|---|---|---|
 | 0 | [Candidate pool](01-preprocessing/01-candidate-pool/SPEC.md) | setup | none | built |
-| 1 | [Guidelines and practice round](02-corpus-construction/01-annotation-guidelines/SPEC.md) | A | 0 | draft |
+| 1 | [Guidelines and practice round](02-corpus-construction/01-annotation-guidelines/SPEC.md) | A | 0 | built (waiting on annotations) |
 | 2 | [Detector validation](02-corpus-construction/02-detector-validation/SPEC.md) | A | 0, 1 | draft |
 | 3 | [Parallel + sentiment set](02-corpus-construction/03-parallel-set/SPEC.md) | A | 0, 1, 2 (pool exclusions) | draft |
 | 4 | [Task 3: Taglish→English MT generation](03-benchmark/01-translation/SPEC.md) | A | 3 (test split) | draft |
