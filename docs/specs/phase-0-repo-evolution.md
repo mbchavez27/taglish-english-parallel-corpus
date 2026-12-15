@@ -26,9 +26,9 @@ Prepare the repository for v2 without losing v1:
 | git tag `v1.0` | the exact state the v1 paper used | n/a |
 | `notebooks/v1/…` | v1-only notebooks, moved, with paths unchanged inside them | n/a |
 | `corpus/v1/tagenpc.csv` | v1 corpus (moved) | yes |
-| `data/processed/candidate-pool.csv` | v2 pool: `sentence_id`, `review_id`, `sentence`, `v3_label`, token counts per label, `cmi`, `switch_points`, `mix_bin` | yes |
+| `data/processed/candidate-pool.csv` | v2 pool: `sentence_id`, `review_id`, `sentence`, `v3_label`, token counts per label, `cmi`, `switch_points`, `mix_bin`, `dominant_lang` | yes |
 | `outputs/results/pipeline_flow.csv` | step, items in, items removed, reason (the paper's flow table) | yes |
-| `outputs/results/inclusion_sensitivity.csv` | v3-Taglish counts at k = 1, 2, 3, plus precision on v1's gold (indicative) | yes |
+| `outputs/results/inclusion_sensitivity.csv` | v3-Taglish counts at k = 1, 2, 3 and under the ≥ 20%-each ratio rule, plus precision on v1's gold (indicative) | yes |
 | `src/tagenpc/cmi.py`, `checkpointing.py`, `manifest.py` | new shared modules | n/a |
 | `src/tagenpc/detector.py` | gains `tag_tokens_v3`, `detect_v3` | n/a |
 | `outputs/results/run_manifest.json` | empty schema, filled by later phases | no |
@@ -67,7 +67,7 @@ Prepare the repository for v2 without losing v1:
     a mask token. The original text is kept for translation.
   * **IDs:** `sentence_id = f"s-{i:05d}"` and `review_id = f"r-{j:05d}"`, numbered in pool order.
     They are new numbers and are not shared with v1's `sent_index`.
-  * **Outputs:** `v3_label`, per-label token counts, `cmi`, `switch_points` and `mix_bin`.
+  * **Outputs:** `v3_label`, per-label token counts, `cmi`, `switch_points`, `mix_bin` and `dominant_lang`.
 * **`src/tagenpc/detector.py`: detector v3.**
   * **`tag_tokens_v3(sentence) -> list[(token, label)]`:**
     * Start from `tag_tokens_v1` with the v2 lexicons. Then apply these rules, earliest first:
@@ -93,8 +93,11 @@ Prepare the repository for v2 without losing v1:
     `MIX`. It is 0 when `n = u`.
   * `switch_points(tags) -> int`: the number of adjacent `TL`↔`EN` changes, ignoring `NE`, `UNIV`
     and `OTH`. A `MIX` token counts as one switch.
-  * `mix_bin`: low, mid or high, by CMI terciles of the v3-Taglish pool. The cut points are written
-    to the flow table.
+  * `mix_bin(cmi) -> str`: fixed cut points, not terciles. `low` is CMI < 20 (insertional),
+    `mid` is 20 ≤ CMI < 40 (dominant) and `high` is CMI ≥ 40 (balanced). The bins are
+    half-open, so no value falls in two bins. Bin sizes are written to the flow table.
+  * `dominant_lang(tags) -> str`: `tl`, `en` or `tie`, from `n_tl` and `n_en`. Without MIX
+    tokens, CMI = 100 × the minority language's share. With MIX, it is approximate.
 * **`src/tagenpc/checkpointing.py`:**
   * `JsonlCheckpoint(path, key="sentence_id")` with `.done_ids()` and `.append(records, every=50)`.
   * Each flush uses fsync. Duplicates are skipped on resume.
@@ -139,16 +142,25 @@ None.
   - a brand name → `NE`
   - '3pcs ₱199' → `UNIV`
   - a Cebuano sentence → `other_lang`
-- [ ] `inclusion_sensitivity.csv` reports counts at k = 1, 2 and 3. On v2 tags they were 45,890,
-  36,330 and 25,647.
+- [ ] `inclusion_sensitivity.csv` reports counts at k = 1, 2 and 3 and under the ≥ 20%-each
+  ratio rule. On v2 tags the k counts were
+  45,890, 36,330 and 25,647.
 - [ ] `oth_max` is chosen by inspecting 50 high-`OTH` sentences and is recorded with its reason.
 - [ ] `cmi` passes unit checks on hand examples:
   - all-Tagalog → 0
   - one switch in a 4-token sentence → 25
   - an even split → 50
+  - one English token in five → 20, which `mix_bin` puts in `mid`
 - [ ] Kill a `JsonlCheckpoint` run mid-write and resume it. The final file has no duplicate
   `sentence_id`.
 - [ ] `requirements.txt` installs on a fresh Colab runtime, checked by hand once.
+- [ ] `02-candidate-pool.ipynb` meets the notebook documentation rule in `README.md`:
+  - a stage header
+  - a markdown explanation before every code cell
+  - a read-out after every count or table
+  - a closing summary
+
+  Its sections follow pipeline steps 1–4: cleaning, token LID, inclusion and describing the mixing.
 
 ## Risks & open questions
 
@@ -159,6 +171,8 @@ None.
   become `MIX`. The root must pass the English check, and the unit tests include such words.
 * **The pool changes.** v3 and the extra cleaning give a different pool size than v2's 45,890.
   Phase 2's stratum sizes are recomputed from `candidate-pool.csv`.
+* **Unequal mix bins.** The fixed 20/40 cut points will likely give a large `low` bin and a small
+  `high` bin. Phase 0 reports each bin's size, and Phase 3 uses its neighbouring-bin fallback.
 
 * **Is moving the v1 notebooks worth it?** The alternative is to leave them in place and add
   `notebooks/v2/`. Moving keeps `main` focused on v2, while the tag already preserves v1.

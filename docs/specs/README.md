@@ -60,9 +60,20 @@ becomes the paper's flow table.
      gold, k = 2 removed about three genuine Taglish sentences for every false positive. Human
      `not_taglish` judgements already remove false positives, and k = 1 keeps insertional
      switching ("Ang ganda ng quality").
-4. **Describing the mixing (Phase 0).** Each sentence gets a CMI, a switch-point count and a
-   `mix_bin` (low/mid/high, by pool terciles). The corpus reports the distribution, and Phases 3
-   and 6 use the bins.
+   * **Ratio rule as sensitivity only:** a stricter "each language ≥ 20% of lexical tokens"
+     rule (CMI ≥ 20) is reported next to k = 1, 2 and 3, but it doesn't decide inclusion,
+     because it would drop the insertional switching that k = 1 keeps on purpose.
+4. **Describing the mixing (Phase 0).** Each sentence gets a CMI, a switch-point count, a
+   `mix_bin` and a `dominant_lang`. The corpus reports the distribution, and Phases 3 and 6 use
+   the bins.
+   * **`mix_bin`** uses fixed CMI cut points, not terciles: `low` is CMI < 20 (insertional),
+     `mid` is 20 ≤ CMI < 40 (one language dominant) and `high` is CMI ≥ 40 (balanced, 40–60%
+     each).
+   * **`dominant_lang`** is `tl`, `en` or `tie`. With `mix_bin` it gives TL-dominant, balanced
+     and EN-dominant Taglish without adding strata.
+   * **Bins are cut on CMI itself.** When a sentence has no MIX tokens, CMI = 100 × the
+     minority language's share, so CMI 20 means "20% English (or Tagalog)". MIX tokens raise
+     both counts, so for them the equivalence is only approximate.
 5. **Human validation of the detector (Phase 2).** A stratified random sample of about 1,500
    sentences, mostly accepted ones plus some rejected ones. Annotators answer one question: is this
    genuinely Taglish?
@@ -92,6 +103,22 @@ The raw data has no product-category column, so the sample can't be stratified b
 
 ## Decisions that apply to every phase
 
+* **Notebooks explain themselves.** Every notebook a phase adds or changes must read as a
+  description of its stage, not just as code:
+  * **Stage header.** The first cell is markdown. It gives the stage's name and where it sits in
+    the pipeline, its purpose, its inputs and outputs (with paths), and the spec it implements.
+  * **One step per section.** Each step gets a markdown heading and a short explanation before its
+    code. The explanation says what the step does, why it is needed and which decision or
+    parameter it applies (for example k = 1, `oth_max` or the CMI cut points).
+  * **Every code cell is explained.** Each code cell is preceded by a markdown cell describing
+    what it does, and it stays small enough to match that one description.
+  * **Results are read out.** After a cell that prints counts, tables or figures, a markdown cell
+    says what the numbers show. For filtering steps, that includes how many items were removed and
+    why.
+  * **Closing summary.** The last cell sums up what the stage produced and what the next stage
+    takes from it.
+
+  This is part of every phase's acceptance: a phase isn't **built** until its notebooks meet it.
 * **Repo.** v2 is built in this repository. v1 (the 2,184-pair corpus) is tagged `v1.0` and stays
   reproducible.
 * **Unit.** One item is one sentence of 5–25 words, taken from `data/processed/candidate-pool.csv`

@@ -71,7 +71,8 @@ splits.
 * **Test candidates:** about 2× per class. That is 1,000 silver-negative, 1,000 silver-neutral
   and 700 silver-positive.
   * Within each polarity, candidates are stratified by `mix_bin`: equal low/mid/high thirds where
-    the pool allows, otherwise the shortfall is filled from the neighbouring bin and reported.
+    the pool allows, otherwise the shortfall is filled from the neighbouring bin and reported. The bins
+    use fixed CMI cut points (20/40), so `high` is the one most likely to run short.
     This keeps the test set from being mostly low-mix sentences, and it lets Phase 6 report
     results by mixing level.
   * Each class gets a different multiplier because silver precision differs by class.

@@ -61,7 +61,7 @@ Numbering is shared with the v1 notebooks that stay in this folder (Phase 0):
 
 **`07-task3-breakdowns`**
 * Every main metric is broken down by:
-  * `mix_bin` (low/mid/high CMI, from `candidate-pool.csv`; cut points fixed in Phase 0)
+  * `mix_bin` (low/mid/high CMI, from `candidate-pool.csv`; fixed cut points CMI 20/40)
   * sentiment carrier (FIL / ENG / BOTH)
   * the mixed flag
 * It also covers presence of intensifiers, particles and negation, using word lists in
