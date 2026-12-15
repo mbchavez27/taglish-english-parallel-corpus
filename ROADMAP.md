@@ -32,6 +32,7 @@ References to them below point to tag `ailric-2026` (`git checkout ailric-2026`)
 | Release venue and data licence | ⬜ | The v2 datasheet (Phase 8) → Distribution. |
 | Lexicon source and size | 🟡 | ailric-2026's `DATASHEET.md` explains that non-lexicon words are not removed. Their source still needs confirming. |
 | Justification for the Tier 3 short-string cutoff | 🟡 | The v1 ablation suggested sending 2–3-letter tokens to `langid` (F1 0.920 → 0.925). But `langid` returns the same score for every 2–3-letter string, so it labels them all English, Tagalog `di`/`nag`/`naman` included. The gain is an artefact, and v3 keeps the skip (unlabelled tokens are `UNK`). |
+| LID limitation and future work | ⬜ | Paper: Limitations states that token LID uses lexicons + general-purpose `langid` (not a Taglish-trained model), with Phase 2's measured error. Future work points to a Taglish-trained token LID model (the authors' earlier work), which is not used here, to keep the scope. See the Phase 0 spec → Detector freeze. |
 | Comparison with existing Taglish resources | ⬜ | Size, domain, parallelism and validation vs TweetTaglish (Herrera, Aich & Parde, LREC 2022), PHINC (Srivastava & Singh, W-NUT 2020) and FiReCS. |
 
 ## Corrections to earlier figures

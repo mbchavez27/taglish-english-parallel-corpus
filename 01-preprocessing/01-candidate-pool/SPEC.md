@@ -138,6 +138,22 @@ Phases 2–3, which are final. Their words get `TL`, `EN` or `UNK` like any othe
 * **Mix bins:** low 15.5% · mid 47.5% · high 37.0%. The median CMI is 33.3, and the median number
   of switch points is 3.
 
+## Detector freeze (decided 2026-12-16)
+
+Detector v3 is frozen as built, and Phase 2 measures it as it is.
+* **No lexicon patch for `langid` errors.** Some Tagalog words come out English (`bagay`, `medyo`,
+  `tela`, `bilis`). Adding them to the Tagalog lexicon was considered and rejected. The words were
+  noticed in this pool, so patching them would tune the detector on the data it is tested on.
+* **Any change after Phase 2 samples** would invalidate its precision and recall. A change would
+  mean re-sampling and re-annotating.
+* **For the paper:**
+  * **Limitations:** token LID uses lexicons and a general-purpose identifier (`langid.py`,
+    restricted to `tl`/`en`), not a model trained on code-switched Taglish. The resulting false
+    positives are measured in Phase 2 and removed by the human `not_taglish` check.
+  * **Future work:** replace it with a token-level LID model trained on code-switched Taglish
+    (e.g. the authors' earlier work). That model is deliberately not used here, to keep the paper's
+    scope to the corpus.
+
 ## Acceptance criteria
 
 - [x] Tag `ailric-2026` exists and points to the last v1 commit (`1f6e5a9`).
