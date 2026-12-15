@@ -10,16 +10,16 @@ submission.
 ## Inputs
 
 * Every frozen and processed artifact from Phases 0–7
-* v1's `docs/DATASHEET.md` and `docs/PROVENANCE.md` (tag `ailric-2026`), as the starting point; `02-corpus-construction/01-annotation-guidelines/*`
+* `02-corpus-construction/01-annotation-guidelines/*`
 * Issue #1 (provenance, permission, licence, PII)
 
 ## Outputs
 
 | Destination | Content |
 |---|---|
-| Hugging Face dataset `tagenpc` (v2.0) | `train`, `dev`, `test` with human labels; the 45,890-sentence pool with silver sentiment and detector labels (`pool` config); the guidelines; a dataset card generated from `DATASHEET.md` |
+| Hugging Face dataset `tagenpc` | `train`, `dev`, `test` with human labels; the 45,897-sentence pool with silver sentiment and detector labels (`pool` config); the guidelines; a dataset card generated from `DATASHEET.md` |
 | Hugging Face model `xlmr-taglish-sentiment` | the seed-42 fine-tuned model with a model card (data, metrics, limitations) |
-| GitHub tag `v2.0-journal` | the exact code and frozen data behind the submitted numbers |
+| GitHub release tag (named at release) | the exact code and frozen data behind the submitted numbers |
 | Paper | the LRE manuscript (outside this repo, or in `paper/` if wanted) |
 
 ## Steps
@@ -36,8 +36,7 @@ submission.
   is compatible with the provider's terms.
 
 **2. Dataset card and datasheet**
-* Write the v2 `05-release/DATASHEET.md` and `05-release/PROVENANCE.md`, starting from v1's, and complete every
-  `TODO(authors)`.
+* Write `05-release/DATASHEET.md` and `05-release/PROVENANCE.md`.
 * Generate the HF dataset card from it.
 * Include the guidelines, agreement figures, the controls' catch rates and the known limitations:
   * Qwen-seeded references
@@ -53,12 +52,12 @@ submission.
 * Structure:
   * introduction and motivation (the gap in Taglish parallel and sentiment resources)
   * related work: TweetTaglish (Herrera, Aich & Parde, LREC 2022); PHINC (Srivastava & Singh,
-    W-NUT 2020); FiReCS; the v1/AILRIC paper
+    W-NUT 2020); FiReCS; the earlier publication on these reviews (see the README)
   * corpus construction: detector, validation, annotation and agreement
   * the four tasks
   * analysis
   * limitations and ethics
-* Add a "what is new relative to v1/AILRIC" paragraph:
+* Add a paragraph disclosing the earlier publication on these reviews and what is new here:
   * sentiment labels
   * class-balanced human test set
   * validated detector with an unbiased precision estimate
@@ -72,7 +71,7 @@ submission.
 - [ ] No `username` and no unmasked PII in any released file. The scan counts are in the datasheet.
 - [ ] Licence and provider terms are recorded, and issue #1 is closed.
 - [ ] The HF dataset loads with `datasets.load_dataset`, and its split sizes match the paper.
-- [ ] A fresh-clone `make reproduce` passes, and the tag `v2.0-journal` points to that commit.
+- [ ] A fresh-clone `make reproduce` passes, and the release tag points to that commit.
 - [ ] Every number in the paper traces to a file in some sub-stage's `results/`.
 
 ## Risks & open questions
@@ -80,5 +79,5 @@ submission.
 * **Redistribution rights for review text.** If the provider's terms forbid redistributing it,
   release IDs plus a rebuild script instead of the text. Decide this before Phase 3 if possible,
   since it changes what "release" means.
-* **What is AILRIC?** Confirm the exact citation of the v1 / AILRIC paper for the related-work
-  and "what's new" sections.
+* **Earlier publication.** Confirm its exact citation for the related-work section and the
+  disclosure paragraph.

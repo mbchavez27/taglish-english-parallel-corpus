@@ -8,7 +8,7 @@ Turns the frozen annotations and system outputs into the paper's tables and figu
 
 ## Inputs
 
-* `corpus/tagenpc-v2/` (`03-parallel-set`)
+* `corpus/tagenpc/` (`03-parallel-set`)
 * `data/interim/task3/` (`01-translation`)
 * `data/processed/output_eval_gold.csv` (`01-human-eval`)
 

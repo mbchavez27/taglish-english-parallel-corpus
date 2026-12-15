@@ -1,23 +1,23 @@
-"""Hand examples for detector v3: at least one per label (stage 01-preprocessing acceptance)."""
+"""Hand examples for the detector: at least one per label (stage 01-preprocessing acceptance)."""
 
 import pytest
 
-from tagenpc.detector import detect_v3, label_counts, tag_tokens_v3
+from tagenpc.detector import detect, label_counts, tag_tokens
 from tagenpc.preprocessing import lid_text
 
 
 def labels(sentence: str) -> dict[str, str]:
-    return dict(tag_tokens_v3(lid_text(sentence)))
+    return dict(tag_tokens(lid_text(sentence)))
 
 
 def test_mix_token_and_taglish_sentence():
     assert labels("Nag-order ako ng shoes")["nag-order"] == "MIX"
-    assert detect_v3(lid_text("Nag-order ako ng shoes")) == "taglish"
+    assert detect(lid_text("Nag-order ako ng shoes")) == "taglish"
 
 
 def test_insertional_switch_is_taglish_at_k1():
-    assert detect_v3(lid_text("Ang ganda ng quality"), k=1) == "taglish"
-    assert detect_v3(lid_text("Ang ganda ng quality"), k=2) == "pure_tl"
+    assert detect(lid_text("Ang ganda ng quality"), k=1) == "taglish"
+    assert detect(lid_text("Ang ganda ng quality"), k=2) == "pure_tl"
 
 
 def test_brand_is_ne():
@@ -26,12 +26,12 @@ def test_brand_is_ne():
 
 
 def test_numbers_and_prices_are_univ():
-    tags = tag_tokens_v3(lid_text("3pcs ₱199"))
+    tags = tag_tokens(lid_text("3pcs ₱199"))
     assert [lab for _, lab in tags] == ["UNIV", "UNIV"]
 
 
 def test_label_set_is_tagalog_english_only():
-    assert set(label_counts(tag_tokens_v3("nindot kaayo ug lami"))) == {"TL", "EN", "MIX", "NE", "UNIV", "UNK"}
+    assert set(label_counts(tag_tokens("nindot kaayo ug lami"))) == {"TL", "EN", "MIX", "NE", "UNIV", "UNK"}
 
 
 @pytest.mark.parametrize("word", ["mahal", "pagod", "maganda", "pangit", "magaling"])
@@ -55,3 +55,9 @@ def test_shopee_stays_english_loanword():
 
 def test_unlabelled_short_words_are_unk():
     assert labels("di ko alam")["di"] == "UNK"
+
+
+def test_ablation_switches_turn_tiers_off():
+    assert dict(tag_tokens("napakaganda"))["napakaganda"] == "TL"          # affix tier
+    assert dict(tag_tokens("napakaganda", use_affixes=False, use_langid=False))["napakaganda"] == "UNK"
+    assert dict(tag_tokens("seller", use_lexicon=False, use_langid=False))["seller"] == "UNK"

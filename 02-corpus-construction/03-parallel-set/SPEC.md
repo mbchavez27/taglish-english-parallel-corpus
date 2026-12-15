@@ -15,11 +15,11 @@ main contribution, and it is the data for Tasks 2–4.
 
 ## Inputs
 
-* `data/processed/candidate-pool.csv` (Phase 0): v3-Taglish sentences with `sentence_id`,
+* `data/processed/candidate-pool.csv` (Phase 0): detector-Taglish sentences with `sentence_id`,
   `review_id`, `cmi` and `mix_bin`.
 * Phase 1 guidelines and Phase 2 items (excluded from this sample).
 * The pinned sentiment model `cardiffnlp/twitter-xlm-roberta-base-sentiment` at revision
-  `f2f1202b1bdeb07342385c3f807f9c07cd8f5cf8`, already used in v1.
+  `f2f1202b1bdeb07342385c3f807f9c07cd8f5cf8`.
 
 ## Outputs
 
@@ -32,7 +32,7 @@ main contribution, and it is the data for Tasks 2–4.
 | `data/raw/annotations/keys/parallel_controls.csv` | planted flaws and their answers | yes |
 | `02-corpus-construction/03-parallel-set/batches/batch_XX/A{n}.xlsx` | annotation sheets | yes |
 | `data/raw/annotations/parallel/…` | filled sheets (raw) | yes |
-| `corpus/tagenpc-v2/{train,dev,test}.csv` | the released splits | yes |
+| `corpus/tagenpc/{train,dev,test}.csv` | the released splits | yes |
 | `02-corpus-construction/03-parallel-set/results/parallel_agreement.csv`, `corpus_v2_statistics.csv` | agreement, statistics | yes |
 
 **Released columns:**
@@ -67,8 +67,8 @@ main contribution, and it is the data for Tasks 2–4.
 **Silver labels and the stratification check.**
 * The silver labels are used **only to choose** which sentences to annotate. They never become the
   gold.
-* The test set needs 500 human-verified items per polarity. Silver labels are noisy (v1 showed
-  42–62% preservation on negative and neutral), so candidates are over-sampled.
+* The test set needs 500 human-verified items per polarity. Silver labels are noisy (an earlier
+  sample of these reviews showed 42–62% preservation on negative and neutral), so candidates are over-sampled.
 
 **Sample (seed 42).** This is step 6 of the pipeline in `README.md`. Every sampled item gets its
 `intended_split` at sampling time, before any drafting or benchmarking, so nothing leaks between
@@ -84,7 +84,7 @@ splits.
   * The multipliers are re-set from Phase 1 practice data if it is available.
 * **Train/dev:** 3,500 sentences sampled in proportion to the natural silver and `mix_bin`
   distribution, so they reflect real data.
-* **Exclusions:** Phase 1 and Phase 2 items, and all v1-judged sentences.
+* **Exclusions:** Phase 1 and Phase 2 items, and `previously_annotated_sentences`.
 * **One review, one split:** sample at most one sentence per `review_id` for the test candidates.
   Train/dev keep all of a review's sentences in the same split.
 

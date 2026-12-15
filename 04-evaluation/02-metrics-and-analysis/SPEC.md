@@ -14,9 +14,9 @@ Turn the frozen annotations and system outputs into the paper's tables and figur
 
 ## Inputs
 
-* `corpus/tagenpc-v2/*.csv`
+* `corpus/tagenpc/*.csv`
 * `data/interim/task3/*.jsonl`
-* `data/processed/output_eval_gold.csv`, `detector_gold_v2.csv`
+* `data/processed/output_eval_gold.csv`, `detector_gold.csv`
 * The raw annotation sheets (for agreement)
 
 ## Outputs
@@ -40,7 +40,7 @@ Phase 7's combined results notebook lives in `03-benchmark/02-extra-tasks/`.
 
 **`02-task3-semantic-metrics`**
 * **Reference-based:** chrF++ and BLEU (sacreBLEU, signatures recorded), COMET `Unbabel/wmt22-comet-da`.
-* **Reference-free:** CometKiwi `Unbabel/wmt22-cometkiwi-da`, LaBSE cosine (pinned revision from v1).
+* **Reference-free:** CometKiwi `Unbabel/wmt22-cometkiwi-da`, LaBSE cosine (pinned revision).
 * **Both:** xCOMET.
 * **Untranslated rate:** the share of output tokens that GlotLID tags as Tagalog.
 * One row per (system, prompt). Seed 42 for any sampling.
@@ -55,8 +55,7 @@ Phase 7's combined results notebook lives in `03-benchmark/02-extra-tasks/`.
   * the 5×5 flip matrix
   * joint preservation: accepted **and** same polarity
 * **Model–human agreement** is reported against the human–human sentiment agreement from Phase 3,
-  which is the ceiling. It is *not* compared with v1's κ = 0.573, which measured translation
-  acceptance.
+  which is the ceiling.
 
 **`04-task3-breakdowns`**
 * Every main metric is broken down by:
@@ -85,8 +84,8 @@ Phase 7's combined results notebook lives in `03-benchmark/02-extra-tasks/`.
 
 ## Method notes
 
-* Re-use the v1 helpers where possible: the sacreBLEU `PairedTest` call pattern, and the LaBSE
-  revision and deterministic CPU settings from v1's `notebooks/04-evaluation/02-alignment-metrics.ipynb` (tag `ailric-2026`).
+* Use sacreBLEU's `PairedTest` for paired significance, and run LaBSE at a pinned revision with
+  deterministic CPU settings.
 * Every notebook reads frozen inputs only. Nothing calls a model except the score notebooks, and
   their outputs are frozen.
 

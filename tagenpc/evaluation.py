@@ -1,9 +1,9 @@
 """Population estimates of a detector's Taglish precision, recall and F1 from stratified gold.
 
-The human gold was sampled within strata of the v1 detector's label (see ``tagenpc.gold``), at
-very different rates per stratum. Each stratum's sample rates of TP / FP / FN are therefore scaled
-by that stratum's size in the 62,366-sentence pool before precision and recall are computed. The
-same estimator scores v1, v2 and every ablation, so their numbers are directly comparable.
+Human gold is sampled within strata of the detector's sentence label, at very different rates per
+stratum. Each stratum's sample rates of TP / FP / FN are therefore scaled by that stratum's size in
+the candidate pool before precision and recall are computed. The same estimator scores the detector
+and every ablation, so their numbers are directly comparable.
 """
 
 import numpy as np
@@ -44,7 +44,7 @@ def stratified_prf(
     Args:
         pred_taglish: Detector says Taglish, one bool per gold row.
         gold_taglish: Human gold Taglish, one bool per gold row.
-        strata: v1 stratum each gold row was sampled from.
+        strata: Stratum each gold row was sampled from.
         stratum_sizes: Pool size of each stratum (index = stratum name).
         n_boot: Bootstrap resamples (rows resampled within each stratum).
         seed: RNG seed for the bootstrap.
@@ -94,7 +94,7 @@ def paired_difference(
         pred_a: Detector A says Taglish, one bool per gold row.
         pred_b: Detector B says Taglish, one bool per gold row.
         gold_taglish: Human gold Taglish, one bool per gold row.
-        strata: v1 stratum each gold row was sampled from.
+        strata: Stratum each gold row was sampled from.
         stratum_sizes: Pool size of each stratum.
         n_boot: Bootstrap resamples.
         seed: RNG seed.

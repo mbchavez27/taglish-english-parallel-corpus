@@ -2,7 +2,7 @@
 
 Runs MT systems and LLMs on the corpus. Task 3 (Taglish→English) is the core: NLLB and opus-mt, plus general LLMs vs their SEA-LION versions. Tasks 1, 2 and 4 are optional. Every output is frozen in `data/interim/` and hashed, so evaluation never calls a model.
 
-**In:** `corpus/tagenpc-v2/` and the detector gold (from `02-corpus-construction`)  
+**In:** `corpus/tagenpc/` and the detector gold (from `02-corpus-construction`)  
 **Out:** `data/interim/task{1,2,3,4}/` → `04-evaluation`
 
 ## Sub-stages

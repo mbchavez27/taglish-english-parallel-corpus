@@ -11,4 +11,4 @@ Run in order. Each sub-stage's `README.md` lists its notebooks, inputs and outpu
 
 | Sub-stage | Phase | What it does |
 |---|---|---|
-| [`01-candidate-pool`](01-candidate-pool/) | [0](01-candidate-pool/SPEC.md) | cleaning → detector v3 → k = 1 inclusion → CMI, switch points, `mix_bin` |
+| [`01-candidate-pool`](01-candidate-pool/) | [0](01-candidate-pool/SPEC.md) | cleaning → token language ID → k = 1 inclusion → CMI, switch points, `mix_bin` |

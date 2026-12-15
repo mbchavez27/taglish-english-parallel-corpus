@@ -1,4 +1,4 @@
-"""Describe how a sentence mixes Tagalog and English, from its detector-v3 token labels.
+"""Describe how a sentence mixes Tagalog and English, from its detector token labels.
 
 * ``cmi``: the code-mixing index of Das & Gambäck (2014), 0–100.
 * ``switch_points``: how many times the language changes.
@@ -26,7 +26,7 @@ def cmi(labels: list[str]) -> float:
     Code-mixing index: ``100 × (1 − max(n_tl, n_en) / (n − u))``.
 
     Args:
-        labels: v3 token labels of one sentence.
+        labels: Token labels of one sentence.
 
     Returns:
         0–100, rounded to 6 decimals, where ``n − u`` counts TL, EN and MIX tokens; 0 when there are

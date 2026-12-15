@@ -4,12 +4,10 @@ A **sentiment-labelled, human-verified Taglish–English parallel corpus** of e-
 reviews (Shopee), with a reproducible construction pipeline and a four-task benchmark.
 * [`PLAN.md`](PLAN.md): the cross-phase plan.
 * Each sub-stage's `SPEC.md`: the plan for that phase.
-* [`ROADMAP.md`](ROADMAP.md): open work and corrections.
+* [`ROADMAP.md`](ROADMAP.md): open work and known limitations.
 
-> **Looking for the AILRIC 2026 version?** The 2,184-pair corpus published at AILRIC 2026, with its
-> notebooks, data, results, datasheet and provenance, is at tag
-> [`ailric-2026`](../../tree/ailric-2026). To rebuild it:
-> `git checkout ailric-2026 && make setup && make reproduce`.
+> **Earlier version.** An earlier 2,184-pair corpus built from the same reviews is at tag
+> [`ailric-2026`](../../tree/ailric-2026).
 
 ## Stages
 
@@ -24,7 +22,7 @@ There is no collection stage, because the Shopee reviews were a provided dataset
 
 | Stage | Sub-stage | Phase | What it does | Status |
 |---|---|---|---|---|
-| [`01-preprocessing`](01-preprocessing/) | [`01-candidate-pool`](01-preprocessing/01-candidate-pool/) | [0](01-preprocessing/01-candidate-pool/SPEC.md) | clean → token language ID (detector v3) → k = 1 inclusion → CMI and mix bins | built |
+| [`01-preprocessing`](01-preprocessing/) | [`01-candidate-pool`](01-preprocessing/01-candidate-pool/) | [0](01-preprocessing/01-candidate-pool/SPEC.md) | clean → token language ID → k = 1 inclusion → CMI and mix bins | built |
 | [`02-corpus-construction`](02-corpus-construction/) | [`01-annotation-guidelines`](02-corpus-construction/01-annotation-guidelines/) | [1](02-corpus-construction/01-annotation-guidelines/SPEC.md) | annotation guidelines and a 50-item practice round | spec |
 |  | [`02-detector-validation`](02-corpus-construction/02-detector-validation/) | [2](02-corpus-construction/02-detector-validation/SPEC.md) | detector precision and recall on a random human-judged sample | spec |
 |  | [`03-parallel-set`](02-corpus-construction/03-parallel-set/) | [3](02-corpus-construction/03-parallel-set/SPEC.md) | 5,000 Qwen-drafted, human-verified translations with sentiment, then train/dev/test | spec |
@@ -40,14 +38,14 @@ There is no collection stage, because the Shopee reviews were a provided dataset
 01-preprocessing/ … 05-release/   the pipeline stages (table above)
 corpus/                 the release (from 02-corpus-construction/03-parallel-set)
 data/
-  raw/                  immutable inputs: shopee_reviews.xlsx, human annotations (v1 gold in annotations/v1/)
-  external/             reference data from outside the pipeline (v1-reference/: AILRIC 2026 facts)
+  raw/                  immutable inputs: shopee_reviews.xlsx, human annotations
+  external/             reference data from outside the pipeline
   interim/              frozen model outputs
   processed/            deterministic intermediates shared between stages
-tagenpc/                shared Python package: paths, preprocessing, detector (v1/v2), gold loaders,
-                        estimators, checksum verify
+tagenpc/                shared Python package: paths, preprocessing, detector, CMI, annotation
+                        loaders, estimators, checksum verify, tests
 web/                    interactive pipeline explainer (React/Vite; separate from the pipeline)
-PLAN.md  ROADMAP.md     the cross-phase plan; open work and corrections
+PLAN.md  ROADMAP.md     the cross-phase plan; open work and limitations
 ```
 
 ## Reproduce
@@ -66,7 +64,7 @@ make verify      # only check data/ and corpus/ against checksums.sha256
 
 ## Citation
 
-TODO: add once published. For the AILRIC 2026 version, see tag `ailric-2026`.
+TODO: add once published.
 
 ## Licence
 

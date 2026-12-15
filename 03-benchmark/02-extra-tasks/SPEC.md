@@ -13,8 +13,8 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 
 ## Inputs
 
-* `data/processed/detector_gold_v2.csv` (Phase 2)
-* `corpus/tagenpc-v2/{train,dev,test}.csv` (Phase 3)
+* `data/processed/detector_gold.csv` (Phase 2)
+* `corpus/tagenpc/{train,dev,test}.csv` (Phase 3)
 * The LLM GGUFs and manifest from Phase 4
 
 ## Outputs
@@ -30,10 +30,9 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 **`01-task1-taglish-id`**
 * Sentence-level Taglish vs not Taglish on the Phase 2 gold.
 * Systems:
-  * the frozen v3 rule detector (reference point), with v2 alongside it
+  * the frozen rule-based detector (reference point)
   * GlotLID and fastText `lid.176` (token-level, then the sentence rule)
   * calamanCy as a stand-alone system, only if its pipeline exposes token-level language ID
-    (v3 already uses its NER for the `NE` label, so that part is covered by the v3 row)
   * the Phase 4 LLMs, prompted zero-shot with the Phase 1 definition
 
 **`02-task2-xlmr-finetune` (Colab T4)**
@@ -75,7 +74,7 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 ## Risks & open questions
 
 * **calamanCy language tags.** calamanCy (a Tagalog spaCy pipeline) is added as a dependency in
-  this phase. Detector v3 does not use it: on 2026-12-16 its NER was replaced by a reviewed brand
+  this phase. The detector does not use it: on 2026-12-16 its NER was replaced by a reviewed brand
   list, because brands are rarely capitalized in these reviews.
 * **Task 4 has no human evaluation.** Its claims stay limited to what the automatic metrics and
   CMI show.

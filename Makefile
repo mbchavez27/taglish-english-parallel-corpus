@@ -1,4 +1,4 @@
-# TagEnPC pipeline. The AILRIC 2026 version (2,184 pairs) is at tag ailric-2026: `git checkout ailric-2026 && make reproduce`.
+# TagEnPC pipeline.
 #
 #   make setup       install the locked environment
 #   make reproduce   run the unit tests, every built stage's deterministic notebooks in order, then verify checksums

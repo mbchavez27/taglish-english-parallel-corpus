@@ -9,7 +9,7 @@ Writes the three annotation guidelines every later phase uses (Taglish definitio
 ## Inputs
 
 * `data/processed/candidate-pool.csv` (`01-candidate-pool`)
-* `02-corpus-construction/01-annotation-guidelines/v1/` (the v1 codebook and translation guidelines)
+* `02-corpus-construction/01-annotation-guidelines/prior/` (earlier codebook and translation guidelines, the starting point)
 
 ## Outputs
 

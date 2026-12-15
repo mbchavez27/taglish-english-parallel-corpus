@@ -6,12 +6,12 @@
 
 Collect human judgements of translation adequacy and sentiment preservation for three
 representative systems. These judgements are the primary Task 3 result, and the yardstick for
-checking the automatic metrics (Phase 6). They also answer the v1 reviewers' request for
-independent human evaluation.
+checking the automatic metrics (Phase 6). They also give the independent human
+evaluation that automatic metrics alone cannot.
 
 ## Inputs
 
-* `corpus/tagenpc-v2/test.csv`: source sentences, the gold English and gold `sentiment_5`.
+* `corpus/tagenpc/test.csv`: source sentences, the gold English and gold `sentiment_5`.
 * `data/interim/task3/{nllb-1.3B, llama-3.1-8b__p1, llama-sea-lion-v3-8b__p1}.jsonl`.
 * `02-corpus-construction/01-annotation-guidelines/translation_checklist.md` and `sentiment_guidelines.md` (Phase 1).
 

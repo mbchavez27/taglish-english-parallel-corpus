@@ -8,8 +8,8 @@ Extends the benchmark beyond MT: Task 1 (Taglish identification on the `02-detec
 
 ## Inputs
 
-* `data/processed/detector_gold_v2.csv` (`02-detector-validation`)
-* `corpus/tagenpc-v2/` (`03-parallel-set`)
+* `data/processed/detector_gold.csv` (`02-detector-validation`)
+* `corpus/tagenpc/` (`03-parallel-set`)
 
 ## Outputs
 

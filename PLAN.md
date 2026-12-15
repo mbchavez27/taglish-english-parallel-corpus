@@ -1,6 +1,6 @@
-# TagEnPC v2 plan
+# TagEnPC plan
 
-TagEnPC v2 is a sentiment-labelled Taglish–English parallel corpus with a four-task benchmark. The
+TagEnPC is a sentiment-labelled Taglish–English parallel corpus with a four-task benchmark. The
 target journal is *Language Resources and Evaluation* (LRE), with ACM TALLIP as the fallback.
 
 This file holds the cross-phase plan. Each phase has its own `SPEC.md` in its sub-stage folder. A phase is built only after its spec is **approved**, and each built
@@ -29,11 +29,7 @@ and Taglish→English MT with human evaluation. **Part B** adds Tasks 1, 2 and 4
 
 ## Repository layout
 
-Decided 2026-12-16. `main` holds only v2. v1 (the 2,184-pair corpus, its notebooks, data,
-results, datasheet and provenance) is at tag `ailric-2026`, and `git checkout ailric-2026 && make reproduce`
-rebuilds it.
-
-The repository root reads as the pipeline. There are four numbered stages plus release, and each
+Decided 2026-12-16. The repository root reads as the pipeline. There are four numbered stages plus release, and each
 phase is one sub-stage folder inside the stage that matches its main purpose. There is no
 collection stage, because the reviews were a provided dataset. **Everything for a phase lives in
 its sub-stage folder:**
@@ -60,12 +56,13 @@ own folder, so it writes to `results/` and `figures/` relative to itself.
 Only these folders are unnumbered:
 * `corpus/`: the release.
 * `web/`: the pipeline explainer.
-* `tagenpc/`: the shared Python package (paths, preprocessing, detector, gold loaders,
-  estimators, checksum `verify`), imported by every stage. Python can't import from folders whose
+* `tagenpc/`: the shared Python package (paths, preprocessing, detector, CMI,
+  annotation loaders, estimators, checksum `verify`), imported by every stage. Python can't import from folders whose
   names start with a digit.
 * `data/`: shared, and organized by lifecycle because files flow between stages:
-  * `raw/`: immutable inputs and human annotations. v1's gold is in `raw/annotations/v1/`.
-  * `external/`: reference data from outside the pipeline, e.g. `v1-reference/`.
+  * `raw/`: immutable inputs and human annotations. `raw/annotations/prior/` holds sentences judged
+    in earlier annotation rounds on these reviews; they are only excluded from new samples.
+  * `external/`: reference data from outside the pipeline.
   * `interim/`: frozen model and API outputs.
   * `processed/`: deterministic intermediates.
   * `run_manifest.json`: model and run metadata, written by several phases.
@@ -82,7 +79,7 @@ becomes the paper's flow table.
    * Language ID runs on a lowercased copy in which URLs, numbers, prices (₱, `3pcs`) and emoji are
      masked.
    * The original text is kept for translation.
-2. **Token-level language ID (Phase 0, detector v3).** Every token gets one label:
+2. **Token-level language ID (Phase 0).** Every token gets one label:
 
    | Label | Meaning |
    |---|---|
@@ -99,10 +96,10 @@ becomes the paper's flow table.
    * Each `MIX` token counts once toward both, and MIX counts are also reported separately.
    * Other Philippine languages (e.g. Cebuano) are not detected. The corpus is Tagalog–English only,
      and the human `not_taglish` judgements (Phases 2–3) reject such sentences.
-   * **Why k = 1:** the paper reports the sentence counts and precision at k = 1, 2 and 3. On v1's
-     gold, k = 2 removed about three genuine Taglish sentences for every false positive. Human
-     `not_taglish` judgements already remove false positives, and k = 1 keeps insertional
-     switching ("Ang ganda ng quality").
+   * **Why k = 1:** a single inserted word ("Ang ganda ng quality") is the most common way Taglish
+     mixes, and a stricter k drops it. Human `not_taglish` judgements remove the false positives
+     k = 1 lets in. The paper reports sentence counts, precision and recall (Phase 2) at k = 1, 2
+     and 3.
    * **Ratio rule as sensitivity only:** a stricter "each language ≥ 20% of lexical tokens"
      rule (CMI ≥ 20) is reported next to k = 1, 2 and 3, but it doesn't decide inclusion,
      because it would drop the insertional switching that k = 1 keeps on purpose.
@@ -123,7 +120,7 @@ becomes the paper's flow table.
    * It gives precision, recall from the rejected sample, and κ on a double-annotated overlap.
    * Human `not_taglish` judgements are final everywhere.
 6. **Final selection, drafting and verification (Phase 3).**
-   * **Sample:** 5,000 v3-Taglish sentences. Test candidates are stratified by silver sentiment ×
+   * **Sample:** 5,000 detector-Taglish sentences. Test candidates are stratified by silver sentiment ×
      `mix_bin`, so the test set isn't all low-mix sentences.
    * **Splits:** assigned at sampling time, before any drafting or benchmarking, so nothing leaks
      between them.
@@ -134,8 +131,8 @@ becomes the paper's flow table.
    * **Drafting:** Qwen2.5-7B-Instruct drafts the English translation and a sentiment suggestion.
      Test items never show the sentiment suggestion.
      * **Why Qwen and not SEA-LION:** Phase 4 evaluates the SEA-LION models as MT systems. If
-       SEA-LION also drafted the references, reference-based metrics would favour it, which is the
-       same bias v1 had with Gemma. Qwen is never evaluated.
+       SEA-LION also drafted the references, reference-based metrics would favour it. Qwen is never
+       evaluated.
    * **Verification:** annotators accept or correct each draft, so the result is the gold
      reference. They also label `sentiment_5`, `carrier` and `mixed`.
      * About 5% of items are planted controls.
@@ -162,25 +159,21 @@ The raw data has no product-category column, so the sample can't be stratified b
     takes from it.
 
   This is part of every phase's acceptance: a phase isn't **built** until its notebooks meet it.
-* **Repo.** v2 is built in this repository. v1 (the 2,184-pair corpus) is tagged `ailric-2026` and stays
-  reproducible.
 * **Unit.** One item is one sentence of 5–25 words, taken from `data/processed/candidate-pool.csv`
-  (the v2 pool built in Phase 0; v1's `sentence-pool.csv` is at tag `ailric-2026`).
+  (built in Phase 0).
   Every item has a stable `sentence_id` and the `review_id` of the review it came from, and every
   file joins on `sentence_id`.
-* **Taglish detector.** Detector v3 (`tagenpc/detector.py::detect_v3`) is built in Phase 0
-  and frozen at the end of it. Phase 2 validates v3, not v2.
-  * v3 is the v2 tagger plus the `MIX`, `NE`, `UNIV` and `UNK` labels, and it uses the k = 1 rule
-    (see the pipeline above).
-  * v2 (v1 with five loanwords counted as English; precision 0.920 and F1 0.947 on v1's gold)
-    stays as history and as an ablation point.
+* **Taglish detector.** The detector (`tagenpc/detector.py::detect`) is built in Phase 0 and
+  frozen at the end of it; Phase 2 validates it as built.
+  * Three tiers (lexicon → Tagalog affixes → `langid`) plus the `MIX`, `NE`, `UNIV` and `UNK`
+    labels, with the k = 1 rule (see the pipeline above).
   * Human `not_taglish` judgements are always final.
 * **Reproducibility.**
   * `SEED = 42` everywhere, and greedy decoding for every generator.
   * Model revisions, GGUF file hashes and package versions are recorded in
     `data/run_manifest.json`.
   * CPU-deterministic outputs are hashed in `checksums.sha256`.
-  * GPU/LLM outputs are frozen in `data/interim/` and hashed, as the v1 API outputs are.
+  * GPU/LLM outputs are frozen in `data/interim/` and hashed.
 * **Hidden keys.** Control answers and detector labels live in `data/raw/annotations/keys/`.
   Annotators only ever receive files from a sub-stage's `batches/` folder, and every export notebook
   asserts that no key column leaks into them.
@@ -193,10 +186,9 @@ The raw data has no product-category column, so the sample can't be stratified b
 
 * The raw `rating` column is **100% empty**, so sentiment strata must come from a model's silver
   labels.
-* The pinned XLM-R sentiment model labels the v1 corpus 1,818 positive / 205 neutral / 161
-  negative. Extrapolated to the pool, that is about 3.4k negative and 4.3k neutral sentences.
-  Phase 3 checks the real counts before sampling.
-* v1's κ = 0.573 measures agreement on *translation acceptance*. It is not a sentiment baseline.
+* On an earlier 2,184-sentence sample of these reviews, the pinned XLM-R sentiment model gave
+  1,818 positive / 205 neutral / 161 negative. Extrapolated to the pool, that is about 3.4k negative
+  and 4.3k neutral sentences. Phase 3 checks the real counts before sampling.
 
 ## Estimated human time (authors + one adjudicator)
 

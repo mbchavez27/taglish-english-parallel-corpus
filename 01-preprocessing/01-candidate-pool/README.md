@@ -4,13 +4,11 @@
 
 ## Purpose
 
-Turns the raw Shopee reviews into the candidate pool: every review is cleaned and split into 5–25-word sentences, near-duplicates are removed, each token gets a language label from detector v3 (`TL`, `EN`, `MIX`, `NE`, `UNIV`, `UNK`), the k = 1 inclusion rule marks Taglish sentences, and each sentence's code-mixing is described (CMI, switch points, `mix_bin`, `dominant_lang`). This is steps 1–4 of the corpus construction pipeline.
+Turns the raw Shopee reviews into the candidate pool: every review is cleaned and split into 5–25-word sentences, near-duplicates are removed, each token gets a language label from the detector (`TL`, `EN`, `MIX`, `NE`, `UNIV`, `UNK`), the k = 1 inclusion rule marks Taglish sentences, and each sentence's code-mixing is described (CMI, switch points, `mix_bin`, `dominant_lang`). This is steps 1–4 of the corpus construction pipeline.
 
 ## Inputs
 
 * `data/raw/shopee_reviews.xlsx`
-* `data/external/v1-reference/stratum_sizes.csv` (weights for the indicative precision on the AILRIC 2026 gold)
-* `data/raw/annotations/v1/` (v1 gold, through `tagenpc.gold`)
 
 ## Outputs
 
@@ -21,8 +19,8 @@ Turns the raw Shopee reviews into the candidate pool: every review is cleaned an
 
 ## Results
 
-61,478 sentences in the pool, **45,897 Taglish** at k = 1. Indicative P / R / F1 on the AILRIC 2026
-gold: 0.919 / 0.982 / 0.949. Mix bins: 15.5% low, 47.5% mid, 37.0% high. Details are in the
+61,478 sentences in the pool, **45,897 Taglish** at k = 1 (k = 2: 37,087; k = 3:
+26,569; precision and recall come from Phase 2). Mix bins: 15.5% low, 47.5% mid, 37.0% high. Details are in the
 notebook and [`SPEC.md`](SPEC.md).
 
 ## Notebooks

@@ -8,7 +8,7 @@ Task 3: translates the frozen test set from Taglish to English with open MT syst
 
 ## Inputs
 
-* `corpus/tagenpc-v2/test.csv` (`03-parallel-set`)
+* `corpus/tagenpc/test.csv` (`03-parallel-set`)
 
 ## Outputs
 

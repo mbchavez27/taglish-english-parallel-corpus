@@ -223,3 +223,6 @@ node_modules/
 
 # Fine-tuned model weights (released on Hugging Face, not committed)
 */*/models/
+
+# Jupytext copies of notebooks (made by an editor; the .ipynb is the source)
+[0-9][0-9]-*.md

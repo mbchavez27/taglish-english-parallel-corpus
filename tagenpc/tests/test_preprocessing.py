@@ -1,16 +1,16 @@
 """Cleaning additions used by the candidate pool."""
 
-from tagenpc.preprocessing import clean_text_v3, lid_text, near_duplicate_key
+from tagenpc.preprocessing import clean_text, lid_text, near_duplicate_key
 
 
 def test_line_initial_design_and_pack_labels_are_removed():
     raw = "Quality:excellent\nDesign: Excellent\nPack:excellent\n\nVery good, excellent material."
-    assert clean_text_v3(raw) == "Very good, excellent material."
+    assert clean_text(raw) == "Very good, excellent material."
 
 
 def test_design_inside_a_sentence_is_kept():
     raw = "Ala na kasing choices na pwede mamili ng design:/"
-    assert "design" in clean_text_v3(raw)
+    assert "design" in clean_text(raw)
 
 
 def test_near_duplicate_key_ignores_case_punctuation_and_digits():

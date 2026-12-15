@@ -1,5 +1,5 @@
-rule,taglish_sentences,precision_v1_gold,recall_v1_gold,f1_v1_gold
-k = 1,45897,0.919,0.982,0.949
-k = 2,37087,0.956,0.835,0.892
-k = 3,26569,0.98,0.606,0.749
-each language ≥ 20%,39114,0.946,0.869,0.906
+rule,taglish_sentences,share_of_pool
+k = 1,45897,0.7466
+k = 2,37087,0.6033
+k = 3,26569,0.4322
+each language ≥ 20%,39114,0.6362

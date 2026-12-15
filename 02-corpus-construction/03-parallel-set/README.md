@@ -13,7 +13,7 @@ Builds the core resource: 5,000 Taglish sentences, each with a human-verified En
 
 ## Outputs
 
-* `corpus/tagenpc-v2/{train,dev,test}.csv`
+* `corpus/tagenpc/{train,dev,test}.csv`
 * `data/interim/silver_sentiment.csv`, `data/interim/qwen_prefill.jsonl`
 * `02-corpus-construction/03-parallel-set/results/parallel_agreement.csv`, `corpus_v2_statistics.csv`
 

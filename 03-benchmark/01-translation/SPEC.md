@@ -13,7 +13,7 @@ tuning. The outputs feed the automatic metrics (Phase 6) and the human evaluatio
 
 ## Inputs
 
-* `corpus/tagenpc-v2/test.csv` (frozen).
+* `corpus/tagenpc/test.csv` (frozen).
 * Prompts in `03-benchmark/01-translation/prompts/*.txt`, version-controlled. Prompt ids: `p1` (main), `p2`
   and `p3`.
 
@@ -67,7 +67,7 @@ tuning. The outputs feed the automatic metrics (Phase 6) and the human evaluatio
 **Failure handling.**
 * An empty or analysis-style output is retried once with the same settings, then recorded as
   empty.
-* The v1 `ANALYSIS_OUTPUT_RE` pattern is reused for detection.
+* A regex for commentary prefixes (`Translation:`, `Note:`, `Here is`) is used for detection.
 
 ## Human work
 

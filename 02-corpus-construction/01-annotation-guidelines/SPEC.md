@@ -10,8 +10,8 @@ must be explicit before any real batch goes out.
 
 ## Inputs
 
-* `02-corpus-construction/01-annotation-guidelines/v1/codebook_detection_audit.md`: the existing Taglish rule and its gold examples.
-* `02-corpus-construction/01-annotation-guidelines/v1/translation_validation_guidelines.md`: the v1 translation rules, used as the
+* `02-corpus-construction/01-annotation-guidelines/prior/codebook_detection_audit.md`: the existing Taglish rule and its gold examples.
+* `02-corpus-construction/01-annotation-guidelines/prior/translation_validation_guidelines.md`: earlier translation rules for these reviews, used as the
   starting point.
 * `data/processed/candidate-pool.csv` (Phase 0), for sampling the practice items.
 
@@ -30,8 +30,8 @@ must be explicit before any real batch goes out.
 ## Notebooks & code
 
 * **`02-corpus-construction/01-annotation-guidelines/01-practice-round.ipynb`:**
-  * Draws 50 items (seed 42) from the pool, excluding everything judged in v1. Use the
-    `tagenpc.gold.load_detection_gold` sentences for the exclusion.
+  * Draws 50 items (seed 42) from the pool, excluding
+    `tagenpc.annotations.previously_annotated_sentences`.
   * Writes the practice workbook.
   * After annotation, scores agreement with `sklearn.metrics.cohen_kappa_score` (linear-weighted
     for sentiment) and `krippendorff.alpha`.
@@ -44,8 +44,8 @@ must be explicit before any real batch goes out.
 * **Absorbed words** (`presyo`, `sapatos`) count as Filipino.
 * **Names and brands** (`Shopee`, `J&T`) count as neither.
 * **Intra-word switches** (`nag-order`) count as both languages.
-* **Labels:** `taglish` / `pure_en` / `pure_tl` / `unclear`, the same as the audit codebook, so
-  v1 and v2 gold stay comparable.
+* **Labels:** `taglish` / `pure_en` / `pure_tl` / `unclear`, the same as the earlier audit
+  codebook.
 
 **Sentiment scale.**
 

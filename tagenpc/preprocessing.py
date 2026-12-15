@@ -1,8 +1,8 @@
-"""Review cleaning and sentence segmentation shared by every pipeline stage.
+"""Review cleaning, sentence segmentation and the LID copy used by the candidate pool.
 
-Moved verbatim from v1's ``notebooks/01-preprocessing/01-preprocessing.ipynb`` (tag ``ailric-2026``).
-Applied to ``data/raw/shopee_reviews.xlsx``, ``clean_reviews`` -> ``split_sentences`` ->
-``filter_sentences`` reproduces v1's 62,366-sentence pool exactly, in the same order.
+``clean_reviews`` → ``split_sentences`` → ``filter_length`` → ``drop_exact_duplicates`` → near-
+duplicates by ``near_duplicate_key``. ``lid_text`` makes the lowercased, number-masked copy the
+detector reads; the original sentence is kept for translation.
 """
 
 import html
@@ -48,10 +48,20 @@ _EMOJI_RE = re.compile(
 )
 
 
+# Template labels that appear only at the start of a line ("Design: Excellent\n"),
+# so they are matched there and nowhere else: "mamili ng design:/" inside a sentence is untouched.
+EXTRA_TEMPLATE_FIELDS = ["Design", "Pack"]
+_extra_template_re = re.compile(
+    r"(?m)^[ \t]*(?:" + "|".join(EXTRA_TEMPLATE_FIELDS) + r")[ \t]*:[^\n]*",
+    flags=re.IGNORECASE,
+)
+
+
 def clean_text(text: object) -> str:
     """Normalize one review and strip template fields and noise; non-strings become ""."""
     if pd.isna(text) or not isinstance(text, str):
         return ""
+    text = _extra_template_re.sub("", text)
     text = text.encode("utf-8", "ignore").decode("utf-8", "ignore")
     text = unicodedata.normalize("NFKC", text)
     text = html.unescape(text)
@@ -105,21 +115,6 @@ def split_sentences(reviews: pd.Series) -> pd.DataFrame:
     return df[df["sentence"].str.strip().astype(bool)]
 
 
-def filter_sentences(df: pd.DataFrame, min_words: int = MIN_WORDS, max_words: int = MAX_WORDS) -> pd.DataFrame:
-    """
-    Keep sentences of ``min_words``-``max_words`` whitespace tokens and drop exact duplicates.
-
-    Args:
-        df: Output of ``split_sentences``.
-        min_words: Shortest sentence kept.
-        max_words: Longest sentence kept.
-
-    Returns:
-        The filtered rows (first occurrence wins), reindexed 0..n-1.
-    """
-    return drop_exact_duplicates(filter_length(df, min_words, max_words))
-
-
 def filter_length(df: pd.DataFrame, min_words: int = MIN_WORDS, max_words: int = MAX_WORDS) -> pd.DataFrame:
     """Keep sentences of ``min_words``-``max_words`` whitespace tokens (index kept)."""
     n_words = df["sentence"].str.split().str.len()
@@ -129,30 +124,6 @@ def filter_length(df: pd.DataFrame, min_words: int = MIN_WORDS, max_words: int =
 def drop_exact_duplicates(df: pd.DataFrame) -> pd.DataFrame:
     """Drop repeated sentences (first occurrence wins) and reindex 0..n-1."""
     return df.drop_duplicates(subset=["sentence"]).reset_index(drop=True)
-
-
-# ── v3 additions (candidate pool) ─────────────────────────────────────────────────────────────────
-# Shopee template labels v1 misses. They appear only at the start of a line ("Design: Excellent\n"),
-# so they are matched there and nowhere else: "mamili ng design:/" inside a sentence is untouched.
-EXTRA_TEMPLATE_FIELDS = ["Design", "Pack"]
-_extra_template_re = re.compile(
-    r"(?m)^[ \t]*(?:" + "|".join(EXTRA_TEMPLATE_FIELDS) + r")[ \t]*:[^\n]*",
-    flags=re.IGNORECASE,
-)
-
-
-def clean_text_v3(text: object) -> str:
-    """v1's ``clean_text`` after removing the line-initial template labels it misses (Design:, Pack:)."""
-    if isinstance(text, str):
-        text = _extra_template_re.sub("", text)
-    return clean_text(text)
-
-
-def clean_reviews_v3(texts: pd.Series) -> pd.Series:
-    """``clean_reviews`` with ``clean_text_v3``: same length filters and exact dedup."""
-    cleaned = texts.apply(clean_text_v3)
-    cleaned = cleaned[(cleaned.str.len() > 2) & (cleaned.str.len() < 1000)]
-    return cleaned.drop_duplicates().reset_index(drop=True)
 
 
 def near_duplicate_key(sentence: str) -> str:

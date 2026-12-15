@@ -2,7 +2,7 @@
 
 Judges the benchmark outputs and produces the paper's tables and figures. Humans rate adequacy and sentiment preservation for three systems. The automatic metrics, breakdowns by mixing level and sentiment carrier, and significance tests are then checked against those judgements.
 
-**In:** `corpus/tagenpc-v2/`, `data/interim/task3/` and the annotations  
+**In:** `corpus/tagenpc/`, `data/interim/task3/` and the annotations  
 **Out:** tables and figures in each sub-stage's `results/` and `figures/` → the paper (`05-release`)
 
 ## Sub-stages

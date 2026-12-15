@@ -3,7 +3,7 @@
 Builds the human gold data. Annotation guidelines are written and piloted, the detector is validated on a random human-judged sample (its `not_taglish` judgements gate the corpus), and 5,000 sentences get Qwen-drafted translations that annotators verify or correct and label for sentiment.
 
 **In:** `data/processed/candidate-pool.csv` (from `01-preprocessing`)  
-**Out:** `corpus/tagenpc-v2/{train,dev,test}.csv` and `data/processed/detector_gold_v2.csv` → `03-benchmark`, `04-evaluation`
+**Out:** `corpus/tagenpc/{train,dev,test}.csv` and `data/processed/detector_gold.csv` → `03-benchmark`, `04-evaluation`
 
 ## Sub-stages
 

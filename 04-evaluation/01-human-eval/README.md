@@ -8,7 +8,7 @@ Collects human judgements of translation adequacy and sentiment preservation for
 
 ## Inputs
 
-* `corpus/tagenpc-v2/test.csv` (`03-parallel-set`)
+* `corpus/tagenpc/test.csv` (`03-parallel-set`)
 * `data/interim/task3/` (`01-translation`)
 * `02-corpus-construction/01-annotation-guidelines/translation_checklist.md`, `sentiment_guidelines.md` (`01-annotation-guidelines`)
 

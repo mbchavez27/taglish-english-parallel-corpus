@@ -1,4 +1,4 @@
-sentence_id,review_id,sentence,v3_label,n_tl,n_en,n_mix,n_ne,n_univ,n_unk,cmi,switch_points,mix_bin,dominant_lang
+sentence_id,review_id,sentence,detector_label,n_tl,n_en,n_mix,n_ne,n_univ,n_unk,cmi,switch_points,mix_bin,dominant_lang
 s-00000,r-00000,Good buy to Thank you seller sa fast shipping at nice product .,taglish,2,9,0,0,0,1,18.181818,4,low,en
 s-00001,r-00000,Magaan yung shoes kaya gustong-gusto ng baby ko.,taglish,7,2,0,0,0,0,22.222222,4,mid,tl
 s-00002,r-00000,"Medyo malaki lang sa kanya pero keri pa rin ,",taglish,7,2,0,0,0,0,22.222222,3,mid,tl

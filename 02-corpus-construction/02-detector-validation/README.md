@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Measures the frozen detector v3's precision and recall on a stratified random sample of about 1,500 sentences that annotators judge as Taglish or not. This is step 5 of the pipeline and gives the paper an independent check of the detector, plus the gold for Task 1.
+Measures the frozen detector's precision and recall on a stratified random sample of about 1,500 sentences that annotators judge as Taglish or not. This is step 5 of the pipeline and gives the paper an independent check of the detector, plus the gold for Task 1.
 
 ## Inputs
 
@@ -13,7 +13,7 @@ Measures the frozen detector v3's precision and recall on a stratified random sa
 
 ## Outputs
 
-* `data/processed/detector_gold_v2.csv`
+* `data/processed/detector_gold.csv`
 * detector precision, recall, F1, ablation and error tables in `02-corpus-construction/02-detector-validation/results/`
 
 ## Notebooks (planned)

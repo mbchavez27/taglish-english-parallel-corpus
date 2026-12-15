@@ -4,24 +4,25 @@
 
 ## Goal
 
-Measure the frozen v3 detector's precision and recall on a **random** sample with CIs. This is
-step 5 of the pipeline in `README.md`. v1's precision came from a non-random batch, and the v2
-loanword fix was found on v1's gold, so the paper needs this independent check. The same gold is also the test set for Task 1 (Phase 7).
+Measure the frozen detector's precision and recall on a **random** sample of the candidate pool,
+with CIs. This is step 5 of the pipeline in `PLAN.md`. The detector's rules were tuned by reading
+the pool, so the paper needs this independent check. The same gold is also the test set for Task 1
+(Phase 7).
 
 ## Inputs
 
-* `data/processed/candidate-pool.csv` (Phase 0): `v3_label`, `sentence_id`, `review_id`, `mix_bin`.
+* `data/processed/candidate-pool.csv` (Phase 0): `detector_label`, `sentence_id`, `review_id`, `mix_bin`.
 * `02-corpus-construction/01-annotation-guidelines/taglish_definition.md` (Phase 1).
-* The v1 gold via `tagenpc.gold.load_detection_gold`, for exclusions and known-answer controls.
+* `tagenpc.annotations.previously_annotated_sentences`, for exclusions.
 
 ## Outputs
 
 | Path | Content | Hashed |
 |---|---|---|
-| `data/raw/annotations/keys/detector_validation_key.csv` | `sentence_id`, `v3_label`, `stratum`, `is_control`, `control_answer`, `overlap` | yes |
+| `data/raw/annotations/keys/detector_validation_key.csv` | `sentence_id`, `detector_label`, `stratum`, `is_control`, `control_answer`, `overlap` | yes |
 | `02-corpus-construction/02-detector-validation/batches/A{1,2,3}.xlsx` | blind sheets: `item_id`, `sentence`, `label` (blank), `notes` | yes |
 | `data/raw/annotations/detector_validation/A{1,2,3}.xlsx` | filled sheets (raw) | yes |
-| `data/processed/detector_gold_v2.csv` | adjudicated gold per item | yes |
+| `data/processed/detector_gold.csv` | adjudicated gold per item | yes |
 | `02-corpus-construction/02-detector-validation/results/detector_validation.csv` | precision / recall / F1 with CIs, per-stratum rates | yes |
 | `02-corpus-construction/02-detector-validation/results/detector_errors.csv` | error breakdown by type | yes |
 
@@ -34,32 +35,34 @@ loanword fix was found on v1's gold, so the paper needs this independent check. 
   ablation and baselines.
 * **Reused code:**
   * `tagenpc.evaluation.stratified_prf` and `paired_difference`
-  * the variant logic from v1's `notebooks/04-evaluation/04-detector-ablation.ipynb` (tag `ailric-2026`)
-  * `tagenpc.detector.tag_tokens_v1`, `tag_tokens_v3`, `detect_v3`
+  * `tagenpc.detector.tag_tokens` (its `use_lexicon`, `use_affixes`, `use_langid` and
+    `min_langid_len` switches give the ablation variants), `label_counts`, `label_from_counts`
 
 ## Method
 
-**Sample.** Seed 42, simple random sampling within each stratum. The strata are v3 labels. The
+**Sample.** Seed 42, simple random sampling within each stratum. The strata are detector labels. The
 pool sizes below are from `candidate-pool.csv` (Phase 0). The sample sizes are for planning: the
 sampling notebook re-runs the Neyman allocation on these sizes, keeping the total at about 1,500.
 
-| Stratum | Pool size (v3) | Sampled | Why |
+| Stratum | Pool size | Sampled | Why |
 |---|---|---|---|
 | `taglish` (accepted) | 45,897 | 900 | precision |
 | `pure_en` | 14,442 | 395 | recall; Neyman allocation |
 | `pure_tl` | 1,127 | 190 | recall; Neyman allocation |
 | `undetermined` | 12 | 12 | census |
 
-* **Rejected strata use Neyman allocation** (n_h ∝ N_h · S_h). In the v1 audit, about 1% of
-  `pure_en` and 55% of `pure_tl` sentences were really Taglish, so most of the uncertainty in the
+* **Rejected strata use Neyman allocation** (n_h ∝ N_h · S_h). An earlier audit of these
+  reviews found about 1% of `pure_en` and 55% of `pure_tl` sentences were really Taglish, so most of the uncertainty in the
   false-negative count sits in `pure_tl`.
 * Proportional allocation would give `pure_tl` only about 50 items. The stratified estimator
   re-weights by pool size, so oversampling `pure_tl` adds no bias.
-* Sentences judged in v1 (the batch, the audit and the practice round) are excluded.
+* Sentences judged in earlier annotation rounds (`previously_annotated_sentences`) and in the
+  Phase 1 practice round are excluded.
 
 **Known-answer controls.**
 * 8% of items (about 120).
-* They are drawn from v1 gold items that all three v1 annotators labelled the same way.
+* They are pool sentences outside the sample whose answer is unambiguous (clearly Taglish, clearly
+  English only, clearly Tagalog only), labelled by the authors before export.
 * The answer lives only in the key.
 
 **Overlap.**
@@ -71,7 +74,7 @@ sampling notebook re-runs the Neyman allocation on these sizes, keeping the tota
 * Single-annotated items take that annotator's label.
 
 **Metrics.**
-* `stratified_prf` with strata = v3 labels and stratum sizes from the pool, using 10,000
+* `stratified_prf` with strata = detector labels and stratum sizes from the pool, using 10,000
   bootstrap resamples.
 * Report:
   * per-stratum Taglish rates
@@ -85,15 +88,16 @@ sampling notebook re-runs the Neyman allocation on these sizes, keeping the tota
 * langid error
 * lexicon gap
 * spelling variant
-* other language (e.g. Cebuano): v3 does not detect other languages, so this counts them
+* other language (e.g. Cebuano): the detector does not detect other languages, so this counts them
 * other
 
-**Ablation.** Re-run v1's detector-ablation variants on the new gold, so the gaps are tested
-on data that did not suggest the fixes:
-* v1 vs v2 vs v3
-* v3 at k = 1, 2 and 3 and under the ≥ 20%-each ratio rule: the threshold sensitivity, with precision and recall this time
-* v3 without each new label (`NE`, `MIX`)
-* v3 with and without v1's 2–3-letter `langid` skip (the open short-string cutoff in `ROADMAP.md`)
+**Ablation.** Each component of the detector, measured on the gold with `paired_difference`
+against the full detector:
+* without the lexicon tier, the affix tier, or `langid`
+* without the `MIX` or `NE` labels (this phase adds `use_mix` / `use_ne` switches to `tag_tokens`;
+  the defaults keep the frozen behaviour)
+* with and without the 2–3-letter `langid` skip (`min_langid_len` 4 vs 2)
+* at k = 1, 2 and 3 and under the ≥ 20%-each ratio rule: the threshold sensitivity
 
 **Baselines.**
 * GlotLID and fastText `lid.176` at token level, with the same "≥ 1 FIL and ≥ 1 ENG" rule.
@@ -107,20 +111,19 @@ on data that did not suggest the fixes:
 
 ## Acceptance criteria
 
-- [ ] The export notebook asserts that no key column (`v2_label`, `stratum`, `is_control`,
+- [ ] The export notebook asserts that no key column (`detector_label`, `stratum`, `is_control`,
   `control_answer`) appears in any sheet. Items are shuffled, so nothing can be inferred from
   their order.
 - [ ] Control catch rate ≥ 90% per annotator. Otherwise that annotator's batch is reviewed.
 - [ ] Precision, recall and F1 are reported with 95% CIs.
 - [ ] Two runs of the evaluation notebook give the same hash.
-- [ ] The paired differences v1-vs-v2 and v2-vs-v3 are reported on the new gold.
+- [ ] Every ablation variant is reported as a paired difference from the full detector, with a CI.
 - [ ] Precision and recall at k = 1, 2 and 3 and under the ratio rule are reported, which justifies k = 1.
 
 ## Risks & open questions
 
 * **Precision below about 0.90** would raise the cost of Phase 3. The k = 2 row of the ablation
-  shows what a stricter rule would buy. Switching to it would be a new frozen detector version,
-  decided at review, and it costs genuine insertional Taglish (about 3 per false positive removed
-  on v1's gold).
+  shows what a stricter rule would buy. Switching to it would mean re-freezing the detector,
+  decided at review, and it costs genuine insertional Taglish.
 * **Small strata.** The `undetermined` stratum (12 sentences) is a census. Its rate has a wide
   CI, but its weight in the estimate is tiny.
