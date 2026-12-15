@@ -8,7 +8,7 @@ phase gets its own branch and PR.
 
 | Phase | Spec | Part | Depends on | Status |
 |---|---|---|---|---|
-| 0 | [Candidate pool](01-preprocessing/01-candidate-pool/SPEC.md) | setup | none | built (`oth_max` pending review) |
+| 0 | [Candidate pool](01-preprocessing/01-candidate-pool/SPEC.md) | setup | none | built |
 | 1 | [Guidelines and practice round](02-corpus-construction/01-annotation-guidelines/SPEC.md) | A | 0 | draft |
 | 2 | [Detector validation](02-corpus-construction/02-detector-validation/SPEC.md) | A | 0, 1 | draft |
 | 3 | [Parallel + sentiment set](02-corpus-construction/03-parallel-set/SPEC.md) | A | 0, 1, 2 (pool exclusions) | draft |
@@ -90,16 +90,15 @@ becomes the paper's flow table.
    | `EN` | English. Shopee loanwords (`seller`, `order`, `rider`, `item`, `sale`, …) count as English. |
    | `MIX` | An English root with a Tagalog affix (`nag-order`, `i-send`) |
    | `NE` | A brand, shop or product name |
-   | `OTH` | A word on the documented other-language list (Cebuano, Hiligaynon) |
    | `UNIV` | A symbol, number or masked token |
    | `UNK` | A token no rule could label (mostly 2–3-letter words the tiers skip) |
 
 3. **Inclusion rule (Phase 0).** A sentence is Taglish if it has at least one `TL` and one `EN`
    lexical token (k = 1).
-   * `NE`, `UNIV`, `OTH` and `UNK` tokens don't count toward either language.
+   * `NE`, `UNIV` and `UNK` tokens don't count toward either language.
    * Each `MIX` token counts once toward both, and MIX counts are also reported separately.
-   * Sentences where `OTH` tokens exceed a reported share (`oth_max`) are dropped as another
-     language.
+   * Other Philippine languages (e.g. Cebuano) are not detected. The corpus is Tagalog–English only,
+     and the human `not_taglish` judgements (Phases 2–3) reject such sentences.
    * **Why k = 1:** the paper reports the sentence counts and precision at k = 1, 2 and 3. On v1's
      gold, k = 2 removed about three genuine Taglish sentences for every false positive. Human
      `not_taglish` judgements already remove false positives, and k = 1 keeps insertional
@@ -153,7 +152,7 @@ The raw data has no product-category column, so the sample can't be stratified b
     the pipeline, its purpose, its inputs and outputs (with paths), and the spec it implements.
   * **One step per section.** Each step gets a markdown heading and a short explanation before its
     code. The explanation says what the step does, why it is needed and which decision or
-    parameter it applies (for example k = 1, `oth_max` or the CMI cut points).
+    parameter it applies (for example k = 1 or the CMI cut points).
   * **Every code cell is explained.** Each code cell is preceded by a markdown cell describing
     what it does, and it stays small enough to match that one description.
   * **Results are read out.** After a cell that prints counts, tables or figures, a markdown cell
@@ -171,7 +170,7 @@ The raw data has no product-category column, so the sample can't be stratified b
   file joins on `sentence_id`.
 * **Taglish detector.** Detector v3 (`tagenpc/detector.py::detect_v3`) is built in Phase 0
   and frozen at the end of it. Phase 2 validates v3, not v2.
-  * v3 is the v2 tagger plus the `MIX`, `NE`, `OTH`, `UNIV` and `UNK` labels, and it uses the k = 1 rule
+  * v3 is the v2 tagger plus the `MIX`, `NE`, `UNIV` and `UNK` labels, and it uses the k = 1 rule
     (see the pipeline above).
   * v2 (v1 with five loanwords counted as English; precision 0.920 and F1 0.947 on v1's gold)
     stays as history and as an ablation point.

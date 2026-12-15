@@ -7,7 +7,7 @@
   detection-audit codebook counts them as English, and v1 counted them as Tagalog. This was the
   largest source of v1 false positives ("Thank you seller"). It is kept as history and as an
   ablation point; v3 builds on it.
-* **v3** (``tag_tokens_v3``, ``detect_v3``) labels every token TL, EN, MIX, NE, OTH or UNIV and
+* **v3** (``tag_tokens_v3``, ``detect_v3``) labels every token TL, EN, MIX, NE, UNIV or UNK and
   selects the candidate pool (stage ``01-preprocessing/01-candidate-pool``).
 """
 
@@ -173,21 +173,17 @@ def detect_v2(sentence: str) -> str:
 
 
 # ── v3 ────────────────────────────────────────────────────────────────────────────────────────────
-# v3 = the v2 tagger plus five labels: UNIV (numbers, symbols, masks), NE (brand / courier / wallet
-# names), MIX (Tagalog affix on an English root), OTH (a word on the other-language list) and UNK
-# (a token no rule could label). Labels are applied earliest-first:
-# UNIV → NE → MIX → OTH → TL / EN tiers → UNK.
-# UNK is separate from OTH on purpose: 77.5% of unlabelled tokens are short Tagalog/English words
-# (to, in, di, nag) that the tiers skip, so lumping them into OTH would make "other language" mean
-# "short word". UNK, like NE and UNIV, counts toward neither language.
-# It reads the LID copy made by ``tagenpc.preprocessing.lid_text`` (lowercased, numbers masked).
-
-TL, EN, MIX, NE, OTH, UNIV, UNK = "TL", "EN", "MIX", "NE", "OTH", "UNIV", "UNK"
+# v3 = the v2 tagger plus four labels: UNIV (numbers, symbols, masks), NE (brand / courier / wallet
+# names), MIX (Tagalog affix on an English root) and UNK (a token no rule could label, mostly 2–3-
+# letter words the tiers skip). Labels are applied earliest-first: UNIV → NE → MIX → TL / EN → UNK.
+# Other Philippine languages (e.g. Cebuano) are not detected: the corpus is Tagalog–English only,
+# and the human not_taglish judgements in Phases 2–3 reject such sentences (decided 2026-12-16).
+TL, EN, MIX, NE, UNIV, UNK = "TL", "EN", "MIX", "NE", "UNIV", "UNK"
 MASK = "<m>"
 
 # Two e-commerce loanwords that were in no lexicon (counted as English, like the v2 loanwords), and
 # frequent 2-3-letter texting forms that no tier labels (v1 skips short tokens), which would
-# otherwise all become OTH and inflate the other-language share.
+# otherwise all be UNK.
 SHORT_ENGLISH = frozenset({"ok", "okay", "pls", "plz", "thx", "ty", "lol"})
 SHORT_TAGALOG = frozenset({"nmn", "lng", "kc", "kse", "ksi", "yan", "jan", "dun", "pra", "sna", "tlg", "tlga", "wla", "bka"})
 ENGLISH_LEXICON_V3 = frozenset(ENGLISH_LEXICON_V2 | {"item", "sale"} | SHORT_ENGLISH)
@@ -201,15 +197,6 @@ BRANDS = frozenset({
     "gcash", "paymaya",                               # e-wallets (gcash 27)
     "lazada", "globe", "tm",                          # platforms / telcos (14, 15, 16)
     "nike", "crocs", "iphone", "logitech", "shein",   # product brands (1-3 each)
-})
-
-# Cebuano / Hiligaynon function and common words that are not also Tagalog or English. Left out
-# because they collide: nako ("hay nako"), kana, sad, kau, og, man, lagi, kay, siya, wala, salamat,
-# cya, ra, nga, mo, kong, ani, akong ("wala akong pic"). The second line was added from the first oth_review sample.
-OTHER_LANGUAGE_WORDS = frozenset({
-    "kaayo", "kaau", "dili", "ug", "nindot", "gyud", "jud", "diri", "didto", "pud", "bitaw",
-    "murag", "maayo", "daghan", "gamay", "dako", "mao", "unta", "gid", "unsa", "lami",
-    "kaayu", "ganahan", "imong", "palit", "barato", "tarong", "dugay", "magdugay", "gihapon",
 })
 
 # Tagalog verbal affixes that attach to English roots (nag-order, i-ship, pinaorder, nakaka-...)
@@ -304,7 +291,7 @@ def _tier_label(token: str) -> str | None:
 
 def tag_tokens_v3(lid_sentence: str) -> list[tuple[str, str]]:
     """
-    Label every token of a LID copy with one of TL, EN, MIX, NE, OTH, UNIV, UNK.
+    Label every token of a LID copy with one of TL, EN, MIX, NE, UNIV, UNK.
 
     Args:
         lid_sentence: Output of ``tagenpc.preprocessing.lid_text`` (lowercased, numbers masked).
@@ -329,8 +316,6 @@ def tag_tokens_v3(lid_sentence: str) -> list[tuple[str, str]]:
             out.extend(tag_tokens_v3(re.sub(r"[&-]", " ", token)))
         elif len(token) < 2:
             continue
-        elif token in OTHER_LANGUAGE_WORDS:
-            out.append((token, OTH))
         else:
             out.append((token, _tier_label(token.replace("'", "")) or UNK))
     return out
@@ -338,33 +323,24 @@ def tag_tokens_v3(lid_sentence: str) -> list[tuple[str, str]]:
 
 def label_counts(tags: list[tuple[str, str]]) -> dict[str, int]:
     """Number of tokens per v3 label, every label present (zero when absent)."""
-    counts = dict.fromkeys((TL, EN, MIX, NE, OTH, UNIV, UNK), 0)
+    counts = dict.fromkeys((TL, EN, MIX, NE, UNIV, UNK), 0)
     for _, lab in tags:
         counts[lab] += 1
     return counts
 
 
-def oth_share(counts: dict[str, int]) -> float:
-    """Share of OTH among language-labelled tokens (TL, EN, MIX, OTH); 0 when there are none."""
-    lexical = counts[TL] + counts[EN] + counts[MIX] + counts[OTH]
-    return counts[OTH] / lexical if lexical else 0.0
-
-
-def label_from_counts(counts: dict[str, int], k: int = 1, oth_max: float | None = None) -> str:
+def label_from_counts(counts: dict[str, int], k: int = 1) -> str:
     """
     Sentence label from v3 token counts.
 
     Args:
         counts: Output of ``label_counts``.
         k: Minimum tokens of each language (MIX counts toward both). The corpus uses k = 1.
-        oth_max: Sentences whose OTH share is above this are ``other_lang``; None skips the check.
 
     Returns:
-        "other_lang", "taglish", "pure_tl", "pure_en" or "undetermined" (no TL or EN, or a tie
+        "taglish", "pure_tl", "pure_en" or "undetermined" (no TL or EN, or a tie
         below k).
     """
-    if oth_max is not None and oth_share(counts) > oth_max:
-        return "other_lang"
     n_tl, n_en = counts[TL] + counts[MIX], counts[EN] + counts[MIX]
     if min(n_tl, n_en) >= k:
         return "taglish"
@@ -377,6 +353,6 @@ def label_from_counts(counts: dict[str, int], k: int = 1, oth_max: float | None 
     return "undetermined"
 
 
-def detect_v3(lid_sentence: str, k: int = 1, oth_max: float | None = None) -> str:
+def detect_v3(lid_sentence: str, k: int = 1) -> str:
     """Sentence label from detector v3 (see ``label_from_counts``) for one LID copy."""
-    return label_from_counts(label_counts(tag_tokens_v3(lid_sentence)), k=k, oth_max=oth_max)
+    return label_from_counts(label_counts(tag_tokens_v3(lid_sentence)), k=k)

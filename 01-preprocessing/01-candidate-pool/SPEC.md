@@ -1,14 +1,14 @@
 # Phase 0 · Candidate pool
 
-**Status:** built (2026-12-16); `oth_max` pending human review · **Depends on:** none ·
-**Hardware:** local CPU · **Human time:** ~15 minutes (the `oth_max` review) ·
+**Status:** built (2026-12-16) · **Depends on:** none ·
+**Hardware:** local CPU · **Human time:** none ·
 **Stage folder:** `01-preprocessing/01-candidate-pool/`
 
 ## Goal
 
 Build the candidate pool, which is steps 1–4 of the pipeline in `PLAN.md`:
 - cleaning, including near-duplicates
-- detector v3 (token labels `TL`, `EN`, `MIX`, `NE`, `OTH`, `UNIV`, `UNK`)
+- detector v3 (token labels `TL`, `EN`, `MIX`, `NE`, `UNIV`, `UNK`)
 - the mixing description (CMI, switch points, mix bins, dominant language)
 
 **Scope decided 2026-12-16.** This phase is preprocessing only. The shared tooling that only
@@ -34,13 +34,12 @@ later phases use moved to the phase that first needs it:
 
 | Path | Content | Hashed |
 |---|---|---|
-| `data/processed/candidate-pool.csv` | one row per sentence: `sentence_id`, `review_id`, `sentence`, `v3_label`, `n_tl` … `n_unk`, `oth_share`, `cmi`, `switch_points`, `mix_bin` (Taglish only), `dominant_lang` | yes |
+| `data/processed/candidate-pool.csv` | one row per sentence: `sentence_id`, `review_id`, `sentence`, `v3_label`, `n_tl` … `n_unk`, `cmi`, `switch_points`, `mix_bin` (Taglish only), `dominant_lang` | yes |
 | `results/pipeline_flow.csv` | step, unit, items in, removed and out, reason (the paper's flow table) | yes |
 | `results/inclusion_sensitivity.csv` | Taglish counts and indicative P/R/F1 at k = 1, 2, 3 and under the ≥ 20%-each ratio rule | yes |
 | `results/mix_distribution.csv` | `mix_bin` × `dominant_lang` counts | yes |
 | `figures/cmi_distribution.png` | CMI histogram with the 20/40 cut points | no |
-| `review/oth_review.csv` | the high-`OTH` sentences for choosing `oth_max`, with a blank `is_other_language` column | no (human input) |
-| `tagenpc/detector.py` | `tag_tokens_v3`, `detect_v3`, `label_counts`, `label_from_counts`, `oth_share` | n/a |
+| `tagenpc/detector.py` | `tag_tokens_v3`, `detect_v3`, `label_counts`, `label_from_counts` | n/a |
 | `tagenpc/cmi.py` | `cmi`, `switch_points`, `mix_bin`, `dominant_lang` | n/a |
 | `tagenpc/preprocessing.py` | `clean_reviews_v3`, `filter_length`, `drop_exact_duplicates`, `near_duplicate_key`, `lid_text` | n/a |
 | `tagenpc/tests/` | unit tests for detector v3, CMI and cleaning (`make test`) | n/a |
@@ -84,21 +83,23 @@ earliest rule first:
    * `ilove` and `ilike` are English, so `love` and `like` are not on the list.
    * A Tagalog affix on a non-English root (`mag-aral`) is `TL`. An English prefix (`pre-order`,
      `non-cod`) is `EN`.
-4. **`OTH`:** a word on `OTHER_LANGUAGE_WORDS`, a documented Cebuano and Hiligaynon list. Words that
-   collide with Tagalog or English are left out: `nako`, `kana`, `sad`, `kau`, `akong`, and others.
-5. **`TL` / `EN`:** the v2 tiers. The lexicons add `item`, `sale` and a few frequent texting forms
+4. **`TL` / `EN`:** the v2 tiers. The lexicons add `item`, `sale` and a few frequent texting forms
    (`ok`, `nmn`, `lng`).
-6. **`UNK`:** every token no rule labelled.
-   * **Why it isn't `OTH`:** decided 2026-12-16. 77.5% of such tokens are 2–3-letter Tagalog and
-     English words (`to`, `in`, `di`, `nag`) that the tiers skip.
+5. **`UNK`:** every token no rule labelled. 77.5% of them are 2–3-letter Tagalog and English words
+   (`to`, `in`, `di`, `nag`) that the tiers skip.
    * **Why the short-word skip stays:** `langid` returns the same score for every 2–3-letter string,
      so sending them to it would label them all English.
    * `UNK`, `NE` and `UNIV` count toward neither language.
 
-**`detect_v3(lid, k=1, oth_max=None)`** labels the whole sentence:
+**No other-language label** (decided 2026-12-16). The corpus is Tagalog–English only, and the
+detector knows only those two languages. An earlier draft had an `OTH` label for a Cebuano word list
+and an `oth_max` cutoff chosen by human review. It was removed: it matched only 168 tokens, and
+Cebuano sentences that look Taglish are rejected anyway by the human `not_taglish` judgements in
+Phases 2–3, which are final. Their words get `TL`, `EN` or `UNK` like any other token.
+
+**`detect_v3(lid, k=1)`** labels the whole sentence:
 * `n_tl = TL + MIX` and `n_en = EN + MIX`.
-* `other_lang` when the `OTH` share of `TL + EN + MIX + OTH` is above `oth_max`.
-* Otherwise `taglish` when `min(n_tl, n_en) ≥ k`.
+* `taglish` when `min(n_tl, n_en) ≥ k`.
 * Otherwise the language with more tokens (`pure_tl` or `pure_en`), or `undetermined`.
 
 `detect_v2` and `tag_tokens_v1` are unchanged, for the ablations.
@@ -110,17 +111,9 @@ earliest rule first:
 * `mix_bin` uses fixed cut points: `low` below 20, `mid` from 20 to 40, `high` at 40 or more.
 * `dominant_lang` is `tl`, `en` or `tie`.
 
-**Choosing `oth_max`.** This is the human step.
-1. The notebook writes `review/oth_review.csv` with up to 10 sentences (seed 42) from each `OTH`-share
-   band: 0.2–0.3, 0.3–0.4, 0.4–0.5, 0.5–0.7 and above 0.7.
-2. The reviewer marks each sentence `y` (mostly another language) or `n`.
-3. `oth_max` is the lower edge of the lowest band from which every band upward is majority `y`. If
-   no band qualifies, it is 1.0.
-4. Until the file is filled, `oth_max` is `None`, and the flow table marks that step as pending.
+## Results (2026-12-16)
 
-## Results (2026-12-16, before `oth_max`)
-
-71,978 raw reviews become 45,889 Taglish sentences:
+71,978 raw reviews become 45,897 Taglish sentences:
 
 | Step | Count |
 |---|---|
@@ -130,21 +123,20 @@ earliest rule first:
 | 5–25 words | 63,757 |
 | unique | 62,365 |
 | after near-duplicates (887 removed) | **61,478** |
-| Taglish at k = 1 | **45,889** (74.6%) |
+| Taglish at k = 1 | **45,897** (74.7%) |
 
-* **Labels:** Taglish 45,889 · English only 14,450 · Tagalog only 1,127 · undetermined 12.
-* **Tokens:** EN 49.8% · TL 38.3% · UNK 10.1% · UNIV 1.3% · MIX 2,705 tokens · NE 299 · OTH 168.
+* **Labels:** Taglish 45,897 · English only 14,442 · Tagalog only 1,127 · undetermined 12.
+* **Tokens:** EN 49.8% · TL 38.3% · UNK 10.2% · UNIV 1.3% · MIX 2,705 tokens · NE 299.
 
 | Rule | Taglish | P | R | F1 (indicative, AILRIC 2026 gold) |
 |---|---|---|---|---|
-| k = 1 | 45,889 | 0.919 | 0.981 | **0.949** |
-| k = 2 | 37,075 | 0.956 | 0.835 | 0.892 |
-| k = 3 | 26,563 | 0.981 | 0.606 | 0.749 |
-| each language ≥ 20% | 39,109 | 0.946 | 0.869 | 0.906 |
+| k = 1 | 45,897 | 0.919 | 0.982 | **0.949** |
+| k = 2 | 37,087 | 0.956 | 0.835 | 0.892 |
+| k = 3 | 26,569 | 0.980 | 0.606 | 0.749 |
+| each language ≥ 20% | 39,114 | 0.946 | 0.869 | 0.906 |
 
 * **Mix bins:** low 15.5% · mid 47.5% · high 37.0%. The median CMI is 33.3, and the median number
   of switch points is 3.
-* **Review sample:** only 19 sentences have an `OTH` share above 0.2, so the sample has 19 rows.
 
 ## Acceptance criteria
 
@@ -157,11 +149,10 @@ earliest rule first:
   doesn't change (asserted).
 - [x] `tag_tokens_v3` and `detect_v3` pass the unit checks in `tagenpc/tests/test_detector_v3.py`,
   with at least one per label. They include `Nag-order` → `MIX`, 'Ang ganda ng quality' →
-  `taglish` at k = 1, `j&t`/`gcash` → `NE`, '3pcs ₱199' → `UNIV`, a Cebuano sentence →
-  `other_lang`, and `mahal`/`pagod` never `MIX`.
-- [x] `inclusion_sensitivity.csv` reports k = 1, 2, 3 and the ratio rule. k = 1 gives 45,889,
+  `taglish` at k = 1, `j&t`/`gcash` → `NE`, '3pcs ₱199' → `UNIV`, and `mahal`/`pagod` never
+  `MIX`.
+- [x] `inclusion_sensitivity.csv` reports k = 1, 2, 3 and the ratio rule. k = 1 gives 45,897,
   against 45,890 on v2 tags.
-- [ ] `oth_max` is chosen from the filled `review/oth_review.csv`, and its reason is recorded here.
 - [x] `cmi` passes its unit checks: all-Tagalog → 0, 1 of 4 → 25, even split → 50, 1 of 5 → 20,
   which is `mid`.
 - [x] `01-candidate-pool.ipynb` meets the notebook documentation rule in `PLAN.md`.
@@ -173,9 +164,10 @@ earliest rule first:
   score cutoff (> −2) rejects them. Phase 2 measures these errors on random gold.
 * **`MIX` coverage.** Some hyphenated forms miss when `langid` doesn't call the root English
   (`naka-bubble` → `TL`).
-* **Other-language recall.** `OTH` only catches the listed words. Cebuano sentences built from
-  unlisted words still pass as Taglish, and Phase 2's `not_taglish` judgements catch them.
+* **Other Philippine languages are not filtered.** Cebuano sentences with English words can pass
+  as Taglish. Phases 2–3 reject them through `not_taglish`, and Phase 2's error breakdown reports
+  how many there were.
 * **The pool changed.** The pool has 61,478 sentences (v1: 62,366). Phase 2's stratum sizes are
   computed from `candidate-pool.csv`.
-* **Mix bins.** `low` is the smallest bin, not the largest the spec expected, at 7,125 Taglish
+* **Mix bins.** `low` is the smallest bin, not the largest the spec expected, at 7,129 Taglish
   sentences. That is still far more than Phase 3's test set needs.

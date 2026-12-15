@@ -45,7 +45,7 @@ def switch_points(labels: list[str]) -> int:
     Number of language switches.
 
     Each MIX token is one switch (the switch is inside the word). Between consecutive TL / EN
-    tokens, each change of language is one switch; NE, UNIV and OTH tokens are skipped over.
+    tokens, each change of language is one switch; NE, UNIV and UNK tokens are skipped over.
     """
     switches = labels.count(MIX)
     seq = [lab for lab in labels if lab in (TL, EN)]

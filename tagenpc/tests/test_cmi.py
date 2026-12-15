@@ -24,7 +24,7 @@ def test_one_english_in_five_is_20_and_mid():
 
 
 def test_non_lexical_tokens_are_ignored():
-    assert cmi(["TL", "NE", "UNIV", "OTH", "EN"]) == 50
+    assert cmi(["TL", "NE", "UNIV", "UNK", "EN"]) == 50
     assert cmi(["NE", "UNIV"]) == 0
 
 

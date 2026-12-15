@@ -25,7 +25,7 @@ main contribution, and it is the data for Tasks 2–4.
 
 | Path | Content | Hashed / frozen |
 |---|---|---|
-| `data/interim/silver_sentiment.csv` | `sentence_id`, `silver_label`, `p_neg`, `p_neu`, `p_pos` for all 45,890 | frozen + hashed |
+| `data/interim/silver_sentiment.csv` | `sentence_id`, `silver_label`, `p_neg`, `p_neu`, `p_pos` for all 45,897 | frozen + hashed |
 | `02-corpus-construction/03-parallel-set/results/silver_class_counts.csv` | class counts, the review gate | yes |
 | `data/processed/parallel_sample.csv` | 5,000 (+ reserve) `sentence_id`s with `intended_split` | yes |
 | `data/interim/qwen_prefill.jsonl` | Qwen draft translation + sentiment suggestion | frozen + hashed |

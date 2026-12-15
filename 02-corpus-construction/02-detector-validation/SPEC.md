@@ -40,16 +40,15 @@ loanword fix was found on v1's gold, so the paper needs this independent check. 
 ## Method
 
 **Sample.** Seed 42, simple random sampling within each stratum. The strata are v3 labels. The
-pool sizes below are v2's, for planning. The sampling notebook recomputes them from
-`candidate-pool.csv` and re-runs the Neyman allocation, keeping the total at about 1,500.
+pool sizes below are from `candidate-pool.csv` (Phase 0). The sample sizes are for planning: the
+sampling notebook re-runs the Neyman allocation on these sizes, keeping the total at about 1,500.
 
-| Stratum | Pool size (v2, planning) | Sampled | Why |
+| Stratum | Pool size (v3) | Sampled | Why |
 |---|---|---|---|
-| `taglish` (accepted) | 45,890 | 900 | precision |
-| `pure_en` | 15,063 | 395 | recall; Neyman allocation |
-| `pure_tl` | 1,394 | 190 | recall; Neyman allocation |
-| `undetermined` | 19 | 15 | near-census |
-| `other_lang` (new in v3) | to be measured | near-census if under ~50, else Neyman | recall; checks the `oth_max` cutoff |
+| `taglish` (accepted) | 45,897 | 900 | precision |
+| `pure_en` | 14,442 | 395 | recall; Neyman allocation |
+| `pure_tl` | 1,127 | 190 | recall; Neyman allocation |
+| `undetermined` | 12 | 12 | census |
 
 * **Rejected strata use Neyman allocation** (n_h ∝ N_h · S_h). In the v1 audit, about 1% of
   `pure_en` and 55% of `pure_tl` sentences were really Taglish, so most of the uncertainty in the
@@ -86,13 +85,14 @@ pool sizes below are v2's, for planning. The sampling notebook recomputes them f
 * langid error
 * lexicon gap
 * spelling variant
+* other language (e.g. Cebuano): v3 does not detect other languages, so this counts them
 * other
 
 **Ablation.** Re-run v1's detector-ablation variants on the new gold, so the gaps are tested
 on data that did not suggest the fixes:
 * v1 vs v2 vs v3
 * v3 at k = 1, 2 and 3 and under the ≥ 20%-each ratio rule: the threshold sensitivity, with precision and recall this time
-* v3 without each new label (`NE`, `MIX`, `OTH`)
+* v3 without each new label (`NE`, `MIX`)
 * v3 with and without v1's 2–3-letter `langid` skip (the open short-string cutoff in `ROADMAP.md`)
 
 **Baselines.**
@@ -122,5 +122,5 @@ on data that did not suggest the fixes:
   shows what a stricter rule would buy. Switching to it would be a new frozen detector version,
   decided at review, and it costs genuine insertional Taglish (about 3 per false positive removed
   on v1's gold).
-* **Small strata.** The `undetermined` stratum (19 sentences) is a near-census. Its rate has a wide
+* **Small strata.** The `undetermined` stratum (12 sentences) is a census. Its rate has a wide
   CI, but its weight in the estimate is tiny.

@@ -4,5 +4,4 @@ split into sentences,reviews → sentences,56026,,102288,unit change
 length filter,sentences,102288,38531,63757,fewer than 5 or more than 25 words
 exact duplicates,sentences,63757,1392,62365,identical to an earlier sentence
 near-duplicates,sentences,62365,887,61478,"same text once case, punctuation and digits are removed"
-other language,sentences,61478,,61478,PENDING: oth_max not chosen yet (review/oth_review.csv)
-not Taglish,sentences,61478,15589,45889,"fewer than k = 1 Tagalog or English tokens (pure_tl, pure_en, undetermined)"
+not Taglish,sentences,61478,15581,45897,"fewer than k = 1 Tagalog or English tokens (pure_tl, pure_en, undetermined)"
