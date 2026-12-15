@@ -74,9 +74,8 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 
 ## Risks & open questions
 
-* **calamanCy language tags.** calamanCy is a Tagalog spaCy pipeline. Phase 0 already depends on
-  it for NER (v3's `NE` label), and that is settled. What stays open is only whether it also
-  exposes token-level language ID. If it does not, it is not a separate Task 1 system, and the
-  paper says calamanCy is used inside v3 instead. Checked when Phase 0 adds the dependency.
+* **calamanCy language tags.** calamanCy (a Tagalog spaCy pipeline) is added as a dependency in
+  this phase. Detector v3 does not use it: on 2026-12-16 its NER was replaced by a reviewed brand
+  list, because brands are rarely capitalized in these reviews.
 * **Task 4 has no human evaluation.** Its claims stay limited to what the automatic metrics and
   CMI show.

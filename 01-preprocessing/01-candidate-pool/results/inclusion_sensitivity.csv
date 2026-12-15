@@ -1,0 +1,5 @@
+rule,taglish_sentences,precision_v1_gold,recall_v1_gold,f1_v1_gold
+k = 1,45889,0.919,0.981,0.949
+k = 2,37075,0.956,0.835,0.892
+k = 3,26563,0.981,0.606,0.749
+each language ≥ 20%,39109,0.946,0.869,0.906

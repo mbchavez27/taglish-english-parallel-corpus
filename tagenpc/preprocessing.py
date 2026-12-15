@@ -117,6 +117,63 @@ def filter_sentences(df: pd.DataFrame, min_words: int = MIN_WORDS, max_words: in
     Returns:
         The filtered rows (first occurrence wins), reindexed 0..n-1.
     """
+    return drop_exact_duplicates(filter_length(df, min_words, max_words))
+
+
+def filter_length(df: pd.DataFrame, min_words: int = MIN_WORDS, max_words: int = MAX_WORDS) -> pd.DataFrame:
+    """Keep sentences of ``min_words``-``max_words`` whitespace tokens (index kept)."""
     n_words = df["sentence"].str.split().str.len()
-    df = df[(n_words >= min_words) & (n_words <= max_words)]
+    return df[(n_words >= min_words) & (n_words <= max_words)]
+
+
+def drop_exact_duplicates(df: pd.DataFrame) -> pd.DataFrame:
+    """Drop repeated sentences (first occurrence wins) and reindex 0..n-1."""
     return df.drop_duplicates(subset=["sentence"]).reset_index(drop=True)
+
+
+# ── v3 additions (candidate pool) ─────────────────────────────────────────────────────────────────
+# Shopee template labels v1 misses. They appear only at the start of a line ("Design: Excellent\n"),
+# so they are matched there and nowhere else: "mamili ng design:/" inside a sentence is untouched.
+EXTRA_TEMPLATE_FIELDS = ["Design", "Pack"]
+_extra_template_re = re.compile(
+    r"(?m)^[ \t]*(?:" + "|".join(EXTRA_TEMPLATE_FIELDS) + r")[ \t]*:[^\n]*",
+    flags=re.IGNORECASE,
+)
+
+
+def clean_text_v3(text: object) -> str:
+    """v1's ``clean_text`` after removing the line-initial template labels it misses (Design:, Pack:)."""
+    if isinstance(text, str):
+        text = _extra_template_re.sub("", text)
+    return clean_text(text)
+
+
+def clean_reviews_v3(texts: pd.Series) -> pd.Series:
+    """``clean_reviews`` with ``clean_text_v3``: same length filters and exact dedup."""
+    cleaned = texts.apply(clean_text_v3)
+    cleaned = cleaned[(cleaned.str.len() > 2) & (cleaned.str.len() < 1000)]
+    return cleaned.drop_duplicates().reset_index(drop=True)
+
+
+def near_duplicate_key(sentence: str) -> str:
+    """Lowercase, letters and spaces only, single-spaced: sentences sharing a key are near-duplicates."""
+    letters = re.sub(r"[^a-z ]", "", sentence.lower())
+    return re.sub(r" +", " ", letters).strip()
+
+
+_PRICE_RE = re.compile(r"(?:₱|php|p)\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s?(?:php|pesos?)\b")
+_NUM_RE = re.compile(r"\b\d[\d,.:/]*[a-z]*\b")
+_URL_RE = re.compile(r"https?://\S+|www\.\S+")
+
+
+def lid_text(sentence: str) -> str:
+    """
+    The copy language ID reads: lowercased, with URLs, prices (₱199, 199php) and numbers with their
+    unit (3pcs, 2x, 10:30) replaced by the mask token ``<m>``. The original sentence is kept for
+    translation; only this copy is masked.
+    """
+    text = sentence.lower()
+    text = _URL_RE.sub(" <m> ", text)
+    text = _PRICE_RE.sub(" <m> ", text)
+    text = _NUM_RE.sub(" <m> ", text)
+    return re.sub(r"\s+", " ", text).strip()

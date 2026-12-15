@@ -8,7 +8,7 @@ phase gets its own branch and PR.
 
 | Phase | Spec | Part | Depends on | Status |
 |---|---|---|---|---|
-| 0 | [Candidate pool](01-preprocessing/01-candidate-pool/SPEC.md) | setup | none | draft |
+| 0 | [Candidate pool](01-preprocessing/01-candidate-pool/SPEC.md) | setup | none | built (`oth_max` pending review) |
 | 1 | [Guidelines and practice round](02-corpus-construction/01-annotation-guidelines/SPEC.md) | A | 0 | draft |
 | 2 | [Detector validation](02-corpus-construction/02-detector-validation/SPEC.md) | A | 0, 1 | draft |
 | 3 | [Parallel + sentiment set](02-corpus-construction/03-parallel-set/SPEC.md) | A | 0, 1, 2 (pool exclusions) | draft |
@@ -90,12 +90,13 @@ becomes the paper's flow table.
    | `EN` | English. Shopee loanwords (`seller`, `order`, `rider`, `item`, `sale`, …) count as English. |
    | `MIX` | An English root with a Tagalog affix (`nag-order`, `i-send`) |
    | `NE` | A brand, shop or product name |
-   | `OTH` | Another language (e.g. Cebuano), slang or a typo |
+   | `OTH` | A word on the documented other-language list (Cebuano, Hiligaynon) |
    | `UNIV` | A symbol, number or masked token |
+   | `UNK` | A token no rule could label (mostly 2–3-letter words the tiers skip) |
 
 3. **Inclusion rule (Phase 0).** A sentence is Taglish if it has at least one `TL` and one `EN`
    lexical token (k = 1).
-   * `NE`, `UNIV` and `OTH` tokens don't count toward either language.
+   * `NE`, `UNIV`, `OTH` and `UNK` tokens don't count toward either language.
    * Each `MIX` token counts once toward both, and MIX counts are also reported separately.
    * Sentences where `OTH` tokens exceed a reported share (`oth_max`) are dropped as another
      language.
@@ -170,7 +171,7 @@ The raw data has no product-category column, so the sample can't be stratified b
   file joins on `sentence_id`.
 * **Taglish detector.** Detector v3 (`tagenpc/detector.py::detect_v3`) is built in Phase 0
   and frozen at the end of it. Phase 2 validates v3, not v2.
-  * v3 is the v2 tagger plus the `MIX`, `NE`, `OTH` and `UNIV` labels, and it uses the k = 1 rule
+  * v3 is the v2 tagger plus the `MIX`, `NE`, `OTH`, `UNIV` and `UNK` labels, and it uses the k = 1 rule
     (see the pipeline above).
   * v2 (v1 with five loanwords counted as English; precision 0.920 and F1 0.947 on v1's gold)
     stays as history and as an ablation point.

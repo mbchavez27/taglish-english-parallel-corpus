@@ -23,8 +23,8 @@ MANIFEST = ROOT / "checksums.sha256"
 TRACKED_GLOBS = [
     "data/**/*",
     "corpus/**/*",
-    # Deterministic result tables are added as each phase lands (its SPEC's "Hashed" column),
-    # e.g. "01-preprocessing/01-candidate-pool/results/pipeline_flow.csv"
+    # Deterministic result tables, added as each phase lands (its SPEC's "Hashed" column)
+    "01-preprocessing/01-candidate-pool/results/*.csv",
 ]
 
 # Folder notes and placeholders are documentation, not data
