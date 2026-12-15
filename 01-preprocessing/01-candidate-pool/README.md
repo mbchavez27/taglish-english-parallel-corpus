@@ -19,7 +19,7 @@ Turns the raw Shopee reviews into the candidate pool: every review is cleaned an
 
 ## Results
 
-61,478 sentences in the pool, **45,897 Taglish** at k = 1 (k = 2: 37,087; k = 3:
+61,478 sentences in the pool, **45,897 Taglish** at k = 1 (k = 2: 37,086; k = 3:
 26,569; precision and recall come from Phase 2). Mix bins: 15.5% low, 47.5% mid, 37.0% high. Details are in
 [`SPEC.md`](SPEC.md).
 

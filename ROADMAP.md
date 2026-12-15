@@ -10,7 +10,7 @@ tracked in issue #1.
 | Candidate pool | ✅ | `01-preprocessing/01-candidate-pool`: 61,478 sentences, 45,897 Taglish at k = 1. Token labels `TL`, `EN`, `MIX`, `NE`, `UNIV`, `UNK`, plus CMI, switch points and mix bins. Other languages are not filtered; Cebuano is left to the human `not_taglish` check. |
 | Pipeline flow table | ✅ | `01-preprocessing/01-candidate-pool/results/pipeline_flow.csv`: items in, removed and out at every step from raw reviews to the candidate pool. |
 | Detector precision, recall and F1 on a random annotated set | ⬜ | Phase 2: a stratified random sample of about 1,500 pool sentences, stratum-weighted estimates with bootstrap CIs. |
-| Inclusion-threshold sensitivity (k = 1, 2, 3) | 🟡 | Counts done: 45,897 / 37,087 / 26,569 sentences, and 39,114 under the ≥ 20%-each ratio rule. Phase 2 adds precision and recall for each rule. |
+| Inclusion-threshold sensitivity (k = 1, 2, 3) | 🟡 | Counts done: 45,897 / 37,086 / 26,569 sentences, and 39,114 under the ≥ 20%-each ratio rule. Phase 2 adds precision and recall for each rule. |
 | Detector ablation | ⬜ | Phase 2: the detector without the lexicon, the affix rule, `langid`, `MIX` or `NE`, and with and without the 2–3-letter `langid` skip, on the random gold. |
 | Agreement reporting | ⬜ | Report raw agreement and PABAK/AC1 alongside κ wherever one label dominates (κ alone is misleading under the prevalence paradox). |
 | Human evaluation of meaning and sentiment preservation | ⬜ | Phase 5: humans rate adequacy (1–5) and sentiment of the source and each system's output on a random subset. |

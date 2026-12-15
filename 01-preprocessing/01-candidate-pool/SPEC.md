@@ -115,7 +115,7 @@ Phase 2's ablation; the defaults are the frozen detector.
 |---|---|
 | raw reviews | 71,978 |
 | clean reviews | 56,026 |
-| sentences | 102,288 |
+| sentences | 102,292 |
 | 5–25 words | 63,757 |
 | unique | 62,365 |
 | after near-duplicates (887 removed) | **61,478** |
@@ -127,7 +127,7 @@ Phase 2's ablation; the defaults are the frozen detector.
 | Rule | Taglish | Share of pool |
 |---|---|---|
 | k = 1 | **45,897** | 74.7% |
-| k = 2 | 37,087 | 60.3% |
+| k = 2 | 37,086 | 60.3% |
 | k = 3 | 26,569 | 43.2% |
 | each language ≥ 20% | 39,114 | 63.6% |
 

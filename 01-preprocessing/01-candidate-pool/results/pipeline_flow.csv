@@ -1,7 +1,7 @@
 step,unit,items_in,items_removed,items_out,reason
 clean reviews,reviews,71978,15952,56026,"empty after cleaning (≤ 2 chars), over-long (≥ 1,000 chars) or exact duplicate review"
-split into sentences,reviews → sentences,56026,,102288,unit change
-length filter,sentences,102288,38531,63757,fewer than 5 or more than 25 words
+split into sentences,reviews → sentences,56026,,102292,unit change
+length filter,sentences,102292,38535,63757,fewer than 5 or more than 25 words
 exact duplicates,sentences,63757,1392,62365,identical to an earlier sentence
 near-duplicates,sentences,62365,887,61478,"same text once case, punctuation and digits are removed"
 not Taglish,sentences,61478,15581,45897,"fewer than k = 1 Tagalog or English tokens (pure_tl, pure_en, undetermined)"

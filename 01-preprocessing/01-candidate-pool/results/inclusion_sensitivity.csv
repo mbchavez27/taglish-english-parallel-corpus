@@ -1,5 +1,5 @@
 rule,taglish_sentences,share_of_pool
 k = 1,45897,0.7466
-k = 2,37087,0.6033
+k = 2,37086,0.6032
 k = 3,26569,0.4322
 each language ≥ 20%,39114,0.6362

@@ -56,11 +56,14 @@ _extra_template_re = re.compile(
     flags=re.IGNORECASE,
 )
 
+_EXCEL_ESCAPE_RE = re.compile(r"_x000[dD]_")
+
 
 def clean_text(text: object) -> str:
     """Normalize one review and strip template fields and noise; non-strings become ""."""
     if pd.isna(text) or not isinstance(text, str):
         return ""
+    text = _EXCEL_ESCAPE_RE.sub("\n", text)  # Excel's escaped carriage return (_x000D_) is a line break
     text = _extra_template_re.sub("", text)
     text = text.encode("utf-8", "ignore").decode("utf-8", "ignore")
     text = unicodedata.normalize("NFKC", text)

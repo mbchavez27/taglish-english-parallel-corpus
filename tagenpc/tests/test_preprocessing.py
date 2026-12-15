@@ -19,3 +19,8 @@ def test_near_duplicate_key_ignores_case_punctuation_and_digits():
 
 def test_lid_text_masks_numbers_and_prices():
     assert lid_text("3pcs for ₱199 at 10:30") == "<m> for <m> at <m>"
+
+
+def test_excel_escaped_line_break_is_removed():
+    assert clean_text("Very good_x000D_Design: nice") == "Very good"
+    assert "_x000" not in clean_text("_x000D_Here's a very good seller")
