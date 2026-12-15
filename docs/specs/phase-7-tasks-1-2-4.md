@@ -25,7 +25,7 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 | `data/interim/task1/*.jsonl`, `task2/*.jsonl`, `task4/*.jsonl` | frozen predictions / outputs, hashed |
 | `outputs/results/task1_results.csv`, `task2_results.csv`, `task4_results.csv` | metrics |
 
-## Notebooks (`notebooks/07-extra-tasks/`)
+## Notebooks (`notebooks/03-benchmark/02-extra-tasks/`)
 
 **`01-task1-taglish-id`**
 * Sentence-level Taglish vs not Taglish on the Phase 2 gold.

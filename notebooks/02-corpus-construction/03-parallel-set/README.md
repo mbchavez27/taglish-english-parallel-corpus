@@ -1,6 +1,6 @@
-# 03-parallel-set · Phase 3
+# 02-corpus-construction / 03-parallel-set · Phase 3
 
-**Spec:** [`docs/specs/phase-3-parallel-sentiment-set.md`](../../docs/specs/phase-3-parallel-sentiment-set.md) · **Hardware:** local CPU + Colab T4 + annotators · **Status:** not built
+**Spec:** [`docs/specs/phase-3-parallel-sentiment-set.md`](../../../docs/specs/phase-3-parallel-sentiment-set.md) · **Hardware:** local CPU + Colab T4 + annotators · **Status:** not built
 
 ## Purpose
 
@@ -8,8 +8,8 @@ Builds the core resource: 5,000 Taglish sentences, each with a human-verified En
 
 ## Inputs
 
-* `data/processed/candidate-pool.csv` (stage 00)
-* human `not_taglish` judgements (stage 02)
+* `data/processed/candidate-pool.csv` (`01-candidate-pool`)
+* human `not_taglish` judgements (`02-detector-validation`)
 
 ## Outputs
 
@@ -27,6 +27,6 @@ Builds the core resource: 5,000 Taglish sentences, each with a human-verified En
 | `04-annotation-export.ipynb` | annotation sheets with planted controls |
 | `05-merge-annotations-splits.ipynb` | import, adjudication, splits and release files |
 
-Every notebook follows the documentation rule in [`docs/specs/README.md`](../../docs/specs/README.md):
+Every notebook follows the documentation rule in [`docs/specs/README.md`](../../../docs/specs/README.md):
 a stage header, a markdown explanation before each code cell, a read-out after each result and a
 closing summary. Paths come from `tagenpc.paths`.

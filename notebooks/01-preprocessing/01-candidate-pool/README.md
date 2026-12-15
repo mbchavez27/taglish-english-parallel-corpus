@@ -1,6 +1,6 @@
-# 00-candidate-pool · Phase 0
+# 01-preprocessing / 01-candidate-pool · Phase 0
 
-**Spec:** [`docs/specs/phase-0-candidate-pool.md`](../../docs/specs/phase-0-candidate-pool.md) · **Hardware:** local CPU · **Status:** not built
+**Spec:** [`docs/specs/phase-0-candidate-pool.md`](../../../docs/specs/phase-0-candidate-pool.md) · **Hardware:** local CPU · **Status:** not built
 
 ## Purpose
 
@@ -24,6 +24,6 @@ Turns the raw Shopee reviews into the v2 candidate pool: every review is cleaned
 |---|---|
 | `01-candidate-pool.ipynb` | cleaning → token language ID → inclusion → mixing description, logging every removal |
 
-Every notebook follows the documentation rule in [`docs/specs/README.md`](../../docs/specs/README.md):
+Every notebook follows the documentation rule in [`docs/specs/README.md`](../../../docs/specs/README.md):
 a stage header, a markdown explanation before each code cell, a read-out after each result and a
 closing summary. Paths come from `tagenpc.paths`.

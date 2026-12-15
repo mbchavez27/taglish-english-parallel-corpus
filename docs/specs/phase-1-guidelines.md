@@ -29,7 +29,7 @@ must be explicit before any real batch goes out.
 
 ## Notebooks & code
 
-* **`notebooks/01-annotation-practice/01-practice-round.ipynb`:**
+* **`notebooks/02-corpus-construction/01-annotation-guidelines/01-practice-round.ipynb`:**
   * Draws 50 items (seed 42) from the pool, excluding everything judged in v1. Use the
     `tagenpc.gold.load_detection_gold` sentences for the exclusion.
   * Writes the practice workbook.

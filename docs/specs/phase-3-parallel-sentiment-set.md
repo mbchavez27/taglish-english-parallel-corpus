@@ -41,7 +41,7 @@ main contribution, and it is the data for Tasks 2–4.
 * `translation_source` (accepted or corrected), `cmi`
 * `split`
 
-## Notebooks & code (`notebooks/03-parallel-set/`)
+## Notebooks & code (`notebooks/02-corpus-construction/03-parallel-set/`)
 
 * **`01-silver-sentiment.ipynb` (3050):**
   * Run the pinned XLM-R over the pool with batched inference.

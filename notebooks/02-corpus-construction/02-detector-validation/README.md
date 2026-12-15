@@ -1,6 +1,6 @@
-# 02-detector-validation · Phase 2
+# 02-corpus-construction / 02-detector-validation · Phase 2
 
-**Spec:** [`docs/specs/phase-2-detector-validation.md`](../../docs/specs/phase-2-detector-validation.md) · **Hardware:** local CPU + annotators · **Status:** not built
+**Spec:** [`docs/specs/phase-2-detector-validation.md`](../../../docs/specs/phase-2-detector-validation.md) · **Hardware:** local CPU + annotators · **Status:** not built
 
 ## Purpose
 
@@ -8,8 +8,8 @@ Measures the frozen detector v3's precision and recall on a stratified random sa
 
 ## Inputs
 
-* `data/processed/candidate-pool.csv` (stage 00)
-* `docs/annotation/taglish_definition.md` (stage 01)
+* `data/processed/candidate-pool.csv` (`01-candidate-pool`)
+* `docs/annotation/taglish_definition.md` (`01-annotation-guidelines`)
 
 ## Outputs
 
@@ -23,6 +23,6 @@ Measures the frozen detector v3's precision and recall on a stratified random sa
 | `01-sample.ipynb` | draws the sample, plants controls and overlap, writes the key and blind sheets |
 | `02-evaluate.ipynb` | adjudication, metrics with CIs, error breakdown, ablation and baselines |
 
-Every notebook follows the documentation rule in [`docs/specs/README.md`](../../docs/specs/README.md):
+Every notebook follows the documentation rule in [`docs/specs/README.md`](../../../docs/specs/README.md):
 a stage header, a markdown explanation before each code cell, a read-out after each result and a
 closing summary. Paths come from `tagenpc.paths`.

@@ -26,10 +26,10 @@ Turn the frozen annotations and system outputs into the paper's tables and figur
 * Model-score tables (COMET family, LaBSE) are frozen in `data/interim/task3_scores/` and hashed.
   The analysis tables derived from them are hashed too.
 
-## Notebooks (`notebooks/06-evaluation/`, one task each)
+## Notebooks (`notebooks/04-evaluation/02-metrics-and-analysis/`, one task each)
 
-Detector validation and its ablation live in Phase 2's stage (`02-detector-validation/`), and
-Phase 7's combined results notebook lives in `07-extra-tasks/`.
+Detector validation and its ablation live in Phase 2's sub-stage (`02-corpus-construction/02-detector-validation/`), and
+Phase 7's combined results notebook lives in `03-benchmark/02-extra-tasks/`.
 
 **`01-annotation-agreement`**
 * Per phase (2, 3, 5):

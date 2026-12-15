@@ -1,7 +1,7 @@
 # Phase 0 · Candidate pool
 
 **Status:** draft · **Depends on:** none · **Hardware:** local · **Human time:** none ·
-**Stage folder:** `notebooks/00-candidate-pool/`
+**Stage folder:** `notebooks/01-preprocessing/01-candidate-pool/`
 
 ## Goal
 
@@ -46,7 +46,7 @@ generation and a run manifest) and the v2 dependencies.
 
 ## Notebooks & code
 
-* **New `notebooks/00-candidate-pool/01-candidate-pool.ipynb`** builds the v2 pool from the raw
+* **New `notebooks/01-preprocessing/01-candidate-pool/01-candidate-pool.ipynb`** builds the v2 pool from the raw
   reviews. It logs every removal to `pipeline_flow.csv`.
   * **Cleaning:**
     * Reuse `tagenpc.preprocessing` (`clean_reviews`, `split_sentences`, `filter_sentences`).

@@ -27,10 +27,10 @@ loanword fix was found on v1's gold, so the paper needs this independent check. 
 
 ## Notebooks & code
 
-* **`notebooks/02-detector-validation/01-sample.ipynb`:** draws the sample,
+* **`notebooks/02-corpus-construction/02-detector-validation/01-sample.ipynb`:** draws the sample,
   adds the controls and overlap, writes the key and the blind sheets, and asserts the key never
   leaks.
-* **`notebooks/02-detector-validation/02-evaluate.ipynb`:** adjudication, metrics, errors,
+* **`notebooks/02-corpus-construction/02-detector-validation/02-evaluate.ipynb`:** adjudication, metrics, errors,
   ablation and baselines.
 * **Reused code:**
   * `tagenpc.evaluation.stratified_prf` and `paired_difference`

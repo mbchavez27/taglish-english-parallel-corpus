@@ -11,31 +11,32 @@ are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Stages
 
-Each stage is one notebook folder, numbered like its phase. Each folder's `README.md` describes
-the stage's purpose, inputs, outputs and notebooks.
+The pipeline has four stages, run in order. Each stage holds sub-stages, one per phase spec, and
+every stage and sub-stage folder has a `README.md` that describes its purpose, inputs, outputs and
+notebooks. There is no collection stage, because the Shopee reviews were a provided dataset.
 
-| Stage | Phase spec | What it does | Status |
-|---|---|---|---|
-| [`00-candidate-pool`](notebooks/00-candidate-pool) | [0](docs/specs/phase-0-candidate-pool.md) | clean → token language ID (detector v3) → k = 1 inclusion → CMI and mix bins | spec |
-| [`01-annotation-practice`](notebooks/01-annotation-practice) | [1](docs/specs/phase-1-guidelines.md) | annotation guidelines and a 50-item practice round | spec |
-| [`02-detector-validation`](notebooks/02-detector-validation) | [2](docs/specs/phase-2-detector-validation.md) | detector precision and recall on a random human-judged sample | spec |
-| [`03-parallel-set`](notebooks/03-parallel-set) | [3](docs/specs/phase-3-parallel-sentiment-set.md) | 5,000 verified translations with sentiment, then train/dev/test | spec |
-| [`04-translation`](notebooks/04-translation) | [4](docs/specs/phase-4-task3-translation.md) | Task 3: Taglish→English with open MT systems and LLMs | spec |
-| [`05-human-eval`](notebooks/05-human-eval) | [5](docs/specs/phase-5-human-output-eval.md) | human adequacy and sentiment judgements of MT outputs | spec |
-| [`06-evaluation`](notebooks/06-evaluation) | [6](docs/specs/phase-6-evaluation.md) | the paper's tables: agreement, metrics, breakdowns, significance | spec |
-| [`07-extra-tasks`](notebooks/07-extra-tasks) | [7](docs/specs/phase-7-tasks-1-2-4.md) | Tasks 1, 2, 4 (optional) | spec |
-| none | [8](docs/specs/phase-8-release-and-writing.md) | release and writing | spec |
+| Stage | Sub-stage | Phase | What it does | Status |
+|---|---|---|---|---|
+| [`01-preprocessing`](notebooks/01-preprocessing) | [`01-candidate-pool`](notebooks/01-preprocessing/01-candidate-pool) | [0](docs/specs/phase-0-candidate-pool.md) | clean → token language ID (detector v3) → k = 1 inclusion → CMI and mix bins | spec |
+| [`02-corpus-construction`](notebooks/02-corpus-construction) | [`01-annotation-guidelines`](notebooks/02-corpus-construction/01-annotation-guidelines) | [1](docs/specs/phase-1-guidelines.md) | annotation guidelines and a 50-item practice round | spec |
+| | [`02-detector-validation`](notebooks/02-corpus-construction/02-detector-validation) | [2](docs/specs/phase-2-detector-validation.md) | detector precision and recall on a random human-judged sample | spec |
+| | [`03-parallel-set`](notebooks/02-corpus-construction/03-parallel-set) | [3](docs/specs/phase-3-parallel-sentiment-set.md) | 5,000 Qwen-drafted, human-verified translations with sentiment, then train/dev/test | spec |
+| [`03-benchmark`](notebooks/03-benchmark) | [`01-translation`](notebooks/03-benchmark/01-translation) | [4](docs/specs/phase-4-task3-translation.md) | Task 3: Taglish→English with open MT systems and LLMs | spec |
+| | [`02-extra-tasks`](notebooks/03-benchmark/02-extra-tasks) | [7](docs/specs/phase-7-tasks-1-2-4.md) | Tasks 1, 2, 4 (optional) | spec |
+| [`04-evaluation`](notebooks/04-evaluation) | [`01-human-eval`](notebooks/04-evaluation/01-human-eval) | [5](docs/specs/phase-5-human-output-eval.md) | human adequacy and sentiment judgements of MT outputs | spec |
+| | [`02-metrics-and-analysis`](notebooks/04-evaluation/02-metrics-and-analysis) | [6](docs/specs/phase-6-evaluation.md) | the paper's tables: agreement, metrics, breakdowns, significance | spec |
+| none | none | [8](docs/specs/phase-8-release-and-writing.md) | release and writing | spec |
 
 ## Layout
 
 ```
-corpus/                 v2 release (from stage 03)
+corpus/                 v2 release (from 02-corpus-construction/03-parallel-set)
 data/
   raw/                  immutable inputs: shopee_reviews.xlsx, human annotations (v1 gold in annotations/v1/)
   external/             reference data from outside the pipeline (v1-reference/)
   interim/              frozen model outputs
   processed/            deterministic intermediates
-notebooks/NN-stage/     one folder per stage (see the table above)
+notebooks/<stage>/<sub-stage>/   4 stages, one sub-stage per phase (see the table above)
 src/tagenpc/            shared code: paths, preprocessing, detector (v1/v2), gold loaders, estimators
 outputs/results/        tables (CSV)
 outputs/figures/        figures

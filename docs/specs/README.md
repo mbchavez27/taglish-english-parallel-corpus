@@ -33,20 +33,24 @@ Decided 2026-12-16. `main` holds only v2. v1 (the 2,184-pair corpus, its noteboo
 results, datasheet and provenance) is at tag `v1.0`, and `git checkout v1.0 && make reproduce`
 rebuilds it.
 
-Each phase has one notebook folder, numbered like the phase. Each folder's `README.md` describes the
-stage and lists its notebooks.
+Notebooks are grouped into four pipeline stages. There is no collection stage, because the reviews
+were a provided dataset. Each phase is one sub-stage folder, inside the stage that matches its main
+purpose. Every stage and sub-stage folder has a `README.md` that describes it and lists its
+notebooks.
 
-| Phase | Notebook folder |
-|---|---|
-| 0 | `notebooks/00-candidate-pool/` |
-| 1 | `notebooks/01-annotation-practice/` |
-| 2 | `notebooks/02-detector-validation/` |
-| 3 | `notebooks/03-parallel-set/` |
-| 4 | `notebooks/04-translation/` |
-| 5 | `notebooks/05-human-eval/` |
-| 6 | `notebooks/06-evaluation/` |
-| 7 | `notebooks/07-extra-tasks/` |
-| 8 | none (writing and release) |
+| Stage | Sub-stage | Phase |
+|---|---|---|
+| `01-preprocessing` | `01-candidate-pool` | 0 |
+| `02-corpus-construction` | `01-annotation-guidelines` | 1 |
+| | `02-detector-validation` | 2 |
+| | `03-parallel-set` | 3 |
+| `03-benchmark` | `01-translation` | 4 |
+| | `02-extra-tasks` | 7 |
+| `04-evaluation` | `01-human-eval` | 5 |
+| | `02-metrics-and-analysis` | 6 |
+| none | none | 8 (writing and release) |
+
+A notebook's path is `notebooks/<stage>/<sub-stage>/NN-name.ipynb`.
 
 `data/` is organized by lifecycle, because files flow between stages:
 * `raw/`: immutable inputs and human annotations. v1's gold is in `raw/annotations/v1/`.

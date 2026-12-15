@@ -25,7 +25,7 @@ tuning. The outputs feed the automatic metrics (Phase 6) and the human evaluatio
 | `outputs/results/run_manifest.json` | model ids, HF revisions / GGUF SHA-256, quantization, decoding, library versions | no |
 | `outputs/results/task3_generation_log.csv` | coverage, empty outputs, failures and retries per system | yes |
 
-## Notebooks & code (`notebooks/04-translation/`)
+## Notebooks & code (`notebooks/03-benchmark/01-translation/`)
 
 * **`01-task3-translate-nllb.ipynb`:**
   * NLLB-200 distilled-600M, 1.3B (fp32) and 3.3B via CTranslate2, with source `tgl_Latn` and

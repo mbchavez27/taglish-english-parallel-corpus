@@ -11,16 +11,13 @@
 RUN_NB = uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1
 NB = notebooks
 
-STAGE_00 =   # $(NB)/00-candidate-pool/01-candidate-pool.ipynb
-STAGE_01 =
-STAGE_02 =
-STAGE_03 =
-STAGE_04 =
-STAGE_05 =
-STAGE_06 =
-STAGE_07 =
+# One list per pipeline stage, in run order; paths are <stage>/<sub-stage>/<notebook>
+PREPROCESSING =   # $(NB)/01-preprocessing/01-candidate-pool/01-candidate-pool.ipynb
+CORPUS        =
+BENCHMARK     =
+EVALUATION    =
 
-STAGES = $(STAGE_00) $(STAGE_01) $(STAGE_02) $(STAGE_03) $(STAGE_04) $(STAGE_05) $(STAGE_06) $(STAGE_07)
+STAGES = $(PREPROCESSING) $(CORPUS) $(BENCHMARK) $(EVALUATION)
 
 .PHONY: setup reproduce run verify checksums
 
