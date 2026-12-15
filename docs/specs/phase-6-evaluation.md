@@ -26,27 +26,26 @@ Turn the frozen annotations and system outputs into the paper's tables and figur
 * Model-score tables (COMET family, LaBSE) are frozen in `data/interim/task3_scores/` and hashed.
   The analysis tables derived from them are hashed too.
 
-## Notebooks (`notebooks/04-evaluation/`, one task each)
+## Notebooks (`notebooks/06-evaluation/`, one task each)
 
-Numbering is shared with the v1 notebooks that stay in this folder (Phase 0):
-`01-detection-reliability` (v1 reference) and `04-detector-ablation` keep their numbers, and
-`02-detector-validation` belongs to Phase 2. Phase 6 takes 03 and 05–10; Phase 7 takes 11.
+Detector validation and its ablation live in Phase 2's stage (`02-detector-validation/`), and
+Phase 7's combined results notebook lives in `07-extra-tasks/`.
 
-**`03-annotation-agreement`**
+**`01-annotation-agreement`**
 * Per phase (2, 3, 5):
   * Cohen's κ pairwise, linear-weighted κ for ordinal labels, Krippendorff's α
   * raw agreement, and PABAK where prevalence is extreme
   * the control catch rate per annotator
 * → `agreement_summary.csv`
 
-**`05-task3-semantic-metrics`**
+**`02-task3-semantic-metrics`**
 * **Reference-based:** chrF++ and BLEU (sacreBLEU, signatures recorded), COMET `Unbabel/wmt22-comet-da`.
 * **Reference-free:** CometKiwi `Unbabel/wmt22-cometkiwi-da`, LaBSE cosine (pinned revision from v1).
 * **Both:** xCOMET.
 * **Untranslated rate:** the share of output tokens that GlotLID tags as Tagalog.
 * One row per (system, prompt). Seed 42 for any sampling.
 
-**`06-task3-sentiment-preservation`**
+**`03-task3-sentiment-preservation`**
 * Source gold `sentiment_5` vs the output's sentiment:
   * human labels (Phase 5) for the three human-evaluated systems
   * the pinned cardiffnlp XLM-R for all systems (replaced by the fine-tuned model in Phase 7)
@@ -59,7 +58,7 @@ Numbering is shared with the v1 notebooks that stay in this folder (Phase 0):
   which is the ceiling. It is *not* compared with v1's κ = 0.573, which measured translation
   acceptance.
 
-**`07-task3-breakdowns`**
+**`04-task3-breakdowns`**
 * Every main metric is broken down by:
   * `mix_bin` (low/mid/high CMI, from `candidate-pool.csv`; fixed cut points CMI 20/40)
   * sentiment carrier (FIL / ENG / BOTH)
@@ -67,7 +66,7 @@ Numbering is shared with the v1 notebooks that stay in this folder (Phase 0):
 * It also covers presence of intensifiers, particles and negation, using word lists in
   `data/external/wordlists/`. Each list is documented with its source.
 
-**`08-statistical-significance`**
+**`05-statistical-significance`**
 * Paired bootstrap (sacreBLEU `PairedTest`, 1,000 resamples) for BLEU and chrF++.
 * Paired bootstrap of the mean for COMET-family scores and LaBSE.
 * McNemar for accept/reject and polarity preservation.
@@ -75,19 +74,19 @@ Numbering is shared with the v1 notebooks that stay in this folder (Phase 0):
 * The comparisons are planned in advance: each SEA-LION model vs its base, and the best seq2seq vs
   the best LLM.
 
-**`09-metric-human-agreement`**
+**`06-metric-human-agreement`**
 * Segment-level: Kendall τ / point-biserial between each metric and human accept, and Spearman
   with severity.
 * System-level: rank agreement.
 
-**`10-prompt-robustness`**
+**`07-prompt-robustness`**
 * Kendall τ between system rankings under p1, p2 and p3.
 * The spread of each metric across prompts.
 
 ## Method notes
 
 * Re-use the v1 helpers where possible: the sacreBLEU `PairedTest` call pattern, and the LaBSE
-  revision and deterministic CPU settings from `notebooks/v1/…/02-alignment-metrics`.
+  revision and deterministic CPU settings from v1's `notebooks/04-evaluation/02-alignment-metrics.ipynb` (tag `v1.0`).
 * Every notebook reads frozen inputs only. Nothing calls a model except the score notebooks, and
   their outputs are frozen.
 

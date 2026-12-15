@@ -34,7 +34,7 @@ def load_batch_gold(root: Path) -> pd.DataFrame:
     Returns:
         DataFrame with ``sentence``, ``v1_label`` ("taglish") and boolean ``gold_taglish``.
     """
-    path = root / "data" / "raw" / "annotations" / "translation_validation.xlsx"
+    path = root / "data" / "raw" / "annotations" / "v1" / "translation_validation.xlsx"
     sheets = [_read_validation_sheet(path, a) for a in ANNOTATORS]
     flagged = np.logical_or.reduce([(s["not_taglish"] == True).to_numpy() for s in sheets])  # noqa: E712
     return pd.DataFrame({
@@ -66,7 +66,7 @@ def load_audit_gold(root: Path) -> pd.DataFrame:
         DataFrame with ``annot_id``, ``sentence``, ``v1_label`` (audit stratum), ``gold_label``
         (taglish / pure_en / pure_tl / unclear / None for ties) and boolean ``gold_taglish``.
     """
-    ann_dir = root / "data" / "raw" / "annotations"
+    ann_dir = root / "data" / "raw" / "annotations" / "v1"
     ann = pd.read_csv(ann_dir / "detection_audit.csv")
     key = pd.read_csv(ann_dir / "detection_audit_key.csv")
     df = ann.merge(key[["annot_id", "predicted_label"]], on="annot_id", how="inner")

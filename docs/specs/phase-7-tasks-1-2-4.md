@@ -25,9 +25,9 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 | `data/interim/task1/*.jsonl`, `task2/*.jsonl`, `task4/*.jsonl` | frozen predictions / outputs, hashed |
 | `outputs/results/task1_results.csv`, `task2_results.csv`, `task4_results.csv` | metrics |
 
-## Notebooks (`notebooks/03-analysis/` and `04-evaluation/`)
+## Notebooks (`notebooks/07-extra-tasks/`)
 
-**`03-analysis/03-task1-taglish-id`**
+**`01-task1-taglish-id`**
 * Sentence-level Taglish vs not Taglish on the Phase 2 gold.
 * Systems:
   * the frozen v3 rule detector (reference point), with v2 alongside it
@@ -36,7 +36,7 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
     (v3 already uses its NER for the `NE` label, so that part is covered by the v3 row)
   * the Phase 4 LLMs, prompted zero-shot with the Phase 1 definition
 
-**`03-analysis/04-task2-xlmr-finetune` (Colab T4)**
+**`02-task2-xlmr-finetune` (Colab T4)**
 * Model: `xlm-roberta-base`, revision pinned.
 * Fine-tuned on train (3,000), with early stopping on dev (500) macro F1.
 * Settings:
@@ -45,21 +45,21 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
   * the full config is written to the manifest
 * Report the mean ± sd over 3 seeds (42, 43, 44) and release the seed-42 model.
 
-**`03-analysis/05-task2-sentiment-llm`**
+**`03-task2-sentiment-llm`**
 * Zero-shot polarity from the Phase 4 LLMs, using the Phase 1 sentiment definition in the prompt.
 * Compared with:
   * XLM-R fine-tuned
   * the pinned cardiffnlp model (off the shelf)
   * the majority-class baseline
 
-**`03-analysis/06-task4-en-to-taglish`**
+**`04-task4-en-to-taglish`**
 * The gold English test sentences translated into Taglish by the LLMs and NLLB (`eng_Latn` →
   `tgl_Latn`).
 * Scored with chrF++ against the gold Taglish, the CMI of the outputs (does the output actually
   code-switch?) and GlotLID language shares.
 * Automatic metrics only.
 
-**`04-evaluation/11-tasks-1-2-4-results`**
+**`05-tasks-1-2-4-results`**
 * Macro F1 and per-class P / R / F1, confusion matrices, and bootstrap CIs.
 * Task 2 is reported against the human–human sentiment agreement (the ceiling).
 
@@ -69,7 +69,7 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 - [ ] XLM-R results are reported as the mean ± sd over 3 seeds, and the test set is evaluated
   exactly once per seed.
 - [ ] Task 2 reports macro F1 and per-class scores, never accuracy alone.
-- [ ] Phase 6's `06-task3-sentiment-preservation` is re-run with the fine-tuned XLM-R, and the
+- [ ] Phase 6's `03-task3-sentiment-preservation` is re-run with the fine-tuned XLM-R, and the
   change is noted.
 
 ## Risks & open questions

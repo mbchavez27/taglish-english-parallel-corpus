@@ -10,8 +10,8 @@ must be explicit before any real batch goes out.
 
 ## Inputs
 
-* `docs/annotation/codebook_detection_audit.md`: the existing Taglish rule and its gold examples.
-* `docs/annotation/translation_validation_guidelines.md`: the v1 translation rules, used as the
+* `docs/annotation/v1/codebook_detection_audit.md`: the existing Taglish rule and its gold examples.
+* `docs/annotation/v1/translation_validation_guidelines.md`: the v1 translation rules, used as the
   starting point.
 * `data/processed/candidate-pool.csv` (Phase 0), for sampling the practice items.
 
@@ -29,7 +29,7 @@ must be explicit before any real batch goes out.
 
 ## Notebooks & code
 
-* **`notebooks/02-corpus-construction/00-practice-round.ipynb`:**
+* **`notebooks/01-annotation-practice/01-practice-round.ipynb`:**
   * Draws 50 items (seed 42) from the pool, excluding everything judged in v1. Use the
     `tagenpc.gold.load_detection_gold` sentences for the exclusion.
   * Writes the practice workbook.

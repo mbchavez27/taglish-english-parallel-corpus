@@ -1,12 +1,12 @@
 """Rule-based three-tier Taglish detector: lexicon -> Tagalog affixes -> langid.
 
-* **v1** selected the 2,184 released pairs. Its lexicons and ``token_level_split`` were moved
-  verbatim from ``notebooks/01-preprocessing/01-preprocessing.ipynb``. Do not edit them: any change
-  alters ``data/processed/taglish-sentences.csv``, which ``make verify`` checks.
+* **v1** selected the 2,184 released pairs (tag ``v1.0``). Its lexicons were moved verbatim from
+  v1's preprocessing notebook. Do not edit them: ``tag_tokens_v1`` with default arguments must keep
+  reproducing v1's labels, which the ablations and v3 build on.
 * **v2** is v1 with five e-commerce loanwords moved from the Tagalog to the English lexicon. The
   detection-audit codebook counts them as English, and v1 counted them as Tagalog. This was the
-  largest source of v1 false positives ("Thank you seller"). v2 selects sentences for new
-  annotation batches.
+  largest source of v1 false positives ("Thank you seller"). It is kept as history and as an
+  ablation point; v3 (Phase 0) builds on it.
 """
 
 import re
@@ -74,30 +74,6 @@ _TL_AFFIXES = re.compile(
 
 # Deterministic detection; langid is restricted to the two languages of interest
 langid.set_languages(["tl", "en"])
-
-
-def token_level_split(sentence: str) -> tuple[float, float]:
-    """Return (tl_ratio, en_ratio) over the tokens the three-tier detector could label."""
-    tokens = [t for t in re.findall(r"\b[a-zA-Z]+\b", sentence) if len(t) >= 2]
-    tl_count, en_count = 0, 0
-    for token in tokens:
-        t_lower = token.lower()
-        if t_lower in TAGALOG_LEXICON:
-            tl_count += 1
-        elif t_lower in ENGLISH_LEXICON:
-            en_count += 1
-        elif len(token) >= 5 and _TL_AFFIXES.match(t_lower):
-            tl_count += 1
-        elif len(token) >= 4:
-            lang, conf = langid.classify(token)
-            if lang == "tl":
-                tl_count += 1
-            elif lang == "en" and conf > -2.0:
-                en_count += 1
-    total = tl_count + en_count
-    if total == 0:
-        return 0.0, 0.0
-    return tl_count / total, en_count / total
 
 
 def predicted_label(tl: float, en: float) -> str:

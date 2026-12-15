@@ -32,10 +32,10 @@ independent human evaluation.
 
 ## Notebooks & code
 
-* **`notebooks/02-corpus-construction/07-output-eval-batches.ipynb`:**
+* **`notebooks/05-human-eval/01-output-eval-batches.ipynb`:**
   * Builds the 4,500 items, shuffles them (seed 42), hides the system names, and plants controls.
   * Exports batches of 300 and asserts that no key leaks.
-* **`notebooks/02-corpus-construction/08-output-eval-merge.ipynb`:** imports and adjudicates the
+* **`notebooks/05-human-eval/02-output-eval-merge.ipynb`:** imports and adjudicates the
   judgements.
 
 ## Method

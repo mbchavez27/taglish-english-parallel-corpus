@@ -1,50 +1,39 @@
-# TagEnPC reproduction pipeline.
+# TagEnPC v2 pipeline. v1 (the 2,184-pair corpus) is at tag v1.0: `git checkout v1.0 && make reproduce`.
 #
 #   make setup       install the locked environment
-#   make reproduce   rebuild every derived file from data/raw + data/interim, then verify checksums
+#   make reproduce   run every built stage's deterministic notebooks in order, then verify checksums
 #   make verify      only check checksums
+#   make checksums   re-record checksums after an intentional data change
 #
-# API notebooks (Gemma, Llama, Google) are NOT part of `reproduce`; their outputs are frozen in
-# data/interim/. See `make api`.
+# Each stage lists its deterministic notebooks below as they are built. GPU, LLM and annotation-export
+# notebooks are not listed: their outputs are frozen in data/interim/ and hashed instead.
 
 RUN_NB = uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1
+NB = notebooks
 
-PRE    = notebooks/01-preprocessing
-CORPUS = notebooks/02-corpus-construction
-BASE   = notebooks/03-baselines
-EVAL   = notebooks/04-evaluation
+STAGE_00 =   # $(NB)/00-candidate-pool/01-candidate-pool.ipynb
+STAGE_01 =
+STAGE_02 =
+STAGE_03 =
+STAGE_04 =
+STAGE_05 =
+STAGE_06 =
+STAGE_07 =
 
-.PHONY: setup reproduce corpus evaluate verify checksums api
+STAGES = $(STAGE_00) $(STAGE_01) $(STAGE_02) $(STAGE_03) $(STAGE_04) $(STAGE_05) $(STAGE_06) $(STAGE_07)
+
+.PHONY: setup reproduce run verify checksums
 
 setup:
 	uv sync --frozen
 
-reproduce: corpus evaluate verify
+reproduce: run verify
 
-# Raw reviews -> detected sentences -> annotation batches -> adjudicated corpus
-corpus:
-	$(RUN_NB) $(PRE)/01-preprocessing.ipynb
-	$(RUN_NB) $(CORPUS)/02-annotation-batch.ipynb
-	$(RUN_NB) $(CORPUS)/03-annotation-adjudication.ipynb
-
-# Detector reliability, reference-free alignment (downloads ~2.3 GB of models once), MT benchmark,
-# detector ablation and v1 vs v2
-evaluate:
-	$(RUN_NB) $(EVAL)/01-detection-reliability.ipynb
-	$(RUN_NB) $(EVAL)/02-alignment-metrics.ipynb
-	$(RUN_NB) $(EVAL)/03-benchmark.ipynb
-	$(RUN_NB) $(EVAL)/04-detector-ablation.ipynb
+run:
+	@for nb in $(STAGES); do echo "== $$nb"; $(RUN_NB) $$nb || exit 1; done
 
 verify:
 	uv run python scripts/verify.py
 
-# Re-record checksums after an intentional change to raw, frozen or derived data
 checksums:
 	uv run python scripts/verify.py --update
-
-api:
-	@echo "API steps are opt-in. They cost money and are not deterministic. Copy .env.example to .env, then run:"
-	@echo "  $(CORPUS)/01-gemma-translation.ipynb  -> data/interim/gemma_checkpoint.csv"
-	@echo "  $(BASE)/01-google-translate-baseline.ipynb     -> data/interim/google_translated.csv"
-	@echo "  $(BASE)/02-llama70b-baseline.ipynb             -> data/interim/llama70b_translated.csv"
-	@echo "Then run 'make reproduce'; 'make verify' will flag the changed frozen files."

@@ -1,23 +1,49 @@
 # TagEnPC: a Taglish–English Parallel Corpus
 
-A machine-proposed, human-validated parallel corpus of **2,184 Taglish (Tagalog–English code-switched)
-sentences and their English translations**, drawn from Shopee product reviews. The repository also
-holds the full pipeline that builds the corpus and a benchmark that uses it as a Taglish→English MT
-test set.
+TagEnPC v2 is being built in this repository. It is a **sentiment-labelled, human-verified
+Taglish–English parallel corpus** of Shopee product reviews, with a four-task benchmark. The
+plan, one spec per phase, is in [`docs/specs/`](docs/specs/README.md). Open work and corrections
+are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
-| | |
-|---|---|
-| Corpus file | [`corpus/tagenpc.csv`](corpus/tagenpc.csv) |
-| Datasheet | [`docs/DATASHEET.md`](docs/DATASHEET.md) |
-| Provenance | [`docs/PROVENANCE.md`](docs/PROVENANCE.md) |
-| Roadmap | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
+> **Looking for v1?** The released 2,184-pair corpus, its notebooks, data, results, datasheet and
+> provenance are at tag [`v1.0`](../../tree/v1.0). To rebuild it:
+> `git checkout v1.0 && make setup && make reproduce`.
 
-```csv
-id,taglish,english,mt_proposal,validation,accept_votes,tl_ratio,en_ratio
+## Stages
+
+Each stage is one notebook folder, numbered like its phase. Each folder's `README.md` describes
+the stage's purpose, inputs, outputs and notebooks.
+
+| Stage | Phase spec | What it does | Status |
+|---|---|---|---|
+| [`00-candidate-pool`](notebooks/00-candidate-pool) | [0](docs/specs/phase-0-candidate-pool.md) | clean → token language ID (detector v3) → k = 1 inclusion → CMI and mix bins | spec |
+| [`01-annotation-practice`](notebooks/01-annotation-practice) | [1](docs/specs/phase-1-guidelines.md) | annotation guidelines and a 50-item practice round | spec |
+| [`02-detector-validation`](notebooks/02-detector-validation) | [2](docs/specs/phase-2-detector-validation.md) | detector precision and recall on a random human-judged sample | spec |
+| [`03-parallel-set`](notebooks/03-parallel-set) | [3](docs/specs/phase-3-parallel-sentiment-set.md) | 5,000 verified translations with sentiment, then train/dev/test | spec |
+| [`04-translation`](notebooks/04-translation) | [4](docs/specs/phase-4-task3-translation.md) | Task 3: Taglish→English with open MT systems and LLMs | spec |
+| [`05-human-eval`](notebooks/05-human-eval) | [5](docs/specs/phase-5-human-output-eval.md) | human adequacy and sentiment judgements of MT outputs | spec |
+| [`06-evaluation`](notebooks/06-evaluation) | [6](docs/specs/phase-6-evaluation.md) | the paper's tables: agreement, metrics, breakdowns, significance | spec |
+| [`07-extra-tasks`](notebooks/07-extra-tasks) | [7](docs/specs/phase-7-tasks-1-2-4.md) | Tasks 1, 2, 4 (optional) | spec |
+| none | [8](docs/specs/phase-8-release-and-writing.md) | release and writing | spec |
+
+## Layout
+
 ```
-
-`english` is the validated translation. `mt_proposal` is the Gemma 4 31B proposal the annotators saw,
-and `validation` says whether they accepted or corrected it.
+corpus/                 v2 release (from stage 03)
+data/
+  raw/                  immutable inputs: shopee_reviews.xlsx, human annotations (v1 gold in annotations/v1/)
+  external/             reference data from outside the pipeline (v1-reference/)
+  interim/              frozen model outputs
+  processed/            deterministic intermediates
+notebooks/NN-stage/     one folder per stage (see the table above)
+src/tagenpc/            shared code: paths, preprocessing, detector (v1/v2), gold loaders, estimators
+outputs/results/        tables (CSV)
+outputs/figures/        figures
+docs/specs/             per-phase specs (the plan)
+docs/annotation/v1/     v1 guidelines and codebook, the starting point for Phase 1
+scripts/verify.py       checksum check / update
+web/                    interactive pipeline explainer (React/Vite; separate from the pipeline)
+```
 
 ## Reproduce
 
@@ -25,62 +51,19 @@ Requires [uv](https://docs.astral.sh/uv/) and GNU Make. Python 3.11 is pinned an
 
 ```bash
 make setup       # uv sync --frozen
-make reproduce   # rebuild everything from data/raw + data/interim, then verify checksums
+make reproduce   # run every built stage's deterministic notebooks in order, then verify checksums
+make verify      # only check data/ and corpus/ against checksums.sha256
 ```
 
-`make reproduce` makes no paid API calls. It regenerates the processed data, the corpus and every
-table and figure, then `make verify` checks the data files against
-[`checksums.sha256`](checksums.sha256). The alignment step downloads about 2.3 GB of pinned Hugging
-Face models once, and takes a few minutes on a laptop CPU.
-
-| Step | Deterministic? | Checked by |
-|---|---|---|
-| Preprocessing, batch selection, adjudication | yes | SHA-256 |
-| Detector ablation (seeded bootstrap) | yes | SHA-256 |
-| Detection reliability (seeded bootstrap) | yes | SHA-256 |
-| LaBSE / XLM-R alignment, benchmark | yes on one machine; last-digit float drift across CPUs | outputs committed for diffing |
-| Gemma / Llama / Google translation | **no** (remote APIs) | frozen in `data/interim/`, SHA-256 |
-
-The API notebooks are opt-in (`make api` lists them). Copy `.env.example` to `.env` to run them.
-
-## Layout
-
-```
-corpus/                     released corpus (tagenpc.csv)
-data/
-  raw/                      immutable inputs: reviews + human annotations
-  interim/                  frozen outputs of the API steps
-  processed/                deterministic intermediates
-notebooks/
-  01-preprocessing/          clean → split → sentence pool; rule-based Taglish detector (v1 frozen, v2 = loanword fix)
-  02-corpus-construction/    01 [API] Gemma proposals · 02 annotation batches (1 frozen, 2 random from v2) · 03 adjudication → corpus
-  03-baselines/              01 [API] Google Translate · 02 [API] Llama 3.3 70B
-  04-evaluation/             01 detector reliability · 02 reference-free alignment · 03 MT benchmark · 04 detector ablation
-src/tagenpc/                shared code: detector (v1, v2), human gold loaders, stratified estimators
-outputs/
-  results/                  tables (CSV) used in the paper
-  figures/                  figures used in the paper
-docs/                       datasheet, provenance, roadmap, annotation guidelines and codebooks
-scripts/verify.py           checksum manifest check / update
-web/                        interactive pipeline explainer (React/Vite; separate from the pipeline)
-```
-
-## Headline numbers
-
-| | |
-|---|---|
-| Raw reviews → sentence pool | 71,978 → 62,366 unique sentences (5–25 words) |
-| Detected Taglish | 49,139 (78.8%) |
-| Detector precision / recall / F1 (taglish), v1 | 0.874 / 0.971 / 0.920 |
-| Detector precision / recall / F1 (taglish), v2 | 0.920 / 0.976 / 0.947 (used for batch 2) |
-| Annotated → released | 2,500 → 2,184 (314 not Taglish, 2 unannotated) |
-| Proposals accepted / corrected | 2,176 / 8 |
+* Every random step uses `SEED = 42`, and every generator uses greedy decoding.
+* GPU and LLM outputs are frozen in `data/interim/` and hashed, so `make reproduce` never calls a
+  model or an API.
 
 ## Citation
 
-TODO: add once published.
+TODO: add once published. v1: see tag `v1.0`.
 
 ## Licence
 
-Code: MIT ([`LICENSE`](LICENSE)). Corpus text is derived from public Shopee reviews; the data licence
-and redistribution terms are still to be decided (see the datasheet).
+Code: MIT ([`LICENSE`](LICENSE)). The corpus text is derived from public Shopee reviews. The data
+licence and redistribution terms are still to be decided (Phase 8).

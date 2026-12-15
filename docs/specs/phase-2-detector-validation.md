@@ -27,14 +27,14 @@ loanword fix was found on v1's gold, so the paper needs this independent check. 
 
 ## Notebooks & code
 
-* **`notebooks/02-corpus-construction/01-detector-validation-sample.ipynb`:** draws the sample,
+* **`notebooks/02-detector-validation/01-sample.ipynb`:** draws the sample,
   adds the controls and overlap, writes the key and the blind sheets, and asserts the key never
   leaks.
-* **`notebooks/04-evaluation/02-detector-validation.ipynb`:** adjudication, metrics, errors,
+* **`notebooks/02-detector-validation/02-evaluate.ipynb`:** adjudication, metrics, errors,
   ablation and baselines.
 * **Reused code:**
   * `tagenpc.evaluation.stratified_prf` and `paired_difference`
-  * the variant logic from `04-evaluation/04-detector-ablation.ipynb`
+  * the variant logic from v1's `notebooks/04-evaluation/04-detector-ablation.ipynb` (tag `v1.0`)
   * `tagenpc.detector.tag_tokens_v1`, `tag_tokens_v3`, `detect_v3`
 
 ## Method
@@ -88,7 +88,7 @@ pool sizes below are v2's, for planning. The sampling notebook recomputes them f
 * spelling variant
 * other
 
-**Ablation.** Re-run the `04-detector-ablation` variants on the new gold, so the gaps are tested
+**Ablation.** Re-run v1's detector-ablation variants on the new gold, so the gaps are tested
 on data that did not suggest the fixes:
 * v1 vs v2 vs v3
 * v3 at k = 1, 2 and 3 and under the ≥ 20%-each ratio rule: the threshold sensitivity, with precision and recall this time

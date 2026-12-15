@@ -1,7 +1,7 @@
 [project]
 name = "tagenpc"
 version = "0.1.0"
-description = "TagEnPC: a machine-proposed, human-validated Taglish-English parallel corpus of Shopee product reviews, with a reproducible construction and benchmark pipeline"
+description = "TagEnPC: a sentiment-labelled, human-verified Taglish-English parallel corpus of Shopee product reviews, with a reproducible construction pipeline and benchmark"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -23,14 +23,10 @@ classifiers = [
     "Topic :: Text Processing :: Linguistic",
 ]
 dependencies = [
-    "deep-translator>=1.11.4",
-    "google-genai>=3.9.0",
-    "langdetect>=1.0.9",
     "langid>=1.1.6",
     "matplotlib>=3.10.0",
     "nltk>=3.10.4",
     "numpy>=2.3.0",
-    "openai>=2.38.0",
     "openpyxl>=3.1.5",
     "pandas>=3.0.3",
     "protobuf>=7.37.0",

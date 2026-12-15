@@ -10,7 +10,7 @@ submission.
 ## Inputs
 
 * Every frozen and processed artifact from Phases 0–7
-* `docs/DATASHEET.md`, `docs/annotation/*`
+* v1's `docs/DATASHEET.md` and `docs/PROVENANCE.md` (tag `v1.0`), as the starting point; `docs/annotation/*`
 * Issue #1 (provenance, permission, licence, PII)
 
 ## Outputs
@@ -36,7 +36,8 @@ submission.
   is compatible with the provider's terms.
 
 **2. Dataset card and datasheet**
-* Complete every `TODO(authors)` in `DATASHEET.md`.
+* Write the v2 `docs/DATASHEET.md` and `docs/PROVENANCE.md`, starting from v1's, and complete every
+  `TODO(authors)`.
 * Generate the HF dataset card from it.
 * Include the guidelines, agreement figures, the controls' catch rates and the known limitations:
   * Qwen-seeded references

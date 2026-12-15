@@ -41,21 +41,21 @@ main contribution, and it is the data for Tasks 2–4.
 * `translation_source` (accepted or corrected), `cmi`
 * `split`
 
-## Notebooks & code (`notebooks/02-corpus-construction/`)
+## Notebooks & code (`notebooks/03-parallel-set/`)
 
-* **`02-silver-sentiment.ipynb` (3050):**
+* **`01-silver-sentiment.ipynb` (3050):**
   * Run the pinned XLM-R over the pool with batched inference.
   * Write `silver_class_counts.csv`.
   * **Review gate:** stop and report the counts before running the sampling notebook.
-* **`03-parallel-set-sample.ipynb`:** stratified sampling, described under Method.
-* **`04-qwen-prefill.ipynb` (Colab T4):**
+* **`02-parallel-set-sample.ipynb`:** stratified sampling, described under Method.
+* **`03-qwen-prefill.ipynb` (Colab T4):**
   * Qwen drafts with greedy decoding.
   * `tagenpc.checkpointing.JsonlCheckpoint` saves every 50 items and syncs to Drive.
   * `tagenpc.manifest.record_run`.
-* **`05-annotation-export.ipynb`:**
+* **`04-annotation-export.ipynb`:**
   * Plants the controls and builds the batches of 250.
   * Asserts that no key column leaks.
-* **`06-merge-annotations-splits.ipynb`:** import, adjudication, splits, release files.
+* **`05-merge-annotations-splits.ipynb`:** import, adjudication, splits, release files.
 
 ## Method
 

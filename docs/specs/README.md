@@ -8,7 +8,7 @@ phase gets its own branch and PR.
 
 | Phase | Spec | Part | Depends on | Status |
 |---|---|---|---|---|
-| 0 | [Repo evolution](phase-0-repo-evolution.md) | setup | none | draft |
+| 0 | [Candidate pool](phase-0-candidate-pool.md) | setup | none | draft |
 | 1 | [Guidelines and practice round](phase-1-guidelines.md) | A | 0 | draft |
 | 2 | [Detector validation](phase-2-detector-validation.md) | A | 0, 1 | draft |
 | 3 | [Parallel + sentiment set](phase-3-parallel-sentiment-set.md) | A | 0, 1, 2 (pool exclusions) | draft |
@@ -26,6 +26,36 @@ phase gets its own branch and PR.
 
 **Part A** is the paper's core: a validated detector, a human-labelled parallel set with sentiment,
 and Taglish→English MT with human evaluation. **Part B** adds Tasks 1, 2 and 4 if time allows.
+
+## Repository layout
+
+Decided 2026-12-16. `main` holds only v2. v1 (the 2,184-pair corpus, its notebooks, data,
+results, datasheet and provenance) is at tag `v1.0`, and `git checkout v1.0 && make reproduce`
+rebuilds it.
+
+Each phase has one notebook folder, numbered like the phase. Each folder's `README.md` describes the
+stage and lists its notebooks.
+
+| Phase | Notebook folder |
+|---|---|
+| 0 | `notebooks/00-candidate-pool/` |
+| 1 | `notebooks/01-annotation-practice/` |
+| 2 | `notebooks/02-detector-validation/` |
+| 3 | `notebooks/03-parallel-set/` |
+| 4 | `notebooks/04-translation/` |
+| 5 | `notebooks/05-human-eval/` |
+| 6 | `notebooks/06-evaluation/` |
+| 7 | `notebooks/07-extra-tasks/` |
+| 8 | none (writing and release) |
+
+`data/` is organized by lifecycle, because files flow between stages:
+* `raw/`: immutable inputs and human annotations. v1's gold is in `raw/annotations/v1/`.
+* `external/`: reference data from outside the pipeline, e.g. `v1-reference/`.
+* `interim/`: frozen model and API outputs.
+* `processed/`: deterministic intermediates.
+
+`outputs/results/` and `outputs/figures/` are flat, with descriptive file names. Shared code is
+in `src/tagenpc/`, and notebooks import their paths from `tagenpc.paths`.
 
 ## Corpus construction pipeline
 
@@ -122,7 +152,7 @@ The raw data has no product-category column, so the sample can't be stratified b
 * **Repo.** v2 is built in this repository. v1 (the 2,184-pair corpus) is tagged `v1.0` and stays
   reproducible.
 * **Unit.** One item is one sentence of 5–25 words, taken from `data/processed/candidate-pool.csv`
-  (the v2 pool built in Phase 0; `sentence-pool.csv` stays as v1 left it).
+  (the v2 pool built in Phase 0; v1's `sentence-pool.csv` is at tag `v1.0`).
   Every item has a stable `sentence_id` and the `review_id` of the review it came from, and every
   file joins on `sentence_id`.
 * **Taglish detector.** Detector v3 (`src/tagenpc/detector.py::detect_v3`) is built in Phase 0
