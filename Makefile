@@ -1,4 +1,4 @@
-# TagEnPC v2 pipeline. v1 (the 2,184-pair corpus) is at tag v1.0: `git checkout v1.0 && make reproduce`.
+# TagEnPC v2 pipeline. v1 (the 2,184-pair corpus) is at tag ailric-2026: `git checkout ailric-2026 && make reproduce`.
 #
 #   make setup       install the locked environment
 #   make reproduce   run every built stage's deterministic notebooks in order, then verify checksums

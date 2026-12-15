@@ -7,8 +7,8 @@ Taglish–English parallel corpus** of Shopee product reviews, with a four-task 
 * [`ROADMAP.md`](ROADMAP.md): open work and corrections.
 
 > **Looking for v1?** The released 2,184-pair corpus, its notebooks, data, results, datasheet and
-> provenance are at tag [`v1.0`](../../tree/v1.0). To rebuild it:
-> `git checkout v1.0 && make setup && make reproduce`.
+> provenance are at tag [`ailric-2026`](../../tree/ailric-2026). To rebuild it:
+> `git checkout ailric-2026 && make setup && make reproduce`.
 
 ## Stages
 
@@ -65,7 +65,7 @@ make verify      # only check data/ and corpus/ against checksums.sha256
 
 ## Citation
 
-TODO: add once published. v1: see tag `v1.0`.
+TODO: add once published. v1: see tag `ailric-2026`.
 
 ## Licence
 

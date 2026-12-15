@@ -1,6 +1,6 @@
 """Rule-based three-tier Taglish detector: lexicon -> Tagalog affixes -> langid.
 
-* **v1** selected the 2,184 released pairs (tag ``v1.0``). Its lexicons were moved verbatim from
+* **v1** selected the 2,184 released pairs (tag ``ailric-2026``). Its lexicons were moved verbatim from
   v1's preprocessing notebook. Do not edit them: ``tag_tokens_v1`` with default arguments must keep
   reproducing v1's labels, which the ablations and v3 build on.
 * **v2** is v1 with five e-commerce loanwords moved from the Tagalog to the English lexicon. The

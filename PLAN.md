@@ -30,7 +30,7 @@ and Taglish→English MT with human evaluation. **Part B** adds Tasks 1, 2 and 4
 ## Repository layout
 
 Decided 2026-12-16. `main` holds only v2. v1 (the 2,184-pair corpus, its notebooks, data,
-results, datasheet and provenance) is at tag `v1.0`, and `git checkout v1.0 && make reproduce`
+results, datasheet and provenance) is at tag `ailric-2026`, and `git checkout ailric-2026 && make reproduce`
 rebuilds it.
 
 The repository root reads as the pipeline. There are four numbered stages plus release, and each
@@ -162,10 +162,10 @@ The raw data has no product-category column, so the sample can't be stratified b
     takes from it.
 
   This is part of every phase's acceptance: a phase isn't **built** until its notebooks meet it.
-* **Repo.** v2 is built in this repository. v1 (the 2,184-pair corpus) is tagged `v1.0` and stays
+* **Repo.** v2 is built in this repository. v1 (the 2,184-pair corpus) is tagged `ailric-2026` and stays
   reproducible.
 * **Unit.** One item is one sentence of 5–25 words, taken from `data/processed/candidate-pool.csv`
-  (the v2 pool built in Phase 0; v1's `sentence-pool.csv` is at tag `v1.0`).
+  (the v2 pool built in Phase 0; v1's `sentence-pool.csv` is at tag `ailric-2026`).
   Every item has a stable `sentence_id` and the `review_id` of the review it came from, and every
   file joins on `sentence_id`.
 * **Taglish detector.** Detector v3 (`tagenpc/detector.py::detect_v3`) is built in Phase 0

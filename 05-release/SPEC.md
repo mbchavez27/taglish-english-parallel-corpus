@@ -10,7 +10,7 @@ submission.
 ## Inputs
 
 * Every frozen and processed artifact from Phases 0–7
-* v1's `docs/DATASHEET.md` and `docs/PROVENANCE.md` (tag `v1.0`), as the starting point; `02-corpus-construction/01-annotation-guidelines/*`
+* v1's `docs/DATASHEET.md` and `docs/PROVENANCE.md` (tag `ailric-2026`), as the starting point; `02-corpus-construction/01-annotation-guidelines/*`
 * Issue #1 (provenance, permission, licence, PII)
 
 ## Outputs

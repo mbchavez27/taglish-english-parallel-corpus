@@ -34,7 +34,7 @@ loanword fix was found on v1's gold, so the paper needs this independent check. 
   ablation and baselines.
 * **Reused code:**
   * `tagenpc.evaluation.stratified_prf` and `paired_difference`
-  * the variant logic from v1's `notebooks/04-evaluation/04-detector-ablation.ipynb` (tag `v1.0`)
+  * the variant logic from v1's `notebooks/04-evaluation/04-detector-ablation.ipynb` (tag `ailric-2026`)
   * `tagenpc.detector.tag_tokens_v1`, `tag_tokens_v3`, `detect_v3`
 
 ## Method

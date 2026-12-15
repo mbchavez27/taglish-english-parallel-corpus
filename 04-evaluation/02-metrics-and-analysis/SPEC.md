@@ -86,7 +86,7 @@ Phase 7's combined results notebook lives in `03-benchmark/02-extra-tasks/`.
 ## Method notes
 
 * Re-use the v1 helpers where possible: the sacreBLEU `PairedTest` call pattern, and the LaBSE
-  revision and deterministic CPU settings from v1's `notebooks/04-evaluation/02-alignment-metrics.ipynb` (tag `v1.0`).
+  revision and deterministic CPU settings from v1's `notebooks/04-evaluation/02-alignment-metrics.ipynb` (tag `ailric-2026`).
 * Every notebook reads frozen inputs only. Nothing calls a model except the score notebooks, and
   their outputs are frozen.
 

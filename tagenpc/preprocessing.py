@@ -1,6 +1,6 @@
 """Review cleaning and sentence segmentation shared by every pipeline stage.
 
-Moved verbatim from v1's ``notebooks/01-preprocessing/01-preprocessing.ipynb`` (tag ``v1.0``).
+Moved verbatim from v1's ``notebooks/01-preprocessing/01-preprocessing.ipynb`` (tag ``ailric-2026``).
 Applied to ``data/raw/shopee_reviews.xlsx``, ``clean_reviews`` -> ``split_sentences`` ->
 ``filter_sentences`` reproduces v1's 62,366-sentence pool exactly, in the same order.
 """

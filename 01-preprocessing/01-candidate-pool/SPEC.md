@@ -14,7 +14,7 @@ Also add the shared code every later phase needs (stable IDs, a code-mixing inde
 generation and a run manifest) and the v2 dependencies.
 
 **Already done by the repository reorganization (2026-12-16):**
-- v1 is frozen at tag `v1.0` and removed from `main`.
+- v1 is frozen at tag `ailric-2026` and removed from `main`.
 - The batch-2 code is gone.
 - The API-only dependencies are removed.
 - The stage folders exist.
@@ -118,7 +118,7 @@ None.
 
 ## Acceptance criteria
 
-- [x] Tag `v1.0` exists and points to the last v1 commit (`1f6e5a9`).
+- [x] Tag `ailric-2026` exists and points to the last v1 commit (`1f6e5a9`).
 - [ ] `make reproduce` runs the candidate-pool notebook and passes `make verify`.
 - [ ] Two runs give the same hash for `candidate-pool.csv`.
 - [ ] `sentence_id` and `review_id` are unique where they must be.
