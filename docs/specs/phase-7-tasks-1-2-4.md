@@ -32,7 +32,8 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 * Systems:
   * the frozen v3 rule detector (reference point), with v2 alongside it
   * GlotLID and fastText `lid.176` (token-level, then the sentence rule)
-  * calamanCy (token language via its pipeline)
+  * calamanCy as a stand-alone system, only if its pipeline exposes token-level language ID
+    (v3 already uses its NER for the `NE` label, so that part is covered by the v3 row)
   * the Phase 4 LLMs, prompted zero-shot with the Phase 1 definition
 
 **`03-analysis/04-task2-xlmr-finetune` (Colab T4)**
@@ -58,7 +59,7 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
   code-switch?) and GlotLID language shares.
 * Automatic metrics only.
 
-**`04-evaluation/09-tasks-1-2-4-results`**
+**`04-evaluation/11-tasks-1-2-4-results`**
 * Macro F1 and per-class P / R / F1, confusion matrices, and bootstrap CIs.
 * Task 2 is reported against the human–human sentiment agreement (the ceiling).
 
@@ -68,13 +69,14 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 - [ ] XLM-R results are reported as the mean ± sd over 3 seeds, and the test set is evaluated
   exactly once per seed.
 - [ ] Task 2 reports macro F1 and per-class scores, never accuracy alone.
-- [ ] Phase 6's `04-task3-sentiment-preservation` is re-run with the fine-tuned XLM-R, and the
+- [ ] Phase 6's `06-task3-sentiment-preservation` is re-run with the fine-tuned XLM-R, and the
   change is noted.
 
 ## Risks & open questions
 
-* **calamanCy language tags.** calamanCy is a Tagalog spaCy pipeline. It may not expose
-  token-level language ID directly. If it does not, use its tokenizer + `is_oov` as a feature
-  baseline, or drop it from Task 1. Decided at build time.
+* **calamanCy language tags.** calamanCy is a Tagalog spaCy pipeline. Phase 0 already depends on
+  it for NER (v3's `NE` label), and that is settled. What stays open is only whether it also
+  exposes token-level language ID. If it does not, it is not a separate Task 1 system, and the
+  paper says calamanCy is used inside v3 instead. Checked when Phase 0 adds the dependency.
 * **Task 4 has no human evaluation.** Its claims stay limited to what the automatic metrics and
   CMI show.

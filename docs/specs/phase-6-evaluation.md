@@ -28,24 +28,25 @@ Turn the frozen annotations and system outputs into the paper's tables and figur
 
 ## Notebooks (`notebooks/04-evaluation/`, one task each)
 
-**`01-annotation-agreement`**
+Numbering is shared with the v1 notebooks that stay in this folder (Phase 0):
+`01-detection-reliability` (v1 reference) and `04-detector-ablation` keep their numbers, and
+`02-detector-validation` belongs to Phase 2. Phase 6 takes 03 and 05–10; Phase 7 takes 11.
+
+**`03-annotation-agreement`**
 * Per phase (2, 3, 5):
   * Cohen's κ pairwise, linear-weighted κ for ordinal labels, Krippendorff's α
   * raw agreement, and PABAK where prevalence is extreme
   * the control catch rate per annotator
 * → `agreement_summary.csv`
 
-**`02-detector-validation`**
-* Owned by Phase 2. It is listed here so the numbering stays complete.
-
-**`03-task3-semantic-metrics`**
+**`05-task3-semantic-metrics`**
 * **Reference-based:** chrF++ and BLEU (sacreBLEU, signatures recorded), COMET `Unbabel/wmt22-comet-da`.
 * **Reference-free:** CometKiwi `Unbabel/wmt22-cometkiwi-da`, LaBSE cosine (pinned revision from v1).
 * **Both:** xCOMET.
 * **Untranslated rate:** the share of output tokens that GlotLID tags as Tagalog.
 * One row per (system, prompt). Seed 42 for any sampling.
 
-**`04-task3-sentiment-preservation`**
+**`06-task3-sentiment-preservation`**
 * Source gold `sentiment_5` vs the output's sentiment:
   * human labels (Phase 5) for the three human-evaluated systems
   * the pinned cardiffnlp XLM-R for all systems (replaced by the fine-tuned model in Phase 7)
@@ -58,15 +59,15 @@ Turn the frozen annotations and system outputs into the paper's tables and figur
   which is the ceiling. It is *not* compared with v1's κ = 0.573, which measured translation
   acceptance.
 
-**`05-task3-breakdowns`**
+**`07-task3-breakdowns`**
 * Every main metric is broken down by:
-  * CMI tercile (`tagenpc.cmi`)
+  * `mix_bin` (low/mid/high CMI, from `candidate-pool.csv`; cut points fixed in Phase 0)
   * sentiment carrier (FIL / ENG / BOTH)
   * the mixed flag
 * It also covers presence of intensifiers, particles and negation, using word lists in
   `data/external/wordlists/`. Each list is documented with its source.
 
-**`06-statistical-significance`**
+**`08-statistical-significance`**
 * Paired bootstrap (sacreBLEU `PairedTest`, 1,000 resamples) for BLEU and chrF++.
 * Paired bootstrap of the mean for COMET-family scores and LaBSE.
 * McNemar for accept/reject and polarity preservation.
@@ -74,12 +75,12 @@ Turn the frozen annotations and system outputs into the paper's tables and figur
 * The comparisons are planned in advance: each SEA-LION model vs its base, and the best seq2seq vs
   the best LLM.
 
-**`07-metric-human-agreement`**
+**`09-metric-human-agreement`**
 * Segment-level: Kendall τ / point-biserial between each metric and human accept, and Spearman
   with severity.
 * System-level: rank agreement.
 
-**`08-prompt-robustness`**
+**`10-prompt-robustness`**
 * Kendall τ between system rankings under p1, p2 and p3.
 * The spread of each metric across prompts.
 
