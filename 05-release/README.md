@@ -2,8 +2,9 @@
 
 **Spec:** [`SPEC.md`](SPEC.md) · **Status:** not built
 
-Packages and publishes v2, and writes the paper. This covers the Hugging Face dataset and its card,
-the v2 `DATASHEET.md` and `PROVENANCE.md` (both written here, starting from v1's at tag `ailric-2026`),
+Packages and publishes the corpus, and writes the paper. This covers the Hugging Face dataset and
+its card, `DATASHEET.md` and `PROVENANCE.md` (both written here, starting from the AILRIC 2026
+versions at tag `ailric-2026`),
 the licence and permission questions, and the paper itself. There are no notebooks. Every number
 in the paper traces to a table in some sub-stage's `results/`.
 

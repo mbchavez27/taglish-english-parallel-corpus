@@ -1,6 +1,6 @@
 # 01-preprocessing · Preprocessing
 
-Turns the provided Shopee reviews into the v2 candidate pool. Every sentence gets cleaned, language-labelled token by token, checked against the Taglish inclusion rule and described by how much it mixes. There is no collection stage, because the reviews were a provided dataset.
+Turns the provided Shopee reviews into the candidate pool. Every sentence gets cleaned, language-labelled token by token, checked against the Taglish inclusion rule and described by how much it mixes. There is no collection stage, because the reviews were a provided dataset.
 
 **In:** `data/raw/shopee_reviews.xlsx`  
 **Out:** `data/processed/candidate-pool.csv` → `02-corpus-construction`

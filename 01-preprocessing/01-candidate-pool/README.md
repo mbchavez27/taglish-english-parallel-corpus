@@ -4,12 +4,12 @@
 
 ## Purpose
 
-Turns the raw Shopee reviews into the v2 candidate pool: every review is cleaned and split into 5–25-word sentences, near-duplicates are removed, each token gets a language label from detector v3 (`TL`, `EN`, `MIX`, `NE`, `OTH`, `UNIV`), the k = 1 inclusion rule marks Taglish sentences, and each sentence's code-mixing is described (CMI, switch points, `mix_bin`, `dominant_lang`). This is steps 1–4 of the corpus construction pipeline.
+Turns the raw Shopee reviews into the candidate pool: every review is cleaned and split into 5–25-word sentences, near-duplicates are removed, each token gets a language label from detector v3 (`TL`, `EN`, `MIX`, `NE`, `OTH`, `UNIV`), the k = 1 inclusion rule marks Taglish sentences, and each sentence's code-mixing is described (CMI, switch points, `mix_bin`, `dominant_lang`). This is steps 1–4 of the corpus construction pipeline.
 
 ## Inputs
 
 * `data/raw/shopee_reviews.xlsx`
-* `data/external/v1-reference/stratum_sizes.csv` (weights for the indicative precision on v1's gold)
+* `data/external/v1-reference/stratum_sizes.csv` (weights for the indicative precision on the AILRIC 2026 gold)
 * `data/raw/annotations/v1/` (v1 gold, through `tagenpc.gold`)
 
 ## Outputs
