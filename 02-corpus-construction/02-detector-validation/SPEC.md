@@ -20,7 +20,7 @@ the pool, so the paper needs this independent check. The same gold is also the t
 | Path | Content | Hashed |
 |---|---|---|
 | `data/raw/annotations/keys/detector_validation_key.csv` | `sentence_id`, `detector_label`, `stratum`, `is_control`, `control_answer`, `overlap` | yes |
-| `02-corpus-construction/02-detector-validation/batches/A{1,2}.xlsx` (A3 if a third annotator joins) | blind sheets: `item_id`, `sentence`, `label` (one of the Phase 1 labels: `taglish`, `pure_en`, `pure_tl`, `other_lang`, `unclear`), `notes` | no (xlsx embeds timestamps) |
+| `02-corpus-construction/02-detector-validation/batches/A{1,2}.xlsx` (A3 if a third annotator joins) | an Instructions sheet, a `Guide - Taglish` sheet (`tagenpc.workbook.add_guide_sheet`), and blind sheets: `item_id`, `sentence`, `label` (one of the Phase 1 labels: `taglish`, `pure_en`, `pure_tl`, `other_lang`, `unclear`), `notes` | no (xlsx embeds timestamps) |
 | `data/raw/annotations/detector_validation/A*.xlsx` | filled sheets (raw) | yes |
 | `data/processed/detector_gold.csv` | adjudicated gold per item | yes |
 | `02-corpus-construction/02-detector-validation/results/detector_validation.csv` | precision / recall / F1 with CIs, per-stratum rates | yes |

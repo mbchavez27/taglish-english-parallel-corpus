@@ -34,7 +34,7 @@ agreement first, so the rules must be explicit and measured before any real batc
 | `translation_checklist.md` | accept, reason taxonomy, severity, correction; 12 worked examples | n/a |
 | `CHANGELOG.md` | guideline revisions and the reason for each | n/a |
 | `data/raw/annotations/keys/practice_key.csv` | `item_id`, `sentence_id`, `detector_label`, `mix_bin`, `stratum` (hidden) | yes |
-| `batches/practice_A{1,2,3}.xlsx` | blind workbooks: Instructions, Taglish, Sentiment and Time sheets | no (xlsx embeds timestamps) |
+| `batches/practice_A{1,2,3}.xlsx` | blind workbooks: Instructions, Guide - Taglish, Guide - Sentiment (rendered from the `.md` guidelines), Taglish, Sentiment and Time sheets | no (xlsx embeds timestamps) |
 | `data/raw/annotations/practice/practice_A*.xlsx` | filled workbooks (raw, never edited) | yes |
 | `results/practice_agreement.csv` | Cohen's κ and raw agreement per pair, Krippendorff's α over all | yes |
 | `results/practice_disagreements.csv` | every item where annotators differ, for adjudication | yes |

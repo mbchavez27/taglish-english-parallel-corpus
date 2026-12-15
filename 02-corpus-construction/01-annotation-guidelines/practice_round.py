@@ -35,6 +35,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from tagenpc.agreement import agreement_table
 from tagenpc.annotations import previously_annotated_sentences
 from tagenpc.paths import ANNOTATIONS, PROCESSED
+from tagenpc.workbook import add_guide_sheet
 
 STAGE = Path(__file__).resolve().parent
 SEED = 42
@@ -99,7 +100,7 @@ def _add_sheet(wb: Workbook, title: str, items: pd.DataFrame, columns: dict[str,
 
 
 def write_workbook(items: pd.DataFrame, annotator: str, path: Path) -> None:
-    """One blind workbook: instructions, the Taglish sheet, the sentiment sheet and a time log."""
+    """One blind workbook: instructions, the two guides, the Taglish and Sentiment sheets and a time log."""
     wb = Workbook()
     info = wb.active
     info.title = "Instructions"
@@ -107,8 +108,8 @@ def write_workbook(items: pd.DataFrame, annotator: str, path: Path) -> None:
         f"Practice round · annotator {annotator}",
         "",
         "Work alone. Do not discuss items with the other annotators until adjudication.",
-        "1. Read taglish_definition.md, then fill the 'Taglish' sheet (one label per row).",
-        "2. Read sentiment_guidelines.md, then fill the 'Sentiment' sheet.",
+        "1. Read the 'Guide - Taglish' sheet, then fill the 'Taglish' sheet (one label per row).",
+        "2. Read the 'Guide - Sentiment' sheet, then fill the 'Sentiment' sheet.",
         "3. Write the minutes each sheet took in the 'Time' sheet.",
         "Use the dropdowns. Put anything unsure or surprising in 'notes'.",
         "Taglish labels: taglish, pure_en, pure_tl, other_lang (mainly Cebuano or another language; removed), unclear.",
@@ -116,6 +117,8 @@ def write_workbook(items: pd.DataFrame, annotator: str, path: Path) -> None:
     ]:
         info.append([line])
     info.column_dimensions["A"].width = 110
+    add_guide_sheet(wb, "Guide - Taglish", STAGE / "taglish_definition.md")
+    add_guide_sheet(wb, "Guide - Sentiment", STAGE / "sentiment_guidelines.md")
     _add_sheet(wb, "Taglish", items, {"taglish_label": TAGLISH_LABELS})
     _add_sheet(wb, "Sentiment", items, {"sentiment_5": SENTIMENT_LABELS, "carrier": CARRIER_LABELS,
                                         "mixed": MIXED_LABELS})

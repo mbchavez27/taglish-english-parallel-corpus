@@ -175,6 +175,11 @@ The raw data has no product-category column, so the sample can't be stratified b
     `data/run_manifest.json`.
   * CPU-deterministic outputs are hashed in `checksums.sha256`.
   * GPU/LLM outputs are frozen in `data/interim/` and hashed.
+* **Guides inside every annotator workbook** (decided 2026-12-16). Each workbook sent to annotators
+  has guide sheets rendered from the guideline `.md` files by `tagenpc.workbook.add_guide_sheet`,
+  next to an Instructions sheet: `Guide - Taglish`, `Guide - Sentiment` and, from Phase 3,
+  `Guide - Translation`. The `.md` files stay the single source; after a guideline change the
+  workbooks are regenerated.
 * **Hidden keys.** Control answers and detector labels live in `data/raw/annotations/keys/`.
   Annotators only ever receive files from a sub-stage's `batches/` folder, and every export script
   asserts that no key column leaks into them.

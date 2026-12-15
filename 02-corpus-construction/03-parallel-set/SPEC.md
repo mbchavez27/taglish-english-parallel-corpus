@@ -59,6 +59,8 @@ main contribution, and it is the data for Tasks 2–4.
     GPU dependency group.
 * **`annotation_export.py`:**
   * Plants the controls and builds the batches of 250.
+  * Each workbook has an Instructions sheet and `Guide - Taglish`, `Guide - Sentiment` and
+    `Guide - Translation` sheets (`tagenpc.workbook.add_guide_sheet`).
   * Asserts that no key column leaks.
 * **`merge_annotations_splits.py`:** import, adjudication, splits, release files.
 
