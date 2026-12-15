@@ -41,14 +41,14 @@ main contribution, and it is the data for Tasks 2–4.
 * `translation_source` (accepted or corrected), `cmi`
 * `split`
 
-## Notebooks & code (`02-corpus-construction/03-parallel-set/`)
+## Scripts & code (`02-corpus-construction/03-parallel-set/`)
 
-* **`01-silver-sentiment.ipynb` (3050):**
+* **`silver_sentiment.py` (3050):**
   * Run the pinned XLM-R over the pool with batched inference.
   * Write `silver_class_counts.csv`.
-  * **Review gate:** stop and report the counts before running the sampling notebook.
-* **`02-parallel-set-sample.ipynb`:** stratified sampling, described under Method.
-* **`03-qwen-prefill.ipynb` (Colab T4):**
+  * **Review gate:** stop and report the counts before running the sampling script.
+* **`parallel_set_sample.py`:** stratified sampling, described under Method.
+* **`qwen_prefill.py` (Colab T4):**
   * Qwen drafts with greedy decoding.
   * `tagenpc.checkpointing.JsonlCheckpoint` saves every 50 items and syncs to Drive. **Built in this
     phase** (moved from Phase 0 on 2026-12-16): `JsonlCheckpoint(path, key="sentence_id")` with
@@ -57,10 +57,10 @@ main contribution, and it is the data for Tasks 2–4.
   * `tagenpc.manifest.record_run(step, models, params)`, merging into `data/run_manifest.json`.
     **Built in this phase**, together with `requirements.txt` (`uv pip compile`, for Colab) and the
     GPU dependency group.
-* **`04-annotation-export.ipynb`:**
+* **`annotation_export.py`:**
   * Plants the controls and builds the batches of 250.
   * Asserts that no key column leaks.
-* **`05-merge-annotations-splits.ipynb`:** import, adjudication, splits, release files.
+* **`merge_annotations_splits.py`:** import, adjudication, splits, release files.
 
 ## Method
 
@@ -147,7 +147,7 @@ splits.
 ## Risks & open questions
 
 * **Too few true negatives.** If fewer than 500 survive verification after the 2× candidates,
-  annotate a reserve tranche. The sampling notebook draws it up front, held back until needed.
+  annotate a reserve tranche. The sampling script draws it up front, held back until needed.
 * **Anchoring on Qwen drafts.** Measure it with the planted flaws and the unchanged-acceptance
   rate. Test translations are still Qwen-seeded, so Task 3's reference-based metrics favour
   Qwen-like outputs. Qwen is not evaluated, and reference-free metrics plus human evaluation

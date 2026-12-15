@@ -25,14 +25,14 @@ tuning. The outputs feed the automatic metrics (Phase 6) and the human evaluatio
 | `data/run_manifest.json` | model ids, HF revisions / GGUF SHA-256, quantization, decoding, library versions | no |
 | `03-benchmark/01-translation/results/task3_generation_log.csv` | coverage, empty outputs, failures and retries per system | yes |
 
-## Notebooks & code (`03-benchmark/01-translation/`)
+## Scripts & code (`03-benchmark/01-translation/`)
 
-* **`01-task3-translate-nllb.ipynb`:**
+* **`task3_translate_nllb.py`:**
   * NLLB-200 distilled-600M, 1.3B (fp32) and 3.3B via CTranslate2, with source `tgl_Latn` and
     target `eng_Latn`.
   * Plus opus-mt `Helsinki-NLP/opus-mt-tl-en` via transformers.
   * Beam size 1 (greedy).
-* **`02-task3-translate-llm.ipynb`:**
+* **`task3_translate_llm.py`:**
   * llama.cpp (`llama-cpp-python`) GGUF models, run on the Colab/Kaggle T4.
   * `JsonlCheckpoint` with resume, and Drive/Kaggle sync.
   * The same chat template and quantization within each pair.

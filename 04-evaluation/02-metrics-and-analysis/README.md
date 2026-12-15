@@ -17,18 +17,18 @@ Turns the frozen annotations and system outputs into the paper's tables and figu
 * tables in `04-evaluation/02-metrics-and-analysis/results/` and figures in `04-evaluation/02-metrics-and-analysis/figures/`
 * `data/interim/task3_scores/` (frozen model scores)
 
-## Notebooks (planned)
+## Scripts (planned)
 
-| Notebook | What it does |
+| Script | What it does |
 |---|---|
-| `01-annotation-agreement.ipynb` | κ, α, raw agreement and control catch rates per phase |
-| `02-task3-semantic-metrics.ipynb` | BLEU, chrF, COMET family, LaBSE |
-| `03-task3-sentiment-preservation.ipynb` | sentiment preservation per system |
-| `04-task3-breakdowns.ipynb` | by `mix_bin`, sentiment carrier and the mixed flag |
-| `05-statistical-significance.ipynb` | paired tests with multiple-comparison correction |
-| `06-metric-human-agreement.ipynb` | how well metrics track the `01-human-eval` judgements |
-| `07-prompt-robustness.ipynb` | whether rankings survive a prompt change |
+| `annotation_agreement.py` | κ, α, raw agreement and control catch rates per phase |
+| `task3_semantic_metrics.py` | BLEU, chrF, COMET family, LaBSE |
+| `task3_sentiment_preservation.py` | sentiment preservation per system |
+| `task3_breakdowns.py` | by `mix_bin`, sentiment carrier and the mixed flag |
+| `statistical_significance.py` | paired tests with multiple-comparison correction |
+| `metric_human_agreement.py` | how well metrics track the `01-human-eval` judgements |
+| `prompt_robustness.py` | whether rankings survive a prompt change |
 
-Every notebook follows the documentation rule in [`PLAN.md`](../../PLAN.md):
-a stage header, a markdown explanation before each code cell, a read-out after each result and a
-closing summary. Paths come from `tagenpc.paths`.
+Every script follows the script documentation rule in [`PLAN.md`](../../PLAN.md): a module
+docstring (stage, purpose, inputs, outputs, run command), one documented function per step, and a
+printed run summary whose numbers go in this README's Results. Paths come from `tagenpc.paths`.

@@ -7,7 +7,7 @@ Turns the provided Shopee reviews into the candidate pool. Every sentence gets c
 
 ## Sub-stages
 
-Run in order. Each sub-stage's `README.md` lists its notebooks, inputs and outputs.
+Run in order. Each sub-stage's `README.md` lists its scripts, inputs and outputs.
 
 | Sub-stage | Phase | What it does |
 |---|---|---|

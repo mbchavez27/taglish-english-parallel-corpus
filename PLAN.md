@@ -21,7 +21,7 @@ phase gets its own branch and PR.
 **Status values:**
 - **draft:** written, not reviewed.
 - **approved:** the user has signed off and building may start.
-- **built:** the code and notebooks are merged.
+- **built:** the code and scripts are merged.
 - **verified:** the phase's acceptance criteria pass.
 
 **Part A** is the paper's core: a validated detector, a human-labelled parallel set with sentiment,
@@ -34,7 +34,7 @@ phase is one sub-stage folder inside the stage that matches its main purpose. Th
 collection stage, because the reviews were a provided dataset. **Everything for a phase lives in
 its sub-stage folder:**
 * `README.md` and `SPEC.md`
-* notebooks and stage-specific scripts
+* its scripts
 * `results/` (tables) and `figures/`
 * `batches/` (annotator sheets), where the phase has annotation
 
@@ -50,8 +50,11 @@ its sub-stage folder:**
 | | `02-metrics-and-analysis` | 6 |
 | `05-release` | none | 8 |
 
-A notebook's path is `<stage>/<sub-stage>/NN-name.ipynb`. Jupyter and `nbconvert` run it from its
-own folder, so it writes to `results/` and `figures/` relative to itself.
+A script's path is `<stage>/<sub-stage>/<name>.py`; the `Makefile` and the sub-stage README give
+the run order. Scripts find the repo through `tagenpc.paths`, so they run from any directory, and
+write to `results/` and `figures/` next to themselves. Plain scripts, like published Filipino NLP
+repos (FilBench, calamanCy): notebooks are fine for local exploring but are never committed
+(`*.ipynb` is ignored). Colab/Kaggle steps run the same scripts (`python <script>.py`).
 
 Only these folders are unnumbered:
 * `corpus/`: the release.
@@ -143,22 +146,20 @@ The raw data has no product-category column, so the sample can't be stratified b
 
 ## Decisions that apply to every phase
 
-* **Notebooks explain themselves.** Every notebook a phase adds or changes must read as a
-  description of its stage, not just as code:
-  * **Stage header.** The first cell is markdown. It gives the stage's name and where it sits in
-    the pipeline, its purpose, its inputs and outputs (with paths), and the spec it implements.
-  * **One step per section.** Each step gets a markdown heading and a short explanation before its
-    code. The explanation says what the step does, why it is needed and which decision or
-    parameter it applies (for example k = 1 or the CMI cut points).
-  * **Every code cell is explained.** Each code cell is preceded by a markdown cell describing
-    what it does, and it stays small enough to match that one description.
-  * **Results are read out.** After a cell that prints counts, tables or figures, a markdown cell
-    says what the numbers show. For filtering steps, that includes how many items were removed and
-    why.
-  * **Closing summary.** The last cell sums up what the stage produced and what the next stage
-    takes from it.
+* **Scripts explain themselves** (decided 2026-12-16; replaces the notebook rule). Every script a
+  phase adds must read as a description of its step, not just as code:
+  * **Module docstring.** The stage and where it sits in the pipeline, its purpose, its inputs and
+    outputs (with paths), the spec it implements and the command that runs it.
+  * **One function per step.** Each step is a function whose docstring says what it does, why it is
+    needed and which decision or parameter it applies (for example k = 1 or the CMI cut points).
+    `main()` calls the steps in order, and `argparse` gives the paths (defaults from
+    `tagenpc.paths`).
+  * **Invariants are asserted** (unique IDs, flow tables that balance, no key column in a batch).
+  * **A run summary is printed:** counts, removals and the result tables. Its numbers are written
+    into the sub-stage README's **Results** after a run.
+  * **Figures come from `plot_*.py` scripts** that take `--input` and `--output`.
 
-  This is part of every phase's acceptance: a phase isn't **built** until its notebooks meet it.
+  This is part of every phase's acceptance: a phase isn't **built** until its scripts meet it.
 * **Unit.** One item is one sentence of 5–25 words, taken from `data/processed/candidate-pool.csv`
   (built in Phase 0).
   Every item has a stable `sentence_id` and the `review_id` of the review it came from, and every
@@ -175,7 +176,7 @@ The raw data has no product-category column, so the sample can't be stratified b
   * CPU-deterministic outputs are hashed in `checksums.sha256`.
   * GPU/LLM outputs are frozen in `data/interim/` and hashed.
 * **Hidden keys.** Control answers and detector labels live in `data/raw/annotations/keys/`.
-  Annotators only ever receive files from a sub-stage's `batches/` folder, and every export notebook
+  Annotators only ever receive files from a sub-stage's `batches/` folder, and every export script
   asserts that no key column leaks into them.
 * **Hardware.**
   * Local RTX 3050: detection, sampling, merges, NLLB and LaBSE.

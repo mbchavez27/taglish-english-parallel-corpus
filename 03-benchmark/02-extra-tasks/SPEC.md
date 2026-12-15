@@ -25,9 +25,9 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 | `data/interim/task1/*.jsonl`, `task2/*.jsonl`, `task4/*.jsonl` | frozen predictions / outputs, hashed |
 | `03-benchmark/02-extra-tasks/results/task1_results.csv`, `task2_results.csv`, `task4_results.csv` | metrics |
 
-## Notebooks (`03-benchmark/02-extra-tasks/`)
+## Scripts (`03-benchmark/02-extra-tasks/`)
 
-**`01-task1-taglish-id`**
+**`task1_taglish_id.py`**
 * Sentence-level Taglish vs not Taglish on the Phase 2 gold.
 * Systems:
   * the frozen rule-based detector (reference point)
@@ -44,21 +44,21 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
   * the full config is written to the manifest
 * Report the mean ± sd over 3 seeds (42, 43, 44) and release the seed-42 model.
 
-**`03-task2-sentiment-llm`**
+**`task2_sentiment_llm.py`**
 * Zero-shot polarity from the Phase 4 LLMs, using the Phase 1 sentiment definition in the prompt.
 * Compared with:
   * XLM-R fine-tuned
   * the pinned cardiffnlp model (off the shelf)
   * the majority-class baseline
 
-**`04-task4-en-to-taglish`**
+**`task4_en_to_taglish.py`**
 * The gold English test sentences translated into Taglish by the LLMs and NLLB (`eng_Latn` →
   `tgl_Latn`).
 * Scored with chrF++ against the gold Taglish, the CMI of the outputs (does the output actually
   code-switch?) and GlotLID language shares.
 * Automatic metrics only.
 
-**`05-tasks-1-2-4-results`**
+**`tasks_1_2_4_results.py`**
 * Macro F1 and per-class P / R / F1, confusion matrices, and bootstrap CIs.
 * Task 2 is reported against the human–human sentiment agreement (the ceiling).
 

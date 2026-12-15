@@ -26,12 +26,12 @@ the pool, so the paper needs this independent check. The same gold is also the t
 | `02-corpus-construction/02-detector-validation/results/detector_validation.csv` | precision / recall / F1 with CIs, per-stratum rates | yes |
 | `02-corpus-construction/02-detector-validation/results/detector_errors.csv` | error breakdown by type | yes |
 
-## Notebooks & code
+## Scripts & code
 
-* **`02-corpus-construction/02-detector-validation/01-sample.ipynb`:** draws the sample,
+* **`02-corpus-construction/02-detector-validation/sample.py`:** draws the sample,
   adds the controls and overlap, writes the key and the blind sheets, and asserts the key never
   leaks.
-* **`02-corpus-construction/02-detector-validation/02-evaluate.ipynb`:** adjudication, metrics, errors,
+* **`02-corpus-construction/02-detector-validation/evaluate.py`:** adjudication, metrics, errors,
   ablation and baselines.
 * **Reused code:**
   * `tagenpc.evaluation.stratified_prf` and `paired_difference`
@@ -42,7 +42,7 @@ the pool, so the paper needs this independent check. The same gold is also the t
 
 **Sample.** Seed 42, simple random sampling within each stratum. The strata are detector labels. The
 pool sizes below are from `candidate-pool.csv` (Phase 0). The sample sizes are for planning: the
-sampling notebook re-runs the Neyman allocation on these sizes, keeping the total at about 1,500.
+sampling script re-runs the Neyman allocation on these sizes, keeping the total at about 1,500.
 
 | Stratum | Pool size | Sampled | Why |
 |---|---|---|---|
@@ -111,12 +111,12 @@ against the full detector:
 
 ## Acceptance criteria
 
-- [ ] The export notebook asserts that no key column (`detector_label`, `stratum`, `is_control`,
+- [ ] The export script asserts that no key column (`detector_label`, `stratum`, `is_control`,
   `control_answer`) appears in any sheet. Items are shuffled, so nothing can be inferred from
   their order.
 - [ ] Control catch rate ≥ 90% per annotator. Otherwise that annotator's batch is reviewed.
 - [ ] Precision, recall and F1 are reported with 95% CIs.
-- [ ] Two runs of the evaluation notebook give the same hash.
+- [ ] Two runs of the evaluation script give the same hash.
 - [ ] Every ablation variant is reported as a paired difference from the full detector, with a CI.
 - [ ] Precision and recall at k = 1, 2 and 3 and under the ratio rule are reported, which justifies k = 1.
 

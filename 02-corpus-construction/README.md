@@ -7,7 +7,7 @@ Builds the human gold data. Annotation guidelines are written and piloted, the d
 
 ## Sub-stages
 
-Run in order. Each sub-stage's `README.md` lists its notebooks, inputs and outputs.
+Run in order. Each sub-stage's `README.md` lists its scripts, inputs and outputs.
 
 | Sub-stage | Phase | What it does |
 |---|---|---|

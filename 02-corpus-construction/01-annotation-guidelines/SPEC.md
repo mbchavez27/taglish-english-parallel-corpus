@@ -27,9 +27,9 @@ must be explicit before any real batch goes out.
 | `02-corpus-construction/01-annotation-guidelines/results/practice_agreement.csv` | agreement per task |
 | `02-corpus-construction/01-annotation-guidelines/CHANGELOG.md` | guideline revisions and the reason for each |
 
-## Notebooks & code
+## Scripts & code
 
-* **`02-corpus-construction/01-annotation-guidelines/01-practice-round.ipynb`:**
+* **`02-corpus-construction/01-annotation-guidelines/practice_round.py`:**
   * Draws 50 items (seed 42) from the pool, excluding
     `tagenpc.annotations.previously_annotated_sentences`.
   * Writes the practice workbook.

@@ -1,7 +1,7 @@
 """Shared repository paths, resolved from any working directory.
 
-Notebooks import these instead of re-deriving the root. A notebook's own tables and figures go in
-``results/`` and ``figures/`` next to it (Jupyter and nbconvert run it from its own folder).
+Scripts import these instead of re-deriving the root, so they run from any working directory. A
+script's own tables and figures go in ``results/`` and ``figures/`` next to it.
 """
 
 from pathlib import Path

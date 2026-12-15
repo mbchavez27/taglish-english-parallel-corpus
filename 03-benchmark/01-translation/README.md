@@ -16,13 +16,13 @@ Task 3: translates the frozen test set from Taglish to English with open MT syst
 * `03-benchmark/01-translation/results/task3_generation_log.csv`
 * `data/run_manifest.json`
 
-## Notebooks (planned)
+## Scripts (planned)
 
-| Notebook | What it does |
+| Script | What it does |
 |---|---|
-| `01-task3-translate-nllb.ipynb` | NLLB-200 and opus-mt via CTranslate2 / transformers |
-| `02-task3-translate-llm.ipynb` | general and SEA-LION LLMs, greedy decoding, resume-safe |
+| `task3_translate_nllb.py` | NLLB-200 and opus-mt via CTranslate2 / transformers |
+| `task3_translate_llm.py` | general and SEA-LION LLMs, greedy decoding, resume-safe |
 
-Every notebook follows the documentation rule in [`PLAN.md`](../../PLAN.md):
-a stage header, a markdown explanation before each code cell, a read-out after each result and a
-closing summary. Paths come from `tagenpc.paths`.
+Every script follows the script documentation rule in [`PLAN.md`](../../PLAN.md): a module
+docstring (stage, purpose, inputs, outputs, run command), one documented function per step, and a
+printed run summary whose numbers go in this README's Results. Paths come from `tagenpc.paths`.

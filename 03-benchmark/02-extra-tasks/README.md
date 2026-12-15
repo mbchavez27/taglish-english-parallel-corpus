@@ -16,16 +16,16 @@ Extends the benchmark beyond MT: Task 1 (Taglish identification on the `02-detec
 * `data/interim/task{1,2,4}/`
 * `03-benchmark/02-extra-tasks/results/task{1,2,4}_results.csv`
 
-## Notebooks (planned)
+## Scripts (planned)
 
-| Notebook | What it does |
+| Script | What it does |
 |---|---|
-| `01-task1-taglish-id.ipynb` | sentence-level Taglish identification |
-| `02-task2-xlmr-finetune.ipynb` | XLM-R fine-tuning (Colab T4) |
-| `03-task2-sentiment-llm.ipynb` | zero-shot LLM sentiment |
-| `04-task4-en-to-taglish.ipynb` | English→Taglish generation |
-| `05-tasks-1-2-4-results.ipynb` | combined results tables |
+| `task1_taglish_id.py` | sentence-level Taglish identification |
+| `task2_xlmr_finetune.py` | XLM-R fine-tuning (Colab T4) |
+| `task2_sentiment_llm.py` | zero-shot LLM sentiment |
+| `task4_en_to_taglish.py` | English→Taglish generation |
+| `tasks_1_2_4_results.py` | combined results tables |
 
-Every notebook follows the documentation rule in [`PLAN.md`](../../PLAN.md):
-a stage header, a markdown explanation before each code cell, a read-out after each result and a
-closing summary. Paths come from `tagenpc.paths`.
+Every script follows the script documentation rule in [`PLAN.md`](../../PLAN.md): a module
+docstring (stage, purpose, inputs, outputs, run command), one documented function per step, and a
+printed run summary whose numbers go in this README's Results. Paths come from `tagenpc.paths`.

@@ -30,16 +30,17 @@ later phases use moved to the phase that first needs it:
 | `results/pipeline_flow.csv` | step, unit, items in, removed and out, reason (the paper's flow table) | yes |
 | `results/inclusion_sensitivity.csv` | Taglish counts and share of the pool at k = 1, 2, 3 and under the ≥ 20%-each ratio rule (precision and recall come in Phase 2) | yes |
 | `results/mix_distribution.csv` | `mix_bin` × `dominant_lang` counts | yes |
-| `figures/cmi_distribution.png` | CMI histogram with the 20/40 cut points | no |
+| `figures/cmi_distribution.png` | CMI histogram with the 20/40 cut points (`plot_cmi.py`) | no |
 | `tagenpc/detector.py` | `tag_tokens`, `detect`, `label_counts`, `label_from_counts` | n/a |
 | `tagenpc/cmi.py` | `cmi`, `switch_points`, `mix_bin`, `dominant_lang` | n/a |
 | `tagenpc/preprocessing.py` | `clean_reviews`, `filter_length`, `drop_exact_duplicates`, `near_duplicate_key`, `lid_text` | n/a |
 | `tagenpc/tests/` | unit tests for the detector, CMI and cleaning (`make test`) | n/a |
 
-## Notebook & code
+## Scripts & code
 
-**`01-candidate-pool.ipynb`.** Its sections follow steps 1–4 and it logs every removal to
-`pipeline_flow.csv`.
+**`build_pool.py`** runs steps 1–4 as one function each and logs every removal to
+`pipeline_flow.csv`. **`plot_cmi.py`** (`--input`, `--output`) draws `figures/cmi_distribution.png`
+from the pool. `make run` runs both, in that order.
 
 **Cleaning** reuses `tagenpc.preprocessing`, in this order:
 1. `clean_reviews` (encoding, Unicode, template fields, URLs, emoji; ≤ 2 or ≥ 1,000 characters and
@@ -153,10 +154,10 @@ The detector is frozen as built, and Phase 2 measures it as it is.
 
 ## Acceptance criteria
 
-- [x] `make reproduce` runs the notebook, the unit tests and `make verify`.
+- [x] `make reproduce` runs the unit tests, both scripts and `make verify`.
 - [x] Two runs give byte-identical `candidate-pool.csv` and result tables.
 - [x] `sentence_id` is unique, and each `review_id` maps to one source review (asserted in the
-  notebook).
+  script).
 - [x] `pipeline_flow.csv` accounts for every item. In − removed = out on every row where the unit
   doesn't change (asserted).
 - [x] `tag_tokens` and `detect` pass the unit checks in `tagenpc/tests/test_detector.py`,
@@ -166,7 +167,7 @@ The detector is frozen as built, and Phase 2 measures it as it is.
 - [x] `inclusion_sensitivity.csv` reports k = 1, 2, 3 and the ratio rule.
 - [x] `cmi` passes its unit checks: all-Tagalog → 0, 1 of 4 → 25, even split → 50, 1 of 5 → 20,
   which is `mid`.
-- [x] `01-candidate-pool.ipynb` meets the notebook documentation rule in `PLAN.md`.
+- [x] `build_pool.py` and `plot_cmi.py` meet the script documentation rule in `PLAN.md`.
 
 ## Risks & open questions
 

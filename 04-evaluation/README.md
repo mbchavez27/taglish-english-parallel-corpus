@@ -7,7 +7,7 @@ Judges the benchmark outputs and produces the paper's tables and figures. Humans
 
 ## Sub-stages
 
-Run in order. Each sub-stage's `README.md` lists its notebooks, inputs and outputs.
+Run in order. Each sub-stage's `README.md` lists its scripts, inputs and outputs.
 
 | Sub-stage | Phase | What it does |
 |---|---|---|

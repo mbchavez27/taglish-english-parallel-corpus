@@ -17,16 +17,16 @@ Builds the core resource: 5,000 Taglish sentences, each with a human-verified En
 * `data/interim/silver_sentiment.csv`, `data/interim/qwen_prefill.jsonl`
 * `02-corpus-construction/03-parallel-set/results/parallel_agreement.csv`, `corpus_v2_statistics.csv`
 
-## Notebooks (planned)
+## Scripts (planned)
 
-| Notebook | What it does |
+| Script | What it does |
 |---|---|
-| `01-silver-sentiment.ipynb` | silver sentiment labels for stratification |
-| `02-parallel-set-sample.ipynb` | stratified sampling and split assignment |
-| `03-qwen-prefill.ipynb` | Qwen2.5-7B draft translations and sentiment suggestions (Colab T4) |
-| `04-annotation-export.ipynb` | annotation sheets with planted controls |
-| `05-merge-annotations-splits.ipynb` | import, adjudication, splits and release files |
+| `silver_sentiment.py` | silver sentiment labels for stratification |
+| `parallel_set_sample.py` | stratified sampling and split assignment |
+| `qwen_prefill.py` | Qwen2.5-7B draft translations and sentiment suggestions (Colab T4) |
+| `annotation_export.py` | annotation sheets with planted controls |
+| `merge_annotations_splits.py` | import, adjudication, splits and release files |
 
-Every notebook follows the documentation rule in [`PLAN.md`](../../PLAN.md):
-a stage header, a markdown explanation before each code cell, a read-out after each result and a
-closing summary. Paths come from `tagenpc.paths`.
+Every script follows the script documentation rule in [`PLAN.md`](../../PLAN.md): a module
+docstring (stage, purpose, inputs, outputs, run command), one documented function per step, and a
+printed run summary whose numbers go in this README's Results. Paths come from `tagenpc.paths`.

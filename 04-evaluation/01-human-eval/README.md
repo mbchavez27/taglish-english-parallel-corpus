@@ -16,13 +16,13 @@ Collects human judgements of translation adequacy and sentiment preservation for
 
 * `data/processed/output_eval_gold.csv`
 
-## Notebooks (planned)
+## Scripts (planned)
 
-| Notebook | What it does |
+| Script | What it does |
 |---|---|
-| `01-output-eval-batches.ipynb` | blind, shuffled judgement sheets with controls |
-| `02-output-eval-merge.ipynb` | import and adjudication of the judgements |
+| `output_eval_batches.py` | blind, shuffled judgement sheets with controls |
+| `output_eval_merge.py` | import and adjudication of the judgements |
 
-Every notebook follows the documentation rule in [`PLAN.md`](../../PLAN.md):
-a stage header, a markdown explanation before each code cell, a read-out after each result and a
-closing summary. Paths come from `tagenpc.paths`.
+Every script follows the script documentation rule in [`PLAN.md`](../../PLAN.md): a module
+docstring (stage, purpose, inputs, outputs, run command), one documented function per step, and a
+printed run summary whose numbers go in this README's Results. Paths come from `tagenpc.paths`.

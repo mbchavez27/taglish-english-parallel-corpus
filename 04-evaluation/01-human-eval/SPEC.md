@@ -30,12 +30,12 @@ evaluation that automatic metrics alone cannot.
 * `severity` (minor / major / critical)
 * `output_sentiment_5`
 
-## Notebooks & code
+## Scripts & code
 
-* **`04-evaluation/01-human-eval/01-output-eval-batches.ipynb`:**
+* **`04-evaluation/01-human-eval/output_eval_batches.py`:**
   * Builds the 4,500 items, shuffles them (seed 42), hides the system names, and plants controls.
   * Exports batches of 300 and asserts that no key leaks.
-* **`04-evaluation/01-human-eval/02-output-eval-merge.ipynb`:** imports and adjudicates the
+* **`04-evaluation/01-human-eval/output_eval_merge.py`:** imports and adjudicates the
   judgements.
 
 ## Method

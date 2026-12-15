@@ -1,18 +1,18 @@
 # TagEnPC pipeline.
 #
 #   make setup       install the locked environment
-#   make reproduce   run the unit tests, every built stage's deterministic notebooks in order, then verify checksums
+#   make reproduce   run the unit tests, every built stage's deterministic scripts in order, then verify checksums
 #   make test        only run the unit tests (tagenpc/tests)
+#   make run         only run the scripts
 #   make verify      only check checksums
 #   make checksums   re-record checksums after an intentional data change
 #
-# Each stage lists its deterministic notebooks below as they are built. GPU, LLM and annotation-export
-# notebooks are not listed: their outputs are frozen in data/interim/ and hashed instead.
+# Each stage lists its deterministic scripts below, in run order, as they are built. GPU, LLM and
+# annotation-export scripts are not listed: their outputs are frozen in data/interim/ and hashed instead.
 
-RUN_NB = uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1
-
-# One list per pipeline stage folder, in run order; paths are <stage>/<sub-stage>/<notebook>
-PREPROCESSING = 01-preprocessing/01-candidate-pool/01-candidate-pool.ipynb
+# One list per pipeline stage folder; paths are <stage>/<sub-stage>/<script>.py
+PREPROCESSING = 01-preprocessing/01-candidate-pool/build_pool.py \
+                01-preprocessing/01-candidate-pool/plot_cmi.py
 CORPUS        =
 BENCHMARK     =
 EVALUATION    =
@@ -30,7 +30,7 @@ test:
 	uv run pytest -q tagenpc/tests
 
 run:
-	@for nb in $(STAGES); do echo "== $$nb"; $(RUN_NB) $$nb || exit 1; done
+	@for s in $(STAGES); do echo "== $$s"; uv run python $$s || exit 1; done
 
 verify:
 	uv run python -m tagenpc.verify

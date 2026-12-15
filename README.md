@@ -14,7 +14,7 @@ reviews (Shopee), with a reproducible construction pipeline and a four-task benc
 The repository root is the pipeline. Each numbered stage folder holds its sub-stages, one per
 phase, and **everything for a phase lives in its sub-stage folder**:
 * `README.md` and `SPEC.md`
-* notebooks and scripts
+* its scripts
 * `results/` and `figures/`
 * annotator `batches/`
 
@@ -54,7 +54,7 @@ Requires [uv](https://docs.astral.sh/uv/) and GNU Make. Python 3.11 is pinned an
 
 ```bash
 make setup       # uv sync --frozen
-make reproduce   # run every built stage's deterministic notebooks in order, then verify checksums
+make reproduce   # run the tests and every built stage's deterministic scripts in order, then verify checksums
 make verify      # only check data/ and corpus/ against checksums.sha256
 ```
 

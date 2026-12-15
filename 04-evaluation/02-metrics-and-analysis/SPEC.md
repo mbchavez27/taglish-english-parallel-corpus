@@ -26,26 +26,26 @@ Turn the frozen annotations and system outputs into the paper's tables and figur
 * Model-score tables (COMET family, LaBSE) are frozen in `data/interim/task3_scores/` and hashed.
   The analysis tables derived from them are hashed too.
 
-## Notebooks (`04-evaluation/02-metrics-and-analysis/`, one task each)
+## Scripts (`04-evaluation/02-metrics-and-analysis/`, one task each)
 
 Detector validation and its ablation live in Phase 2's sub-stage (`02-corpus-construction/02-detector-validation/`), and
-Phase 7's combined results notebook lives in `03-benchmark/02-extra-tasks/`.
+Phase 7's combined results script lives in `03-benchmark/02-extra-tasks/`.
 
-**`01-annotation-agreement`**
+**`annotation_agreement.py`**
 * Per phase (2, 3, 5):
   * Cohen's κ pairwise, linear-weighted κ for ordinal labels, Krippendorff's α
   * raw agreement, and PABAK where prevalence is extreme
   * the control catch rate per annotator
 * → `agreement_summary.csv`
 
-**`02-task3-semantic-metrics`**
+**`task3_semantic_metrics.py`**
 * **Reference-based:** chrF++ and BLEU (sacreBLEU, signatures recorded), COMET `Unbabel/wmt22-comet-da`.
 * **Reference-free:** CometKiwi `Unbabel/wmt22-cometkiwi-da`, LaBSE cosine (pinned revision).
 * **Both:** xCOMET.
 * **Untranslated rate:** the share of output tokens that GlotLID tags as Tagalog.
 * One row per (system, prompt). Seed 42 for any sampling.
 
-**`03-task3-sentiment-preservation`**
+**`task3_sentiment_preservation.py`**
 * Source gold `sentiment_5` vs the output's sentiment:
   * human labels (Phase 5) for the three human-evaluated systems
   * the pinned cardiffnlp XLM-R for all systems (replaced by the fine-tuned model in Phase 7)
@@ -57,7 +57,7 @@ Phase 7's combined results notebook lives in `03-benchmark/02-extra-tasks/`.
 * **Model–human agreement** is reported against the human–human sentiment agreement from Phase 3,
   which is the ceiling.
 
-**`04-task3-breakdowns`**
+**`task3_breakdowns.py`**
 * Every main metric is broken down by:
   * `mix_bin` (low/mid/high CMI, from `candidate-pool.csv`; fixed cut points CMI 20/40)
   * sentiment carrier (FIL / ENG / BOTH)
@@ -65,7 +65,7 @@ Phase 7's combined results notebook lives in `03-benchmark/02-extra-tasks/`.
 * It also covers presence of intensifiers, particles and negation, using word lists in
   `data/external/wordlists/`. Each list is documented with its source.
 
-**`05-statistical-significance`**
+**`statistical_significance.py`**
 * Paired bootstrap (sacreBLEU `PairedTest`, 1,000 resamples) for BLEU and chrF++.
 * Paired bootstrap of the mean for COMET-family scores and LaBSE.
 * McNemar for accept/reject and polarity preservation.
@@ -73,12 +73,12 @@ Phase 7's combined results notebook lives in `03-benchmark/02-extra-tasks/`.
 * The comparisons are planned in advance: each SEA-LION model vs its base, and the best seq2seq vs
   the best LLM.
 
-**`06-metric-human-agreement`**
+**`metric_human_agreement.py`**
 * Segment-level: Kendall τ / point-biserial between each metric and human accept, and Spearman
   with severity.
 * System-level: rank agreement.
 
-**`07-prompt-robustness`**
+**`prompt_robustness.py`**
 * Kendall τ between system rankings under p1, p2 and p3.
 * The spread of each metric across prompts.
 
@@ -86,13 +86,12 @@ Phase 7's combined results notebook lives in `03-benchmark/02-extra-tasks/`.
 
 * Use sacreBLEU's `PairedTest` for paired significance, and run LaBSE at a pinned revision with
   deterministic CPU settings.
-* Every notebook reads frozen inputs only. Nothing calls a model except the score notebooks, and
+* Every script reads frozen inputs only. Nothing calls a model except the scoring scripts, and
   their outputs are frozen.
 
 ## Acceptance criteria
 
-- [ ] Every table listed above exists. Each has a markdown summary in its notebook giving the
-  key finding.
+- [ ] Every table listed above exists. Its key finding is written in the sub-stage README's Results.
 - [ ] Re-running from frozen inputs gives identical hashes for the deterministic tables.
 - [ ] Every comparison reported as significant survives Holm correction. Otherwise it is reported
   as not significant.

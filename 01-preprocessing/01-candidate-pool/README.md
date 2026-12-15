@@ -20,15 +20,23 @@ Turns the raw Shopee reviews into the candidate pool: every review is cleaned an
 ## Results
 
 61,478 sentences in the pool, **45,897 Taglish** at k = 1 (k = 2: 37,087; k = 3:
-26,569; precision and recall come from Phase 2). Mix bins: 15.5% low, 47.5% mid, 37.0% high. Details are in the
-notebook and [`SPEC.md`](SPEC.md).
+26,569; precision and recall come from Phase 2). Mix bins: 15.5% low, 47.5% mid, 37.0% high. Details are in
+[`SPEC.md`](SPEC.md).
 
-## Notebooks
+## Scripts
 
-| Notebook | What it does |
+Run in this order (`make run` does both):
+
+| Script | What it does |
 |---|---|
-| `01-candidate-pool.ipynb` | cleaning → token language ID → inclusion → mixing description, logging every removal |
+| `build_pool.py` | cleaning → token language ID → inclusion → mixing description; writes the pool and `results/`, logging every removal |
+| `plot_cmi.py` | CMI histogram → `figures/cmi_distribution.png` |
 
-Every notebook follows the documentation rule in [`PLAN.md`](../../PLAN.md):
-a stage header, a markdown explanation before each code cell, a read-out after each result and a
-closing summary. Paths come from `tagenpc.paths`.
+```bash
+uv run python 01-preprocessing/01-candidate-pool/build_pool.py
+uv run python 01-preprocessing/01-candidate-pool/plot_cmi.py
+```
+
+Every script follows the script documentation rule in [`PLAN.md`](../../PLAN.md): a module
+docstring (stage, purpose, inputs, outputs, run command), one documented function per step, and a
+printed run summary whose numbers go in this README's Results. Paths come from `tagenpc.paths`.
