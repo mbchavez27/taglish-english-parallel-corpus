@@ -6,6 +6,9 @@
 
 Prepare the repository for v2 without losing v1:
 - freeze v1 behind a tag and its own make target
+- build the v2 candidate pool: extra cleaning, detector v3 (token labels `TL`, `EN`, `MIX`, `NE`,
+  `OTH`, `UNIV`) and the mixing description (CMI, switch points, mix bins). These are steps 1–4 of
+  the pipeline in `README.md`.
 - add the shared code every later phase needs (stable IDs, a code-mixing index, resume-safe
   generation and a run manifest)
 - add the v2 dependencies
@@ -23,8 +26,11 @@ Prepare the repository for v2 without losing v1:
 | git tag `v1.0` | the exact state the v1 paper used | n/a |
 | `notebooks/v1/…` | v1-only notebooks, moved, with paths unchanged inside them | n/a |
 | `corpus/v1/tagenpc.csv` | v1 corpus (moved) | yes |
-| `data/processed/sentence-pool.csv` | gains `sentence_id`, `review_id`, `cmi` | yes |
+| `data/processed/candidate-pool.csv` | v2 pool: `sentence_id`, `review_id`, `sentence`, `v3_label`, token counts per label, `cmi`, `switch_points`, `mix_bin` | yes |
+| `outputs/results/pipeline_flow.csv` | step, items in, items removed, reason (the paper's flow table) | yes |
+| `outputs/results/inclusion_sensitivity.csv` | v3-Taglish counts at k = 1, 2, 3, plus precision on v1's gold (indicative) | yes |
 | `src/tagenpc/cmi.py`, `checkpointing.py`, `manifest.py` | new shared modules | n/a |
+| `src/tagenpc/detector.py` | gains `tag_tokens_v3`, `detect_v3` | n/a |
 | `outputs/results/run_manifest.json` | empty schema, filled by later phases | no |
 | `Makefile` | `reproduce-v1`, `reproduce` (v2), `requirements` | n/a |
 | `requirements.txt` | `uv pip compile` output, for Colab and Kaggle | n/a |
@@ -46,15 +52,49 @@ Prepare the repository for v2 without losing v1:
   * `annotation_batch_2_candidates.csv`
 
   Phase 2 replaces it.
-* **`01-preprocessing`:**
-  * Add `sentence_id = f"s-{sent_index:05d}"`, `review_id = f"r-{source_review_id:05d}"` and `cmi`
-    to `sentence-pool.csv`.
-  * `taglish-sentences.csv` and `excluded-sentences.csv` stay byte-identical. They belong to v1.
+* **`01-preprocessing/01-preprocessing`** stays as it is. `taglish-sentences.csv`,
+  `excluded-sentences.csv` and `sentence-pool.csv` stay byte-identical, because they belong to v1.
+* **New `01-preprocessing/02-candidate-pool.ipynb`** builds the v2 pool from the raw reviews. It
+  logs every removal to `pipeline_flow.csv`.
+  * **Cleaning:**
+    * Reuse v1's `clean_text`.
+    * Also strip the `Product quality` (40 reviews) and `Design` (7) template labels, which v1
+      misses.
+    * Keep v1's sentence split, 5–25-word filter and exact dedup.
+    * Then drop near-duplicates by a normalized key (lowercase, letters and spaces only). About
+      887 sentences (1.4%) of v1's pool are near-duplicates, so MinHash isn't needed.
+  * **LID copy:** a lowercased copy with URLs, numbers, prices (`₱`, `3pcs`) and emoji replaced by
+    a mask token. The original text is kept for translation.
+  * **IDs:** `sentence_id = f"s-{i:05d}"` and `review_id = f"r-{j:05d}"`, numbered in pool order.
+    They are new numbers and are not shared with v1's `sent_index`.
+  * **Outputs:** `v3_label`, per-label token counts, `cmi`, `switch_points` and `mix_bin`.
+* **`src/tagenpc/detector.py`: detector v3.**
+  * **`tag_tokens_v3(sentence) -> list[(token, label)]`:**
+    * Start from `tag_tokens_v1` with the v2 lexicons. Then apply these rules, earliest first:
+      1. **`UNIV`:** numbers, symbols and mask tokens.
+      2. **`NE`:** calamanCy NER spans (brands, shops, products), plus a short brand list.
+      3. **`MIX`:** a Tagalog affix (`nag-`, `mag-`, `i-`, `na-`, `pa-`, …, with or without the
+         hyphen) on a root that the English lexicon or `langid` calls English (`nag-order`,
+         `i-send`).
+      4. **`OTH`:** a short documented Cebuano/Bisaya function-word list (`kaayo`, `dili`, `ug`,
+         `lami`, …) and tokens no tier labelled.
+    * The rest keep `TL` or `EN`.
+    * **Loanwords** count as `EN`, as in v2. Add `item` and `sale`, which are in no lexicon today.
+  * **`detect_v3(sentence, k=1, oth_max=…) -> str`:**
+    * `n_tl = TL + MIX` and `n_en = EN + MIX`.
+    * The label is `other_lang` if the `OTH` share of labelled tokens is above `oth_max`.
+    * Otherwise it is `taglish` if `min(n_tl, n_en) ≥ k`, and `pure_tl`, `pure_en` or
+      `undetermined` if not.
+    * `k` stays 1. It is a parameter only for the sensitivity table.
+  * `detect_v2` and `tag_tokens_v1` stay unchanged, for v1, v2 and the ablations.
 * **`src/tagenpc/cmi.py`:**
   * `cmi(tags) -> float`, the code-mixing index of Das & Gambäck (2014):
-    `100 × (1 − max(n_tl, n_en) / (n − u))`, where `u` is the number of untagged tokens. It is 0
-    when `n = u`.
-  * Tags come from `tag_tokens_v1` with the v2 lexicons (`TAGALOG_LEXICON_V2`, `ENGLISH_LEXICON_V2`).
+    `100 × (1 − max(n_tl, n_en) / (n − u))`, where `u` counts tokens that are not `TL`, `EN` or
+    `MIX`. It is 0 when `n = u`.
+  * `switch_points(tags) -> int`: the number of adjacent `TL`↔`EN` changes, ignoring `NE`, `UNIV`
+    and `OTH`. A `MIX` token counts as one switch.
+  * `mix_bin`: low, mid or high, by CMI terciles of the v3-Taglish pool. The cut points are written
+    to the flow table.
 * **`src/tagenpc/checkpointing.py`:**
   * `JsonlCheckpoint(path, key="sentence_id")` with `.done_ids()` and `.append(records, every=50)`.
   * Each flush uses fsync. Duplicates are skipped on resume.
@@ -89,8 +129,19 @@ None.
 - [ ] Tag `v1.0` exists and points to the pre-move commit.
 - [ ] `make reproduce-v1` passes, and every v1 checksum matches.
 - [ ] `make reproduce` passes on the moved layout.
-- [ ] Two runs give the same hash for `sentence-pool.csv`.
+- [ ] Two runs give the same hash for `candidate-pool.csv`.
 - [ ] `sentence_id` and `review_id` are unique where they must be.
+- [ ] `pipeline_flow.csv` accounts for every raw review: items in − items removed = items out, at
+  every step.
+- [ ] `tag_tokens_v3` and `detect_v3` pass unit checks on hand examples, at least one per label:
+  - 'Nag-order ako ng shoes' → `MIX` on `Nag-order`, sentence `taglish`
+  - 'Ang ganda ng quality' → `taglish` at k = 1
+  - a brand name → `NE`
+  - '3pcs ₱199' → `UNIV`
+  - a Cebuano sentence → `other_lang`
+- [ ] `inclusion_sensitivity.csv` reports counts at k = 1, 2 and 3. On v2 tags they were 45,890,
+  36,330 and 25,647.
+- [ ] `oth_max` is chosen by inspecting 50 high-`OTH` sentences and is recorded with its reason.
 - [ ] `cmi` passes unit checks on hand examples:
   - all-Tagalog → 0
   - one switch in a 4-token sentence → 25
@@ -100,6 +151,14 @@ None.
 - [ ] `requirements.txt` installs on a fresh Colab runtime, checked by hand once.
 
 ## Risks & open questions
+
+* **calamanCy NER coverage.** It is trained on news and Wikipedia text, so it will miss many
+  Shopee brands. The short brand list covers the most frequent ones (taken from the top
+  capitalized tokens). NE errors are counted in Phase 2's error breakdown.
+* **MIX false positives.** Tagalog words that start like an affix (`mahal`, `pagod`) must not
+  become `MIX`. The root must pass the English check, and the unit tests include such words.
+* **The pool changes.** v3 and the extra cleaning give a different pool size than v2's 45,890.
+  Phase 2's stratum sizes are recomputed from `candidate-pool.csv`.
 
 * **Is moving the v1 notebooks worth it?** The alternative is to leave them in place and add
   `notebooks/v2/`. Moving keeps `main` focused on v2, while the tag already preserves v1.

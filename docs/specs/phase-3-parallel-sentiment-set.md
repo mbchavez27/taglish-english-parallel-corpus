@@ -15,7 +15,8 @@ main contribution, and it is the data for Tasks 2–4.
 
 ## Inputs
 
-* `data/processed/sentence-pool.csv`: v2-Taglish sentences with `sentence_id`, `review_id` and `cmi`.
+* `data/processed/candidate-pool.csv` (Phase 0): v3-Taglish sentences with `sentence_id`,
+  `review_id`, `cmi` and `mix_bin`.
 * Phase 1 guidelines and Phase 2 items (excluded from this sample).
 * The pinned sentiment model `cardiffnlp/twitter-xlm-roberta-base-sentiment` at revision
   `f2f1202b1bdeb07342385c3f807f9c07cd8f5cf8`, already used in v1.
@@ -64,13 +65,19 @@ main contribution, and it is the data for Tasks 2–4.
 * The test set needs 500 human-verified items per polarity. Silver labels are noisy (v1 showed
   42–62% preservation on negative and neutral), so candidates are over-sampled.
 
-**Sample (seed 42).**
+**Sample (seed 42).** This is step 6 of the pipeline in `README.md`. Every sampled item gets its
+`intended_split` at sampling time, before any drafting or benchmarking, so nothing leaks between
+splits.
 * **Test candidates:** about 2× per class. That is 1,000 silver-negative, 1,000 silver-neutral
   and 700 silver-positive.
+  * Within each polarity, candidates are stratified by `mix_bin`: equal low/mid/high thirds where
+    the pool allows, otherwise the shortfall is filled from the neighbouring bin and reported.
+    This keeps the test set from being mostly low-mix sentences, and it lets Phase 6 report
+    results by mixing level.
   * Each class gets a different multiplier because silver precision differs by class.
   * The multipliers are re-set from Phase 1 practice data if it is available.
-* **Train/dev:** 3,500 sentences sampled in proportion to the natural silver distribution, so they
-  reflect real data.
+* **Train/dev:** 3,500 sentences sampled in proportion to the natural silver and `mix_bin`
+  distribution, so they reflect real data.
 * **Exclusions:** Phase 1 and Phase 2 items, and all v1-judged sentences.
 * **One review, one split:** sample at most one sentence per `review_id` for the test candidates.
   Train/dev keep all of a review's sentences in the same split.
@@ -101,6 +108,8 @@ main contribution, and it is the data for Tasks 2–4.
 **Splits.**
 * **Test:** the first 500 adjudicated items per polarity, in a seeded random order. Polarity is
   collapsed from 5 points (1–2 negative / 3 neutral / 4–5 positive).
+  * Items are taken round-robin across `mix_bin` within each polarity, so the low/mid/high balance
+    survives adjudication. The final bin counts are reported.
   * Frozen permanently.
   * Its file hash is quoted in the paper.
 * **Dev:** 500.
@@ -137,5 +146,7 @@ main contribution, and it is the data for Tasks 2–4.
   rate. Test translations are still Qwen-seeded, so Task 3's reference-based metrics favour
   Qwen-like outputs. Qwen is not evaluated, and reference-free metrics plus human evaluation
   (Phase 5) carry the main results.
+* **No product-category stratification.** The raw data has no category column, so the sample
+  can't be balanced by product type. The paper reports this as a limitation.
 * **Balanced test set.** A balanced test set is not the natural distribution. Report macro F1, and
   report the natural-distribution dev results alongside it.

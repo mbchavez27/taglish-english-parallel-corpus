@@ -13,7 +13,7 @@ must be explicit before any real batch goes out.
 * `docs/annotation/codebook_detection_audit.md`: the existing Taglish rule and its gold examples.
 * `docs/annotation/translation_validation_guidelines.md`: the v1 translation rules, used as the
   starting point.
-* `data/processed/sentence-pool.csv`, for sampling the practice items.
+* `data/processed/candidate-pool.csv` (Phase 0), for sampling the practice items.
 
 ## Outputs
 

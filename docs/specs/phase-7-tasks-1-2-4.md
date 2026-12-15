@@ -30,7 +30,7 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 **`03-analysis/03-task1-taglish-id`**
 * Sentence-level Taglish vs not Taglish on the Phase 2 gold.
 * Systems:
-  * the frozen v2 rule detector (reference point)
+  * the frozen v3 rule detector (reference point), with v2 alongside it
   * GlotLID and fastText `lid.176` (token-level, then the sentence rule)
   * calamanCy (token language via its pipeline)
   * the Phase 4 LLMs, prompted zero-shot with the Phase 1 definition

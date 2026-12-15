@@ -29,37 +29,82 @@ and Taglish→English MT with human evaluation. **Part B** adds Tasks 1, 2 and 4
 
 ## Corpus construction pipeline
 
-Decided 2026-12-15. Phases 2 and 3 build the corpus in four steps:
+Decided 2026-12-15. Six steps take the raw reviews to the released splits. Each step logs how many
+items it removes, and `outputs/results/pipeline_flow.csv` (step, items in, items removed, reason)
+becomes the paper's flow table.
 
-1. **Detection, then human validation (Phase 2).** The frozen rule-based v2 detector proposes the
-   candidate pool. A stratified random human sample measures its precision and recall. Human
-   `not_taglish` judgements are final.
-2. **Machine draft (Phase 3).** Qwen2.5-7B-Instruct drafts the English translation and a sentiment
-   suggestion. Test items never show the sentiment suggestion.
-   * **Why Qwen and not SEA-LION:** Phase 4 evaluates the SEA-LION models as MT systems. If
-     SEA-LION also drafted the references, reference-based metrics would favour it, which is the
-     same bias v1 had with Gemma. Qwen is never evaluated.
-3. **Human verification (Phase 3).** Annotators accept or correct each draft, so the result is the
-   gold reference. They also label `sentiment_5`, `carrier` and `mixed`. About 5% of items are
-   planted controls. Overlapping items are adjudicated, and the rate of drafts accepted unchanged
-   is reported.
-4. **Splits (Phase 3).**
-   * **Test:** 500 items per polarity, frozen and hashed.
-   * **Dev:** 500.
-   * **Train:** 3,000.
-   * No review appears in more than one split.
+1. **Cleaning (Phase 0).** Normalize Unicode and whitespace, strip Shopee's template fields, remove
+   exact and near-duplicate sentences (normalized key: lowercase, letters and spaces only), and keep
+   sentences of 5–25 words.
+   * Language ID runs on a lowercased copy in which URLs, numbers, prices (₱, `3pcs`) and emoji are
+     masked.
+   * The original text is kept for translation.
+2. **Token-level language ID (Phase 0, detector v3).** Every token gets one label:
+
+   | Label | Meaning |
+   |---|---|
+   | `TL` | Tagalog |
+   | `EN` | English. Shopee loanwords (`seller`, `order`, `rider`, `item`, `sale`, …) count as English. |
+   | `MIX` | An English root with a Tagalog affix (`nag-order`, `i-send`) |
+   | `NE` | A brand, shop or product name |
+   | `OTH` | Another language (e.g. Cebuano), slang or a typo |
+   | `UNIV` | A symbol, number or masked token |
+
+3. **Inclusion rule (Phase 0).** A sentence is Taglish if it has at least one `TL` and one `EN`
+   lexical token (k = 1).
+   * `NE`, `UNIV` and `OTH` tokens don't count toward either language.
+   * Each `MIX` token counts once toward both, and MIX counts are also reported separately.
+   * Sentences where `OTH` tokens exceed a reported share (`oth_max`) are dropped as another
+     language.
+   * **Why k = 1:** the paper reports the sentence counts and precision at k = 1, 2 and 3. On v1's
+     gold, k = 2 removed about three genuine Taglish sentences for every false positive. Human
+     `not_taglish` judgements already remove false positives, and k = 1 keeps insertional
+     switching ("Ang ganda ng quality").
+4. **Describing the mixing (Phase 0).** Each sentence gets a CMI, a switch-point count and a
+   `mix_bin` (low/mid/high, by pool terciles). The corpus reports the distribution, and Phases 3
+   and 6 use the bins.
+5. **Human validation of the detector (Phase 2).** A stratified random sample of about 1,500
+   sentences, mostly accepted ones plus some rejected ones. Annotators answer one question: is this
+   genuinely Taglish?
+   * It gives precision, recall from the rejected sample, and κ on a double-annotated overlap.
+   * Human `not_taglish` judgements are final everywhere.
+6. **Final selection, drafting and verification (Phase 3).**
+   * **Sample:** 5,000 v3-Taglish sentences. Test candidates are stratified by silver sentiment ×
+     `mix_bin`, so the test set isn't all low-mix sentences.
+   * **Splits:** assigned at sampling time, before any drafting or benchmarking, so nothing leaks
+     between them.
+     * **Test:** 500 per polarity, frozen and hashed.
+     * **Dev:** 500.
+     * **Train:** 3,000.
+     * No review appears in more than one split.
+   * **Drafting:** Qwen2.5-7B-Instruct drafts the English translation and a sentiment suggestion.
+     Test items never show the sentiment suggestion.
+     * **Why Qwen and not SEA-LION:** Phase 4 evaluates the SEA-LION models as MT systems. If
+       SEA-LION also drafted the references, reference-based metrics would favour it, which is the
+       same bias v1 had with Gemma. Qwen is never evaluated.
+   * **Verification:** annotators accept or correct each draft, so the result is the gold
+     reference. They also label `sentiment_5`, `carrier` and `mixed`.
+     * About 5% of items are planted controls.
+     * Overlapping items are adjudicated.
+     * The rate of drafts accepted unchanged is reported.
+
+The raw data has no product-category column, so the sample can't be stratified by category.
 
 ## Decisions that apply to every phase
 
 * **Repo.** v2 is built in this repository. v1 (the 2,184-pair corpus) is tagged `v1.0` and stays
   reproducible.
-* **Unit.** One item is one sentence of 5–25 words, taken from `data/processed/sentence-pool.csv`.
+* **Unit.** One item is one sentence of 5–25 words, taken from `data/processed/candidate-pool.csv`
+  (the v2 pool built in Phase 0; `sentence-pool.csv` stays as v1 left it).
   Every item has a stable `sentence_id` and the `review_id` of the review it came from, and every
   file joins on `sentence_id`.
-* **Taglish detector.** The rule-based v2 detector (`src/tagenpc/detector.py::detect_v2`) is
-  frozen. It is v1 with five loanwords counted as English, at precision 0.920 and F1 0.947 on the
-  v1 gold. It defines the candidate pool of 45,890 sentences from 34,856 reviews. Human
-  `not_taglish` judgements are always final.
+* **Taglish detector.** Detector v3 (`src/tagenpc/detector.py::detect_v3`) is built in Phase 0
+  and frozen at the end of it. Phase 2 validates v3, not v2.
+  * v3 is the v2 tagger plus the `MIX`, `NE`, `OTH` and `UNIV` labels, and it uses the k = 1 rule
+    (see the pipeline above).
+  * v2 (v1 with five loanwords counted as English; precision 0.920 and F1 0.947 on v1's gold)
+    stays as history and as an ablation point.
+  * Human `not_taglish` judgements are always final.
 * **Reproducibility.**
   * `SEED = 42` everywhere, and greedy decoding for every generator.
   * Model revisions, GGUF file hashes and package versions are recorded in
