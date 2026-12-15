@@ -27,6 +27,28 @@ phase gets its own branch and PR.
 **Part A** is the paper's core: a validated detector, a human-labelled parallel set with sentiment,
 and Taglish→English MT with human evaluation. **Part B** adds Tasks 1, 2 and 4 if time allows.
 
+## Corpus construction pipeline
+
+Decided 2026-12-15. Phases 2 and 3 build the corpus in four steps:
+
+1. **Detection, then human validation (Phase 2).** The frozen rule-based v2 detector proposes the
+   candidate pool. A stratified random human sample measures its precision and recall. Human
+   `not_taglish` judgements are final.
+2. **Machine draft (Phase 3).** Qwen2.5-7B-Instruct drafts the English translation and a sentiment
+   suggestion. Test items never show the sentiment suggestion.
+   * **Why Qwen and not SEA-LION:** Phase 4 evaluates the SEA-LION models as MT systems. If
+     SEA-LION also drafted the references, reference-based metrics would favour it, which is the
+     same bias v1 had with Gemma. Qwen is never evaluated.
+3. **Human verification (Phase 3).** Annotators accept or correct each draft, so the result is the
+   gold reference. They also label `sentiment_5`, `carrier` and `mixed`. About 5% of items are
+   planted controls. Overlapping items are adjudicated, and the rate of drafts accepted unchanged
+   is reported.
+4. **Splits (Phase 3).**
+   * **Test:** 500 items per polarity, frozen and hashed.
+   * **Dev:** 500.
+   * **Train:** 3,000.
+   * No review appears in more than one split.
+
 ## Decisions that apply to every phase
 
 * **Repo.** v2 is built in this repository. v1 (the 2,184-pair corpus) is tagged `v1.0` and stays

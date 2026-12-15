@@ -1,18 +1,18 @@
 # Roadmap
 
 Open work, known limitations and corrections to earlier figures. **Status:** ✅ done · 🟡 partly done ·
-⬜ open. Release tasks are tracked in issue #1.
+⬜ open · ⛔ dropped. Release tasks are tracked in issue #1.
 
 ## Evaluation
 
 | Item | Status | Where / what |
 |---|---|---|
-| Detector precision, recall and F1 on an annotated set | 🟡 | `04-evaluation/01-detection-reliability`: precision (batch false positives), recall (stratum-weighted false-negative audit), F1, bootstrap CIs. Open: precision comes from a non-random batch. Batch 2 fixes this. |
+| Detector precision, recall and F1 on an annotated set | 🟡 | `04-evaluation/01-detection-reliability`: precision (batch false positives), recall (stratum-weighted false-negative audit), F1, bootstrap CIs. Open: precision comes from a non-random batch. The Phase 2 random sample fixes this (`docs/specs/phase-2-detector-validation.md`). |
 | Detector ablation | ✅ | `04-evaluation/04-detector-ablation`. Removing the lexicon or `langid` drops recall to 0.65 / 0.70. The affix rule adds almost nothing. The 2–3-letter skip costs recall (0.971 → 0.985 without it). |
-| Improved detector (v2) | 🟡 | v1 + the loanwords `seller`, `order`, `baby`, `rider` and `shopee` counted as English. Precision 0.874 → 0.920, F1 0.920 → 0.947 (ΔF1 +0.027 [+0.022, +0.032]). Found on the evaluation gold, so batch 2 must confirm it. |
-| Batch 2 (random sample of v2 output, 500 sentences) | 🟡 | Candidates drawn (`data/processed/annotation_batch_2_candidates.csv`). Next: Gemma proposals (`RUN = "batch2"`), three annotators, then adjudicate batches 1 + 2. Gives unbiased precision for v2 and grows the corpus. |
+| Improved detector (v2) | 🟡 | v1 + the loanwords `seller`, `order`, `baby`, `rider` and `shopee` counted as English. Precision 0.874 → 0.920, F1 0.920 → 0.947 (ΔF1 +0.027 [+0.022, +0.032]). Found on the evaluation gold, so the Phase 2 detector validation must confirm it. |
+| Batch 2 (random sample of v2 output, 500 sentences) | ⛔ dropped | Phase 2 replaces it with a stratified random sample (900 for precision, plus the rejected strata for recall), and Phase 0 removes the batch-2 code and candidates file. |
 | Human evaluation of meaning and sentiment preservation | ⬜ | Humans rate adequacy (1–5) and sentiment of the source and each system's output on a random subset (e.g. 200 pairs × 3 systems). |
-| Fair baseline comparison | 🟡 | `03-benchmark` scores the **uncorrected** Gemma proposal (`mt_proposal`), labels Gemma as the reference source, and leaves the head-to-head to Llama vs Google. Full fix: references written independently of any system. |
+| Fair baseline comparison | 🟡 | `03-benchmark` scores the **uncorrected** Gemma proposal (`mt_proposal`), labels Gemma as the reference source, and leaves the head-to-head to Llama vs Google. Full fix (v2, Phase 3): Qwen drafts the references and humans correct them, and Qwen is never an evaluated system. |
 | Significance tests between systems | ✅ | Paired bootstrap (BLEU/chrF), Wilcoxon signed-rank (cosine), McNemar (sentiment preservation), Holm-corrected. |
 | Class imbalance (neutral / negative sentiment) | 🟡 | Per-class and macro-averaged sentiment preservation in `03-benchmark`. The minority classes stay small. |
 | Extrinsic use of the corpus | ✅ | `03-benchmark`: TagEnPC as an MT test set. |
