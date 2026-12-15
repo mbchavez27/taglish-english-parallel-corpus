@@ -220,3 +220,6 @@ __marimo__/
 # Node
 node_modules/
 
+
+# Fine-tuned model weights (released on Hugging Face, not committed)
+*/*/models/

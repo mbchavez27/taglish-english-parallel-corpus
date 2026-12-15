@@ -1,9 +1,10 @@
 # TagEnPC: a Taglish–English Parallel Corpus
 
 TagEnPC v2 is being built in this repository. It is a **sentiment-labelled, human-verified
-Taglish–English parallel corpus** of Shopee product reviews, with a four-task benchmark. The
-plan, one spec per phase, is in [`docs/specs/`](docs/specs/README.md). Open work and corrections
-are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+Taglish–English parallel corpus** of Shopee product reviews, with a four-task benchmark.
+* [`PLAN.md`](PLAN.md): the cross-phase plan.
+* Each sub-stage's `SPEC.md`: the plan for that phase.
+* [`ROADMAP.md`](ROADMAP.md): open work and corrections.
 
 > **Looking for v1?** The released 2,184-pair corpus, its notebooks, data, results, datasheet and
 > provenance are at tag [`v1.0`](../../tree/v1.0). To rebuild it:
@@ -11,39 +12,41 @@ are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Stages
 
-The pipeline has four stages, run in order. Each stage holds sub-stages, one per phase spec, and
-every stage and sub-stage folder has a `README.md` that describes its purpose, inputs, outputs and
-notebooks. There is no collection stage, because the Shopee reviews were a provided dataset.
+The repository root is the pipeline. Each numbered stage folder holds its sub-stages, one per
+phase, and **everything for a phase lives in its sub-stage folder**:
+* `README.md` and `SPEC.md`
+* notebooks and scripts
+* `results/` and `figures/`
+* annotator `batches/`
+
+There is no collection stage, because the Shopee reviews were a provided dataset.
 
 | Stage | Sub-stage | Phase | What it does | Status |
 |---|---|---|---|---|
-| [`01-preprocessing`](notebooks/01-preprocessing) | [`01-candidate-pool`](notebooks/01-preprocessing/01-candidate-pool) | [0](docs/specs/phase-0-candidate-pool.md) | clean → token language ID (detector v3) → k = 1 inclusion → CMI and mix bins | spec |
-| [`02-corpus-construction`](notebooks/02-corpus-construction) | [`01-annotation-guidelines`](notebooks/02-corpus-construction/01-annotation-guidelines) | [1](docs/specs/phase-1-guidelines.md) | annotation guidelines and a 50-item practice round | spec |
-| | [`02-detector-validation`](notebooks/02-corpus-construction/02-detector-validation) | [2](docs/specs/phase-2-detector-validation.md) | detector precision and recall on a random human-judged sample | spec |
-| | [`03-parallel-set`](notebooks/02-corpus-construction/03-parallel-set) | [3](docs/specs/phase-3-parallel-sentiment-set.md) | 5,000 Qwen-drafted, human-verified translations with sentiment, then train/dev/test | spec |
-| [`03-benchmark`](notebooks/03-benchmark) | [`01-translation`](notebooks/03-benchmark/01-translation) | [4](docs/specs/phase-4-task3-translation.md) | Task 3: Taglish→English with open MT systems and LLMs | spec |
-| | [`02-extra-tasks`](notebooks/03-benchmark/02-extra-tasks) | [7](docs/specs/phase-7-tasks-1-2-4.md) | Tasks 1, 2, 4 (optional) | spec |
-| [`04-evaluation`](notebooks/04-evaluation) | [`01-human-eval`](notebooks/04-evaluation/01-human-eval) | [5](docs/specs/phase-5-human-output-eval.md) | human adequacy and sentiment judgements of MT outputs | spec |
-| | [`02-metrics-and-analysis`](notebooks/04-evaluation/02-metrics-and-analysis) | [6](docs/specs/phase-6-evaluation.md) | the paper's tables: agreement, metrics, breakdowns, significance | spec |
-| none | none | [8](docs/specs/phase-8-release-and-writing.md) | release and writing | spec |
+| [`01-preprocessing`](01-preprocessing/) | [`01-candidate-pool`](01-preprocessing/01-candidate-pool/) | [0](01-preprocessing/01-candidate-pool/SPEC.md) | clean → token language ID (detector v3) → k = 1 inclusion → CMI and mix bins | spec |
+| [`02-corpus-construction`](02-corpus-construction/) | [`01-annotation-guidelines`](02-corpus-construction/01-annotation-guidelines/) | [1](02-corpus-construction/01-annotation-guidelines/SPEC.md) | annotation guidelines and a 50-item practice round | spec |
+|  | [`02-detector-validation`](02-corpus-construction/02-detector-validation/) | [2](02-corpus-construction/02-detector-validation/SPEC.md) | detector precision and recall on a random human-judged sample | spec |
+|  | [`03-parallel-set`](02-corpus-construction/03-parallel-set/) | [3](02-corpus-construction/03-parallel-set/SPEC.md) | 5,000 Qwen-drafted, human-verified translations with sentiment, then train/dev/test | spec |
+| [`03-benchmark`](03-benchmark/) | [`01-translation`](03-benchmark/01-translation/) | [4](03-benchmark/01-translation/SPEC.md) | Task 3: Taglish→English with open MT systems and LLMs | spec |
+|  | [`02-extra-tasks`](03-benchmark/02-extra-tasks/) | [7](03-benchmark/02-extra-tasks/SPEC.md) | Tasks 1, 2, 4 (optional) | spec |
+| [`04-evaluation`](04-evaluation/) | [`01-human-eval`](04-evaluation/01-human-eval/) | [5](04-evaluation/01-human-eval/SPEC.md) | human adequacy and sentiment judgements of MT outputs | spec |
+|  | [`02-metrics-and-analysis`](04-evaluation/02-metrics-and-analysis/) | [6](04-evaluation/02-metrics-and-analysis/SPEC.md) | the paper's tables: agreement, metrics, breakdowns, significance | spec |
+| [`05-release`](05-release/) | none | [8](05-release/SPEC.md) | release and writing | spec |
 
 ## Layout
 
 ```
+01-preprocessing/ … 05-release/   the pipeline stages (table above)
 corpus/                 v2 release (from 02-corpus-construction/03-parallel-set)
 data/
   raw/                  immutable inputs: shopee_reviews.xlsx, human annotations (v1 gold in annotations/v1/)
   external/             reference data from outside the pipeline (v1-reference/)
   interim/              frozen model outputs
-  processed/            deterministic intermediates
-notebooks/<stage>/<sub-stage>/   4 stages, one sub-stage per phase (see the table above)
-src/tagenpc/            shared code: paths, preprocessing, detector (v1/v2), gold loaders, estimators
-outputs/results/        tables (CSV)
-outputs/figures/        figures
-docs/specs/             per-phase specs (the plan)
-docs/annotation/v1/     v1 guidelines and codebook, the starting point for Phase 1
-scripts/verify.py       checksum check / update
+  processed/            deterministic intermediates shared between stages
+tagenpc/                shared Python package: paths, preprocessing, detector (v1/v2), gold loaders,
+                        estimators, checksum verify
 web/                    interactive pipeline explainer (React/Vite; separate from the pipeline)
+PLAN.md  ROADMAP.md     the cross-phase plan; open work and corrections
 ```
 
 ## Reproduce
@@ -67,4 +70,4 @@ TODO: add once published. v1: see tag `v1.0`.
 ## Licence
 
 Code: MIT ([`LICENSE`](LICENSE)). The corpus text is derived from public Shopee reviews. The data
-licence and redistribution terms are still to be decided (Phase 8).
+licence and redistribution terms are still to be decided (`05-release`).
