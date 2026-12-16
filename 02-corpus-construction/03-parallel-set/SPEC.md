@@ -1,6 +1,6 @@
 # Phase 3 · Parallel + sentiment set
 
-**Status:** draft · **Depends on:** 0, 1, 2 · **Hardware:** 3050 + Colab T4 · **Human time:** about 100–115 h
+**Status:** draft · **Depends on:** 0, 1, 2 · **Hardware:** Apple GPU (MPS), CUDA or CPU for silver sentiment (run on a MacBook Air M5); Colab/Kaggle T4 for Qwen · **Human time:** about 100–115 h
 
 ## Goal
 
@@ -53,9 +53,15 @@ and train/dev sets. This is the paper's second contribution and the data for Tas
 
 ## Scripts & code (`02-corpus-construction/03-parallel-set/`)
 
-* **`silver_sentiment.py` (3050):**
-  * Run the pinned XLM-R over the pool with batched inference.
-  * Write `silver_class_counts.csv`.
+* **`silver_sentiment.py` (built 2026-12-16; run once, 1.5 min on MPS):**
+  * Run the pinned XLM-R over the 45,897 Taglish sentences with batched inference (sorted by
+    length, `max_length` 128, fp32). Labels are read from the model's `id2label`.
+  * Probabilities are rounded to 4 decimals and the label is their argmax, so devices that differ
+    only in the last digits write the same file (CPU reruns are byte-identical; MPS vs CPU differed
+    in one probability by 0.0001 on 200 sentences, with no label change).
+  * Refuses to overwrite the frozen output without `--force`; `--limit N` is a smoke test that must
+    write outside the frozen paths. The run is recorded by `tagenpc.manifest.record_run`.
+  * Write `silver_class_counts.csv` (silver label × `mix_bin` × `has_mix`).
   * **Review gate:** stop and report the counts before running the sampling script.
   * Used only to over-sample negative and neutral test candidates.
 * **`parallel_set_sample.py`:** stratified sampling, described under Method.

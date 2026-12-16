@@ -8,7 +8,8 @@
 #   make checksums   re-record checksums after an intentional data change
 #
 # Each stage lists its deterministic scripts below, in run order, as they are built. GPU, LLM and
-# annotation-export scripts are not listed: their outputs are frozen in data/interim/ and hashed instead.
+# annotation-export scripts are not listed: their outputs are frozen in data/interim/ and hashed instead
+# (e.g. 02-corpus-construction/03-parallel-set/silver_sentiment.py → data/interim/silver_sentiment.csv).
 
 # One list per pipeline stage folder; paths are <stage>/<sub-stage>/<script>.py
 PREPROCESSING = 01-preprocessing/01-candidate-pool/build_pool.py \

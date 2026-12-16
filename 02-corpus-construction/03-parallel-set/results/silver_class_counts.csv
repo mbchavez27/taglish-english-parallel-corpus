@@ -1,0 +1,10 @@
+silver_label,mix_bin,no_mix,with_mix,total
+negative,high,3385,114,3499
+negative,low,1126,95,1221
+negative,mid,4175,276,4451
+neutral,high,2457,122,2579
+neutral,low,1203,138,1341
+neutral,mid,3163,313,3476
+positive,high,10561,338,10899
+positive,low,4305,262,4567
+positive,mid,13020,844,13864
