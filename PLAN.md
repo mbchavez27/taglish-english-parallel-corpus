@@ -186,6 +186,12 @@ The raw data has no product-category column, so the sample can't be stratified b
 * **Hidden keys.** Control answers and detector labels live in `data/raw/annotations/keys/`.
   Annotators only ever receive files from a sub-stage's `batches/` folder, and every export script
   asserts that no key column leaks into them.
+* **No review text in the public repo** (decided 2026-12-16). There is no permission to share the
+  Shopee reviews yet, so the raw data, every file derived from it that contains review sentences
+  (pool, annotations, batches, result tables that list sentences, the release splits) and the
+  answer keys are git-ignored and kept locally. `checksums.sha256` still records their hashes, so
+  `make verify` checks them on a machine that has the data. Short quotes in the guidelines' worked
+  examples stay.
 * **Hardware.**
   * Local RTX 3050: detection, sampling, merges, NLLB and LaBSE.
   * Colab T4: Qwen drafting, XLM-R fine-tuning, the 8–9B LLMs and COMET.

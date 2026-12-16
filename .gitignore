@@ -229,3 +229,16 @@ node_modules/
 
 # Notebooks are for local exploring only; the pipeline is the .py scripts in each stage folder
 *.ipynb
+
+# Review text is not redistributed: there is no permission to share the Shopee reviews yet. Raw
+# data, everything derived from it that contains review sentences, and the answer keys stay local;
+# checksums.sha256 still records their hashes. Annotation batches are sent to annotators directly.
+/data/**/*.csv
+/data/**/*.xlsx
+/data/**/*.jsonl
+/corpus/**/*.csv
+/corpus/**/*.jsonl
+**/batches/
+/02-corpus-construction/01-annotation-guidelines/prior/*.csv
+**/results/*disagreements*.csv
+**/results/*errors*.csv

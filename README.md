@@ -38,7 +38,7 @@ There is no collection stage, because the Shopee reviews were a provided dataset
 01-preprocessing/ … 05-release/   the pipeline stages (table above)
 corpus/                 the release (from 02-corpus-construction/03-parallel-set)
 data/
-  raw/                  immutable inputs: shopee_reviews.xlsx, human annotations
+  raw/                  immutable inputs: shopee_reviews.xlsx, human annotations (local only)
   external/             reference data from outside the pipeline
   interim/              frozen model outputs
   processed/            deterministic intermediates shared between stages
@@ -51,6 +51,10 @@ PLAN.md  ROADMAP.md     the cross-phase plan; open work and limitations
 ## Reproduce
 
 Requires [uv](https://docs.astral.sh/uv/) and GNU Make. Python 3.11 is pinned and installed by uv.
+
+**Data is not in this repository.** The Shopee reviews are not redistributed, so `data/` and
+`corpus/` hold only placeholders here. Put `shopee_reviews.xlsx` in `data/raw/` to run the pipeline;
+`make verify` then checks every file against the hashes in `checksums.sha256`.
 
 ```bash
 make setup       # uv sync --frozen
