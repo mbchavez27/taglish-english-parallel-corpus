@@ -1,7 +1,20 @@
 # TagEnPC: a Taglish–English Parallel Corpus
 
-A **sentiment-labelled, human-verified Taglish–English parallel corpus** of e-commerce product
-reviews (Shopee), with a reproducible construction pipeline and a four-task benchmark.
+A Taglish corpus, a Taglish–English parallel corpus and a meaning-and-sentiment preservation
+benchmark, built from e-commerce product reviews (Shopee) with a reproducible pipeline. The question
+it answers: **when MT systems and LLMs translate Taglish into English, do they keep both the meaning
+and the sentiment?**
+
+1. **A Taglish corpus:** 45,897 Taglish sentences, labelled by a rule-based detector (**silver**;
+   its precision and recall are measured on a random human-validated sample), with silver word-level
+   language labels and code-mixing scores.
+2. **A Taglish–English parallel corpus:** about 5,000 **gold** pairs, each with a human-verified
+   English translation and a human sentiment label on the Taglish (`positive` / `negative` /
+   `neutral` / `mixed`, the label set of SentiTaglish).
+3. **A preservation benchmark:** a frozen test set and scripts that measure whether MT systems and
+   LLMs keep the **meaning** and the **sentiment** when translating Taglish into English, by
+   sentiment class, mixing level and mixed words (Tagalog affixes on English roots, `nag-order`).
+
 * [`PLAN.md`](PLAN.md): the cross-phase plan.
 * Each sub-stage's `SPEC.md`: the plan for that phase.
 * [`ROADMAP.md`](ROADMAP.md): open work and known limitations.

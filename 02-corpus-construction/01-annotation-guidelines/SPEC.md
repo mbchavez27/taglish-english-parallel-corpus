@@ -78,8 +78,9 @@ agreement first, so the rules must be explicit and measured before any real batc
 * Decision rules for sarcasm (intended meaning), thanks only (`positive`) and non-review text
   (`neutral`).
 * SentiTaglish does not define Mixed; this guideline does ("any both → `mixed`").
-* **Decided 2026-12-16:** sentiment is a bonus layer, kept as simple as SentiTaglish. The earlier
-  draft's 5-point score, `carrier` and separate mixed flag were dropped.
+* **Decided 2026-12-16:** sentiment is kept as simple as SentiTaglish. Preservation only needs the
+  same labels on the source and on each translation, and four labels agree better than a 1–5
+  scale. The earlier draft's 5-point score, `carrier` and separate mixed flag were dropped.
 
 **Translation checklist** (`translation_checklist.md`).
 * `accept` ∈ {1, 0}; if rejected, one `reason` from {meaning error, omission, addition, sentiment

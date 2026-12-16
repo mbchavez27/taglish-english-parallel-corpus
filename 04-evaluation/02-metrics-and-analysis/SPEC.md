@@ -48,7 +48,9 @@ Phase 7's combined results script lives in `03-benchmark/02-extra-tasks/`.
 **`task3_sentiment_preservation.py`**
 * Source gold `sentiment` vs the output's sentiment (both `positive` / `negative` / `neutral` / `mixed`):
   * human labels (Phase 5) for the three human-evaluated systems
-  * the pinned cardiffnlp XLM-R for all systems (replaced by the fine-tuned model in Phase 7)
+  * the pinned cardiffnlp XLM-R for all systems (replaced by the fine-tuned model in Phase 7). It has
+    no `mixed` class, so the automatic rate uses `positive` / `negative` / `neutral` sources only;
+    `mixed` sources are reported from the Phase 5 human labels
 * Metrics:
   * preservation rate: the output label equals the source label
   * polarity flip rate: `positive` ↔ `negative`
@@ -62,6 +64,11 @@ Phase 7's combined results script lives in `03-benchmark/02-extra-tasks/`.
 * Every main metric is broken down by:
   * `mix_bin` (low/mid/high CMI, from `candidate-pool.csv`; fixed cut points CMI 20/40)
   * source sentiment label
+  * `has_mix` (a Tagalog affix on an English root), compared within each `mix_bin` and in a logistic
+    regression, preserved ~ system + `mix_bin` + `has_mix` + source label, so mixing level does not
+    stand in for affixes; part of the Holm family
+* Each breakdown is reported on the test set and reweighted to the natural distribution
+  (`p_include` from Phase 3).
 * It also covers presence of intensifiers, particles and negation, using word lists in
   `data/external/wordlists/`. Each list is documented with its source.
 

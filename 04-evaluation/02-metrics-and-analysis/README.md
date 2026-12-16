@@ -24,7 +24,7 @@ Turns the frozen annotations and system outputs into the paper's tables and figu
 | `annotation_agreement.py` | κ, α, raw agreement and control catch rates per phase |
 | `task3_semantic_metrics.py` | BLEU, chrF, COMET family, LaBSE |
 | `task3_sentiment_preservation.py` | sentiment preservation per system |
-| `task3_breakdowns.py` | by `mix_bin` and source sentiment label |
+| `task3_breakdowns.py` | by `mix_bin`, source sentiment label and `has_mix`, with reweighted results |
 | `statistical_significance.py` | paired tests with multiple-comparison correction |
 | `metric_human_agreement.py` | how well metrics track the `01-human-eval` judgements |
 | `prompt_robustness.py` | whether rankings survive a prompt change |

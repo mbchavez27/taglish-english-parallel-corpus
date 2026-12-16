@@ -86,3 +86,6 @@ evaluation that automatic metrics alone cannot.
   Phase 6's automatic metrics show a very different ranking, consider swapping in the top Gemma
   system before annotation starts. This is decided at review.
 * **Annotator fatigue at 4,500 items.** Use batches of 300 with a per-batch control check.
+* **If time forces a trim** (e.g. 500 sources × 3 systems), keep the sources balanced by sentiment
+  class and `mix_bin`, and keep `MIX` items in proportion, so per-class preservation stays
+  reportable.

@@ -1,21 +1,26 @@
 # Phase 3 · Parallel + sentiment set
 
-**Status:** draft · **Depends on:** 0, 1, 2 · **Hardware:** 3050 + Colab T4 · **Human time:** about 95–105 h
+**Status:** draft · **Depends on:** 0, 1, 2 · **Hardware:** 3050 + Colab T4 · **Human time:** about 100–115 h
 
 ## Goal
 
 Build the parallel corpus: 5,000 Taglish sentences, each with
-- a human-verified English translation (the main contribution)
-- a human sentiment label, `positive` / `negative` / `neutral` / `mixed` (a bonus layer, using the
-  label set of SentiTaglish, Cosme & De Leon 2024, applied per sentence)
+- a human-verified English translation
+- a human sentiment label, `positive` / `negative` / `neutral` / `mixed` (the label set of
+  SentiTaglish, Cosme & De Leon 2024, applied per sentence)
 
-They are split into a fixed test set, balanced by mixing level, and train/dev sets. With the Phase 0
-Taglish corpus, this set is the paper's contribution, and it is the data for Tasks 2–4.
+Both are gold: the preservation benchmark compares each system's translation against the English
+(meaning) and against the source's sentiment label (sentiment). They are split into a frozen test set
+and train/dev sets. This is the paper's second contribution and the data for Tasks 2–4.
 
-**Decided 2026-12-16:** sentiment is a bonus layer, annotated as simply as SentiTaglish (one label
-per sentence). The 5-point score, `carrier` and the separate mixed flag are dropped, and Qwen no
-longer suggests a sentiment. The test set is balanced by mixing level, not by sentiment, with a
-minimum of 150 negative and 150 neutral sentences.
+**Decided 2026-12-16:**
+* Sentiment is annotated as simply as SentiTaglish (one label per sentence): preservation only needs
+  the same labels on source and output. The 5-point score, `carrier` and the separate mixed flag
+  are dropped, and Qwen does not suggest a sentiment.
+* The test set is a 3 × 3 grid, 500 per sentiment class × `mix_bin` thirds, because per-class
+  preservation is a main result (at n = 500 a rate is accurate to about ±4 points).
+* At least 200 test sentences contain a `MIX` word (a Tagalog affix on an English root), so the
+  benchmark can report whether systems handle mixed words. The test stays 1,500 sentences.
 
 ## Inputs
 
@@ -31,7 +36,8 @@ minimum of 150 negative and 150 neutral sentences.
 |---|---|---|
 | `data/interim/silver_sentiment.csv` | `sentence_id`, `silver_label`, `p_neg`, `p_neu`, `p_pos` for all 45,897 | frozen + hashed |
 | `02-corpus-construction/03-parallel-set/results/silver_class_counts.csv` | class counts, the review gate | yes |
-| `data/processed/parallel_sample.csv` | 5,000 (+ reserve) `sentence_id`s with `intended_split` | yes |
+| `data/processed/parallel_sample.csv` | 5,000 (+ reserve) `sentence_id`s with `intended_split`, test `cell`, `has_mix` and `p_include` | yes |
+| `data/raw/annotations/keys/mix_word_check.csv` | every distinct `MIX` word among the test candidates, marked correct / wrong by the author | yes |
 | `data/interim/qwen_prefill.jsonl` | Qwen draft translations | frozen + hashed |
 | `data/raw/annotations/keys/parallel_controls.csv` | planted flaws and their answers | yes |
 | `02-corpus-construction/03-parallel-set/batches/batch_XX/A{n}.xlsx` | annotation sheets | yes |
@@ -74,20 +80,33 @@ minimum of 150 negative and 150 neutral sentences.
 **Silver labels (selection only).**
 * The silver labels are used **only to choose** which sentences to annotate. They never become the
   gold, and annotators never see them.
-* They guarantee enough negative and neutral sentences in the test set: Shopee reviews are mostly
-  positive, and an earlier sample of these reviews showed sentiment is preserved less often for
-  negative and neutral (42–62%), so per-class results need enough of both.
+* They let the test set reach 500 per class: Shopee reviews are mostly positive, and an earlier
+  sample of these reviews showed sentiment is preserved less often for negative and neutral
+  (42–62%), so per-class preservation is a main result.
 
 **Sample (seed 42).** This is step 6 of the pipeline in `README.md`. Every sampled item gets its
 `intended_split` at sampling time, before any drafting or benchmarking, so nothing leaks between
 splits.
-* **Test (1,500): balanced by mixing level.** 500 per `mix_bin` (low / mid / high), so Phase 6 can
-  report results by how mixed a sentence is. If `high` runs short, the shortfall is filled from
-  `mid` and reported.
-  * **Sentiment floor:** at least 150 gold `negative` and 150 gold `neutral` in test. Within each bin,
-    silver-negative and silver-neutral candidates are over-sampled (about 2×, since silver is noisy)
-    so the floor survives annotation; the rest of each bin follows the natural distribution.
-  * Candidates: about 1,900 (1,500 + the over-sample + a reserve tranche held back until needed).
+* **Test (1,500): a 3 × 3 grid** of sentiment (pos / neg / neu) × `mix_bin` (low / mid / high),
+  about 167 per cell after annotation.
+  * Candidates are drawn per cell by **silver** sentiment, over-sampled about 2× because silver is
+    noisy (multipliers re-set from practice data if available). About 2,700 candidates plus a
+    reserve tranche held back until needed.
+  * Items annotated `mixed` are kept and reported as they come; they don't fill a class quota.
+  * A cell that runs short is filled from another `mix_bin` of the same class, and reported.
+* **`MIX` minimum: at least 200 test sentences with a `MIX` word.**
+  * `has_mix = n_mix > 0` from the pool, known before annotation, so the count is exact.
+  * Quota of about 23 per cell (200 / 9): in each cell, `MIX` candidates are drawn first (× the
+    over-sample), then the rest of the cell; at final selection, `MIX` items are taken first.
+  * Shortfalls (likely negative × high) move to another `mix_bin` of the same class, and are
+    reported.
+* **Inclusion weights.** Every test item records `p_include` for its (cell, `has_mix`) group, so
+  any result can be reweighted to the natural distribution (`MIX` is 5.5% of the Taglish pool).
+* **`MIX` word check (author, about 1 h).** `mix_word_check.csv` lists every distinct `MIX` word
+  among the test candidates; the author marks each correct or wrong. A sentence whose only `MIX`
+  words are wrong loses `has_mix`, and the `MIX` precision is reported. The pool has 365 distinct
+  `MIX` words; known suspects are `la-la-la` (song filler, wrong) and `inorder` (Tagalog
+  "in-order" vs the English typo "in order"); `cu-cute` and `pang-internet` are valid.
 * **Train/dev (3,500):** sampled in proportion to the natural `mix_bin` distribution, so they
   reflect real data.
 * **Exclusions:** Phase 1 and Phase 2 items, and `previously_annotated_sentences`.
@@ -120,8 +139,9 @@ splits.
   and re-piloted.
 
 **Splits.**
-* **Test:** 500 adjudicated items per `mix_bin`, in a seeded random order, taking negative and
-  neutral items first until each reaches 150. The final sentiment and bin counts are reported.
+* **Test:** about 167 adjudicated items per cell (500 per class), in a seeded random order,
+  taking `has_mix` items first until each cell's quota is met. The final class, bin and `MIX`
+  counts are reported.
   * Frozen permanently.
   * Its file hash is quoted in the paper.
 * **Dev:** 500.
@@ -129,8 +149,9 @@ splits.
 
 ## Human work
 
-* About 5,600 items to annotate (5,000 + test over-sample − exclusions).
-* About 60 s per item, covering translation and sentiment: about 95 h.
+* About 6,200 items to annotate (5,000 + test over-sample − exclusions).
+* About 60 s per item, covering translation and sentiment: about 105 h.
+* `MIX` word check: about 1 h (author).
 * About 1,500 test items re-labelled for sentiment (second annotator, blind) at about 10 s each:
   about 4 h.
 * Adjudication: about 10 h.
@@ -140,8 +161,10 @@ splits.
 
 - [ ] The silver class counts were reviewed by the user before sampling.
 - [ ] No `review_id` appears in more than one split.
-- [ ] Test has 500 items per `mix_bin` and at least 150 `negative` and 150 `neutral`. Its SHA-256 is
-  recorded in `checksums.sha256`.
+- [ ] Test has 500 items per class, `mix_bin` balanced within each class, and ≥ 200 `has_mix`
+  items after the word check. Its SHA-256 is recorded in `checksums.sha256`.
+- [ ] Every test item has `p_include`; reweighting with it recovers the pool's class and `MIX`
+  proportions.
 - [ ] Control catch rate is reported per annotator, and is ≥ 90%.
 - [ ] Agreement is reported:
   - Taglish flag: κ
@@ -153,7 +176,7 @@ splits.
 
 ## Risks & open questions
 
-* **Too few true negatives or neutrals.** If fewer than 150 of either survive verification,
+* **Too few true negatives or neutrals.** If fewer than 500 of either survive verification,
   annotate a reserve tranche. The sampling script draws it up front, held back until needed.
 * **Anchoring on Qwen drafts.** Measure it with the planted flaws and the unchanged-acceptance
   rate. Test translations are still Qwen-seeded, so Task 3's reference-based metrics favour
@@ -161,6 +184,7 @@ splits.
   (Phase 5) carry the main results.
 * **No product-category stratification.** The raw data has no category column, so the sample
   can't be balanced by product type. The paper reports this as a limitation.
-* **Test set is not the natural sentiment distribution** (negative and neutral are raised to 150).
-  Report per-class and macro F1, and the natural-distribution dev results alongside it.
+* **Rare cells.** Negative × high-mix × `MIX` may be very small; the shortfall rule covers it.
+* **Test set is not the natural distribution** (balanced classes, `MIX` raised to about 13%).
+  Report per-class and macro results, reweighted natural-distribution results, and dev results.
 * **Mixed is rare at sentence level.** Report it, but make no per-class claims on it if it is small.

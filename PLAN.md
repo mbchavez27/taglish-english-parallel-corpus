@@ -1,6 +1,23 @@
 # TagEnPC plan
 
-TagEnPC is a sentiment-labelled Taglish–English parallel corpus with a four-task benchmark. The
+TagEnPC asks: **when MT systems and LLMs translate Taglish into English, do they keep both the
+meaning and the sentiment?** The paper contributes three things (decided 2026-12-16):
+
+1. **A Taglish corpus:** 45,897 Taglish sentences, labelled by a rule-based detector (**silver**;
+   its precision and recall are measured on a random human-validated sample), with silver word-level
+   language labels and code-mixing scores.
+2. **A Taglish–English parallel corpus:** about 5,000 **gold** pairs, each with a human-verified
+   English translation and a human sentiment label on the Taglish (`positive` / `negative` /
+   `neutral` / `mixed`, the label set of SentiTaglish).
+3. **A preservation benchmark:** a frozen test set and scripts that measure whether MT systems and
+   LLMs keep the **meaning** and the **sentiment** when translating Taglish into English, by
+   sentiment class, mixing level and mixed words (Tagalog affixes on English roots, `nag-order`).
+
+It fills gaps in existing Filipino benchmarks: Batayan (Montalan et al., ACL 2025) has Taglish only
+from 2016 election tweets and evaluates MT only on translated Tagalog (FLORES-200); PACUTE tests
+Filipino word structure but not Tagalog affixes on English roots. Tasks 1, 2 and 4 stay optional.
+
+The
 target journal is *Language Resources and Evaluation* (LRE), with ACM TALLIP as the fallback.
 
 This file holds the cross-phase plan. Each phase has its own `SPEC.md` in its sub-stage folder. A phase is built only after its spec is **approved**, and each built
@@ -24,8 +41,9 @@ phase gets its own branch and PR.
 - **built:** the code and scripts are merged.
 - **verified:** the phase's acceptance criteria pass.
 
-**Part A** is the paper's core: a validated detector, a human-labelled parallel set with sentiment,
-and Taglish→English MT with human evaluation. **Part B** adds Tasks 1, 2 and 4 if time allows.
+**Part A** is the paper's core: the silver Taglish corpus with a validated detector, the gold
+parallel set with sentiment, and the preservation benchmark (Taglish→English MT with human
+evaluation of meaning and sentiment). **Part B** adds Tasks 1, 2 and 4 if time allows.
 
 ## Repository layout
 
@@ -123,12 +141,14 @@ becomes the paper's flow table.
    * It gives precision, recall from the rejected sample, and κ on a double-annotated overlap.
    * Human `not_taglish` judgements are final everywhere.
 6. **Final selection, drafting and verification (Phase 3).**
-   * **Sample:** 5,000 detector-Taglish sentences. The test set is balanced by `mix_bin`, so it isn't
-     all low-mix sentences, with at least 150 negative and 150 neutral sentences (silver sentiment is
-     used only to over-sample those candidates).
+   * **Sample:** 5,000 detector-Taglish sentences. The test set is a 3 × 3 grid: 500 `positive`,
+     500 `negative` and 500 `neutral`, each split evenly across low/mid/high `mix_bin` (`mixed` is
+     reported as it comes), with at least 200 sentences containing a `MIX` word. Silver sentiment is
+     used only to over-sample candidates; every test item records its inclusion probability so
+     results can be reweighted to the natural distribution.
    * **Splits:** assigned at sampling time, before any drafting or benchmarking, so nothing leaks
      between them.
-     * **Test:** 1,500 (500 per `mix_bin`), frozen and hashed.
+     * **Test:** 1,500 (500 per sentiment class), frozen and hashed.
      * **Dev:** 500.
      * **Train:** 3,000.
      * No review appears in more than one split.
@@ -139,8 +159,8 @@ becomes the paper's flow table.
        evaluated.
    * **Verification:** annotators accept or correct each draft, so the result is the gold
      reference. They also give one sentiment label: `positive`, `negative`, `neutral` or `mixed`
-     (SentiTaglish's label set, per sentence). Sentiment is a bonus layer; the contribution is the
-     Taglish corpus and the parallel corpus.
+     (SentiTaglish's label set, per sentence). The gold sentiment on the source is what the
+     preservation benchmark compares each translation against.
      * About 5% of items are planted controls.
      * Overlapping items are adjudicated.
      * The rate of drafts accepted unchanged is reported.

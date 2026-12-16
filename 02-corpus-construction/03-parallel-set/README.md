@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Builds the parallel corpus: 5,000 Taglish sentences, each with a human-verified English translation and a bonus sentiment label (`positive` / `negative` / `neutral` / `mixed`, as in SentiTaglish), split into a frozen test set balanced by mixing level and train/dev sets. This is step 6 of the pipeline.
+Builds the gold parallel corpus: 5,000 Taglish sentences, each with a human-verified English translation and a gold sentiment label (`positive` / `negative` / `neutral` / `mixed`, as in SentiTaglish) that the preservation benchmark compares translations against. The frozen test set is 500 per sentiment class, balanced by mixing level, with at least 200 sentences containing a `MIX` word. This is step 6 of the pipeline.
 
 ## Inputs
 
