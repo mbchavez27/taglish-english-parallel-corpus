@@ -56,6 +56,31 @@ Requires [uv](https://docs.astral.sh/uv/) and GNU Make. Python 3.11 is pinned an
 `corpus/` hold only placeholders here. Put `shopee_reviews.xlsx` in `data/raw/` to run the pipeline;
 `make verify` then checks every file against the hashes in `checksums.sha256`.
 
+### Getting the data (co-authors)
+
+The data lives in the authors' private shared folder, not on GitHub. Copy what can't be regenerated;
+the scripts rebuild the rest.
+
+| Copy from the shared folder | Why |
+|---|---|
+| `data/raw/shopee_reviews.xlsx` | the only input to the pipeline |
+| `data/raw/annotations/prior/` | earlier human annotations; sampling excludes these sentences |
+| `data/raw/annotations/<phase>/` | filled annotation workbooks, as each phase collects them |
+| `data/interim/` | frozen model outputs, once later phases produce them |
+
+Everything else regenerates: `make run` rebuilds `data/processed/`, and each export script rebuilds
+its answer key and `batches/` from a fixed seed.
+
+```bash
+git clone <this repo> && cd taglish-english-parallel-corpus
+make setup
+# copy the shared data/raw/ (and data/interim/) into this folder
+make reproduce   # rebuilds the rest, then checks every file against checksums.sha256
+```
+
+Run `make reproduce`, not `make verify` alone: verify reports the pool as missing until it is rebuilt.
+When you add data to the shared folder, also commit the updated `checksums.sha256` (`make checksums`).
+
 ```bash
 make setup       # uv sync --frozen
 make reproduce   # run the tests and every built stage's deterministic scripts in order, then verify checksums
