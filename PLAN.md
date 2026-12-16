@@ -123,21 +123,24 @@ becomes the paper's flow table.
    * It gives precision, recall from the rejected sample, and κ on a double-annotated overlap.
    * Human `not_taglish` judgements are final everywhere.
 6. **Final selection, drafting and verification (Phase 3).**
-   * **Sample:** 5,000 detector-Taglish sentences. Test candidates are stratified by silver sentiment ×
-     `mix_bin`, so the test set isn't all low-mix sentences.
+   * **Sample:** 5,000 detector-Taglish sentences. The test set is balanced by `mix_bin`, so it isn't
+     all low-mix sentences, with at least 150 negative and 150 neutral sentences (silver sentiment is
+     used only to over-sample those candidates).
    * **Splits:** assigned at sampling time, before any drafting or benchmarking, so nothing leaks
      between them.
-     * **Test:** 500 per polarity, frozen and hashed.
+     * **Test:** 1,500 (500 per `mix_bin`), frozen and hashed.
      * **Dev:** 500.
      * **Train:** 3,000.
      * No review appears in more than one split.
-   * **Drafting:** Qwen2.5-7B-Instruct drafts the English translation and a sentiment suggestion.
-     Test items never show the sentiment suggestion.
+   * **Drafting:** Qwen2.5-7B-Instruct drafts the English translation only; annotators label
+     sentiment without a suggestion.
      * **Why Qwen and not SEA-LION:** Phase 4 evaluates the SEA-LION models as MT systems. If
        SEA-LION also drafted the references, reference-based metrics would favour it. Qwen is never
        evaluated.
    * **Verification:** annotators accept or correct each draft, so the result is the gold
-     reference. They also label `sentiment_5`, `carrier` and `mixed`.
+     reference. They also give one sentiment label: `positive`, `negative`, `neutral` or `mixed`
+     (SentiTaglish's label set, per sentence). Sentiment is a bonus layer; the contribution is the
+     Taglish corpus and the parallel corpus.
      * About 5% of items are planted controls.
      * Overlapping items are adjudicated.
      * The rate of drafts accepted unchanged is reported.

@@ -46,29 +46,29 @@ Phase 7's combined results script lives in `03-benchmark/02-extra-tasks/`.
 * One row per (system, prompt). Seed 42 for any sampling.
 
 **`task3_sentiment_preservation.py`**
-* Source gold `sentiment_5` vs the output's sentiment:
+* Source gold `sentiment` vs the output's sentiment (both `positive` / `negative` / `neutral` / `mixed`):
   * human labels (Phase 5) for the three human-evaluated systems
   * the pinned cardiffnlp XLM-R for all systems (replaced by the fine-tuned model in Phase 7)
 * Metrics:
-  * polarity flip rate
-  * attenuation: the 5-point distance moves toward 3 without a flip
-  * the 5×5 flip matrix
-  * joint preservation: accepted **and** same polarity
+  * preservation rate: the output label equals the source label
+  * polarity flip rate: `positive` ↔ `negative`
+  * the 4×4 label matrix (e.g. how often `mixed` or `negative` becomes `neutral`)
+  * joint preservation: accepted **and** same label
+  * per source label, with CIs (the test set has at least 150 `negative` and 150 `neutral`)
 * **Model–human agreement** is reported against the human–human sentiment agreement from Phase 3,
   which is the ceiling.
 
 **`task3_breakdowns.py`**
 * Every main metric is broken down by:
   * `mix_bin` (low/mid/high CMI, from `candidate-pool.csv`; fixed cut points CMI 20/40)
-  * sentiment carrier (FIL / ENG / BOTH)
-  * the mixed flag
+  * source sentiment label
 * It also covers presence of intensifiers, particles and negation, using word lists in
   `data/external/wordlists/`. Each list is documented with its source.
 
 **`statistical_significance.py`**
 * Paired bootstrap (sacreBLEU `PairedTest`, 1,000 resamples) for BLEU and chrF++.
 * Paired bootstrap of the mean for COMET-family scores and LaBSE.
-* McNemar for accept/reject and polarity preservation.
+* McNemar for accept/reject and sentiment preservation.
 * Holm correction within each family of comparisons.
 * The comparisons are planned in advance: each SEA-LION model vs its base, and the best seq2seq vs
   the best LLM.

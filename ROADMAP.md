@@ -13,10 +13,10 @@ tracked in issue #1.
 | Inclusion-threshold sensitivity (k = 1, 2, 3) | 🟡 | Counts done: 45,897 / 37,086 / 26,569 sentences, and 39,114 under the ≥ 20%-each ratio rule. Phase 2 adds precision and recall for each rule. |
 | Detector ablation | ⬜ | Phase 2: the detector without the lexicon, the affix rule, `langid`, `MIX` or `NE`, and with and without the 2–3-letter `langid` skip, on the random gold. |
 | Agreement reporting | ⬜ | Report raw agreement and PABAK/AC1 alongside κ wherever one label dominates (κ alone is misleading under the prevalence paradox). |
-| Human evaluation of meaning and sentiment preservation | ⬜ | Phase 5: humans rate adequacy (1–5) and sentiment of the source and each system's output on a random subset. |
+| Human evaluation of meaning and sentiment preservation | ⬜ | Phase 5: humans judge each output's adequacy and give it the same four sentiment labels as the source, blind to the source label; preservation = the labels match. |
 | Fair baseline comparison | ⬜ | Phase 3: Qwen drafts the references and humans correct them, and Qwen is never an evaluated system, so no evaluated system has its own output as the reference. |
 | Significance tests between systems | ⬜ | Phase 6: paired bootstrap (BLEU/chrF), Wilcoxon signed-rank (cosine), McNemar (sentiment preservation), Holm-corrected. |
-| Class imbalance (neutral / negative sentiment) | ⬜ | Phase 3 stratifies the test set by silver sentiment; Phase 6 reports per-class and macro-averaged results. |
+| Class imbalance (neutral / negative sentiment) | ⬜ | Phase 3 guarantees at least 150 negative and 150 neutral test sentences (silver sentiment used only to over-sample them); Phase 6 reports per-class and macro-averaged results. |
 | Extrinsic use of the corpus | ⬜ | Phases 4–6: TagEnPC as a translation test set, plus the extra tasks in Phase 7. |
 
 ## Documentation
@@ -29,4 +29,4 @@ tracked in issue #1.
 | Lexicon source and size | 🟡 | The detector's Tagalog and English lexicons are small hand-made lists (`tagenpc/detector.py`); words outside them are not removed, only passed to the next tier. Their source still needs documenting in the datasheet. |
 | Justification for the Tier 3 short-string cutoff | ✅ | Tokens of 2–3 letters are not sent to `langid`: it returns the same score for every 2–3-letter string, so it would label them all English, Tagalog `di`/`nag` included. They become `UNK`. Phase 2's ablation measures the effect. |
 | LID limitation and future work | ⬜ | Paper: Limitations states that token LID uses lexicons + general-purpose `langid` (not a Taglish-trained model), with Phase 2's measured error. Future work points to a Taglish-trained token LID model (the authors' earlier work), which is not used here, to keep the scope. See the Phase 0 spec → Detector freeze. |
-| Comparison with existing Taglish resources | ⬜ | Size, domain, parallelism and validation vs TweetTaglish (Herrera, Aich & Parde, LREC 2022), PHINC (Srivastava & Singh, W-NUT 2020) and FiReCS. |
+| Comparison with existing Taglish resources | ⬜ | Size, domain, parallelism and validation vs TweetTaglish (Herrera, Aich & Parde, LREC 2022), PHINC (Srivastava & Singh, W-NUT 2020) and SentiTaglish / FiReCS (Cosme & De Leon 2024; whose sentiment label set this corpus reuses). |

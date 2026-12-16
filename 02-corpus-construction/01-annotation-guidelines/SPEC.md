@@ -30,7 +30,7 @@ agreement first, so the rules must be explicit and measured before any real batc
 | Path | Content | Hashed |
 |---|---|---|
 | `taglish_definition.md` | the five labels, which words count as what, 14 worked examples, edge cases | n/a |
-| `sentiment_guidelines.md` | 5-point scale, `carrier`, `mixed`, decision rules, 12 worked examples | n/a |
+| `sentiment_guidelines.md` | four labels (`positive` / `negative` / `neutral` / `mixed`), rules, 12 worked examples | n/a |
 | `translation_checklist.md` | accept, reason taxonomy, severity, correction; 12 worked examples | n/a |
 | `CHANGELOG.md` | guideline revisions and the reason for each | n/a |
 | `data/raw/annotations/keys/practice_key.csv` | `item_id`, `sentence_id`, `detector_label`, `mix_bin`, `stratum` (hidden) | yes |
@@ -50,9 +50,10 @@ agreement first, so the rules must be explicit and measured before any real batc
 
 **`practice_round.py score`** (after the workbooks come back)
 * Reads the filled workbooks from `data/raw/annotations/practice/`.
-* Uses `tagenpc.agreement`: Cohen's κ per pair (linear-weighted for the 5-point score) with raw
+* Uses `tagenpc.agreement`: Cohen's κ per pair with raw
   agreement, and Krippendorff's α over all annotators. Tasks: the 5 Taglish labels, Taglish vs not,
-  `sentiment_5`, 3-way polarity, `carrier`, `mixed`.
+  sentiment (4 labels), and mixed vs not. Workbooks from the earlier 5-point export are converted
+  (mixed = 1 → `mixed`; otherwise 1–2 `negative`, 3 `neutral`, 4–5 `positive`).
 * Prints the gate verdict and writes the disagreements for adjudication.
 
 ## Method
@@ -64,19 +65,21 @@ agreement first, so the rules must be explicit and measured before any real batc
   Filipino; affixed English words (`nag-order`) as both; names and brands as neither. These match
   the detector's rules, so human and detector labels are comparable.
 
-**Sentiment** (`sentiment_guidelines.md`).
+**Sentiment** (`sentiment_guidelines.md`). One label per sentence, the label set of SentiTaglish
+(Cosme & De Leon, 2024) applied per sentence:
 
-| Label | Score | Polarity |
-|---|---|---|
-| very negative | 1 | negative |
-| negative | 2 | negative |
-| neutral | 3 | neutral |
-| positive | 4 | positive |
-| very positive | 5 | positive |
+| Label | Use when |
+|---|---|
+| `positive` | satisfied, praises, thanks, recommends |
+| `negative` | complains, disappointed, a defect or problem |
+| `neutral` | no evaluation, only a fact |
+| `mixed` | both a positive and a negative evaluation, whichever is stronger |
 
-* `carrier` ∈ {FIL, ENG, BOTH, NONE}: which language carries the sentiment.
-* `mixed` ∈ {0, 1}: whether opposing sentiments appear; the score is then the overall sentiment.
-* Decision rules for delivery complaint + product praise, sarcasm, neutral facts and thanks only.
+* Decision rules for sarcasm (intended meaning), thanks only (`positive`) and non-review text
+  (`neutral`).
+* SentiTaglish does not define Mixed; this guideline does ("any both → `mixed`").
+* **Decided 2026-12-16:** sentiment is a bonus layer, kept as simple as SentiTaglish. The earlier
+  draft's 5-point score, `carrier` and separate mixed flag were dropped.
 
 **Translation checklist** (`translation_checklist.md`).
 * `accept` ∈ {1, 0}; if rejected, one `reason` from {meaning error, omission, addition, sentiment
@@ -102,7 +105,7 @@ agreement first, so the rules must be explicit and measured before any real batc
 - [x] `score` is tested end to end on simulated workbooks; `tagenpc.agreement` has unit tests.
 - [ ] Agreement on the practice items:
   - Taglish vs not: κ ≥ 0.7
-  - sentiment: linear-weighted κ ≥ 0.6 on 5 points
+  - sentiment: κ ≥ 0.6 on the four labels
 
   Otherwise, a guideline revision is logged in `CHANGELOG.md` and a second 30-item round is run.
 - [ ] Per-task minutes are recorded for each annotator.
@@ -110,8 +113,8 @@ agreement first, so the rules must be explicit and measured before any real batc
 
 ## Risks & open questions
 
-* **Is 5 points reliable?** Annotators often disagree on 4 vs 5. If weighted κ is low, keep 5
-  points for release but report the 3-way polarity κ as the primary agreement number.
+* **`mixed` is the least reliable label.** Its boundary with `positive` and `negative` is where
+  annotators disagree. The "any both → `mixed`" rule targets this; per-label agreement is reported.
 * **κ with skewed labels.** About 60% of practice items are detector-Taglish, so raw agreement is
   reported next to κ.
 * **Annotator backgrounds** (native Tagalog speakers? Cebuano speakers?) are needed for the datasheet.

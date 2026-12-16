@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Builds the core resource: 5,000 Taglish sentences, each with a human-verified English translation, a 5-point sentiment label, the sentiment-carrying language and a mixed flag, split into a frozen class-balanced test set and train/dev sets. This is step 6 of the pipeline.
+Builds the parallel corpus: 5,000 Taglish sentences, each with a human-verified English translation and a bonus sentiment label (`positive` / `negative` / `neutral` / `mixed`, as in SentiTaglish), split into a frozen test set balanced by mixing level and train/dev sets. This is step 6 of the pipeline.
 
 ## Inputs
 
@@ -21,7 +21,7 @@ Builds the core resource: 5,000 Taglish sentences, each with a human-verified En
 
 | Script | What it does |
 |---|---|
-| `silver_sentiment.py` | silver sentiment labels for stratification |
+| `silver_sentiment.py` | silver sentiment labels, only to over-sample negative and neutral test candidates |
 | `parallel_set_sample.py` | stratified sampling and split assignment |
 | `qwen_prefill.py` | Qwen2.5-7B draft translations and sentiment suggestions (Colab T4) |
 | `annotation_export.py` | annotation sheets with planted controls |

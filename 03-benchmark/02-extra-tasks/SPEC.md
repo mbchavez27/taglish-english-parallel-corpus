@@ -39,13 +39,13 @@ This part is optional for submission. It strengthens the "benchmark" claim if ti
 * Model: `xlm-roberta-base`, revision pinned.
 * Fine-tuned on train (3,000), with early stopping on dev (500) macro F1.
 * Settings:
-  * label space = 3-way polarity (primary) and 5-point (secondary)
+  * label space = the four labels `positive` / `negative` / `neutral` / `mixed`, as in SentiTaglish
   * seed 42, lr 2e-5, batch 16, up to 10 epochs, fp16
   * the full config is written to the manifest
 * Report the mean ± sd over 3 seeds (42, 43, 44) and release the seed-42 model.
 
 **`task2_sentiment_llm.py`**
-* Zero-shot polarity from the Phase 4 LLMs, using the Phase 1 sentiment definition in the prompt.
+* Zero-shot sentiment (the four labels) from the Phase 4 LLMs, using the Phase 1 sentiment definition in the prompt.
 * Compared with:
   * XLM-R fine-tuned
   * the pinned cardiffnlp model (off the shelf)

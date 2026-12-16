@@ -25,7 +25,7 @@ def pairwise_kappa(a: list, b: list, weights: str | None = None) -> dict[str, fl
 
     Args:
         a, b: Labels per item, aligned.
-        weights: None for nominal labels, "linear" for ordinal ones (the 5-point sentiment scale).
+        weights: None for nominal labels, "linear" for ordinal ones (e.g. a 1–5 rating such as severity).
 
     Returns:
         ``n`` (items both labelled), ``kappa`` and ``raw_agreement``.

@@ -11,7 +11,7 @@ evaluation that automatic metrics alone cannot.
 
 ## Inputs
 
-* `corpus/tagenpc/test.csv`: source sentences, the gold English and gold `sentiment_5`.
+* `corpus/tagenpc/test.csv`: source sentences, the gold English and gold `sentiment`.
 * `data/interim/task3/{nllb-1.3B, llama-3.1-8b__p1, llama-sea-lion-v3-8b__p1}.jsonl`.
 * `02-corpus-construction/01-annotation-guidelines/translation_checklist.md` and `sentiment_guidelines.md` (Phase 1).
 
@@ -28,7 +28,7 @@ evaluation that automatic metrics alone cannot.
 * `accept` (1 / 0)
 * `reason`
 * `severity` (minor / major / critical)
-* `output_sentiment_5`
+* `output_sentiment` (`positive` / `negative` / `neutral` / `mixed`)
 
 ## Scripts & code
 
@@ -62,7 +62,9 @@ evaluation that automatic metrics alone cannot.
 * **Accept** means the output conveys the source meaning and sentiment with at most minor
   fluency issues.
 * **Reject** needs a reason and a severity.
-* `output_sentiment_5` is labelled from the output alone, using the same scale as the source.
+* `output_sentiment` is labelled from the output alone, with the same four labels as the source
+  (`sentiment_guidelines.md`). Sentiment preservation = the output label matches the source gold;
+  annotators never answer a "was it preserved?" question.
 
 ## Human work
 
@@ -74,8 +76,8 @@ evaluation that automatic metrics alone cannot.
 
 - [ ] Every (`sentence_id`, `system`) pair has an adjudicated judgement.
 - [ ] Control catch rate ≥ 90% per annotator.
-- [ ] Agreement on the overlap is reported: κ for accept, weighted κ for severity and sentiment,
-  and α.
+- [ ] Agreement on the overlap is reported: κ for accept and sentiment, weighted κ for
+  severity, and α.
 - [ ] No sheet contains a system name or a key column (asserted).
 
 ## Risks & open questions

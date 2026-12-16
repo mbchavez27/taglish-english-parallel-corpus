@@ -49,12 +49,11 @@ STRATA = {("taglish", "low"): 10, ("taglish", "mid"): 10, ("taglish", "high"): 1
           ("pure_en", ""): 12, ("pure_tl", ""): 8}
 
 TAGLISH_LABELS = ["taglish", "pure_en", "pure_tl", "other_lang", "unclear"]
-SENTIMENT_LABELS = ["1", "2", "3", "4", "5"]
-CARRIER_LABELS = ["FIL", "ENG", "BOTH", "NONE"]
-MIXED_LABELS = ["0", "1"]
+# The label set of SentiTaglish (Cosme & De Leon, 2024), applied per sentence.
+SENTIMENT_LABELS = ["positive", "negative", "neutral", "mixed"]
 KEY_COLUMNS = {"sentence_id", "detector_label", "mix_bin", "stratum"}
 
-THRESHOLDS = {"taglish": 0.70, "sentiment_5": 0.60}  # κ gates from the spec
+THRESHOLDS = {"taglish": 0.70, "sentiment": 0.60}  # κ gates from the spec
 
 
 def draw_sample(pool: pd.DataFrame, exclude: set[str]) -> pd.DataFrame:
@@ -113,15 +112,14 @@ def write_workbook(items: pd.DataFrame, annotator: str, path: Path) -> None:
         "3. Write the minutes each sheet took in the 'Time' sheet.",
         "Use the dropdowns. Put anything unsure or surprising in 'notes'.",
         "Taglish labels: taglish, pure_en, pure_tl, other_lang (mainly Cebuano or another language; removed), unclear.",
-        "Sentiment: 1 very negative … 5 very positive; carrier FIL/ENG/BOTH/NONE; mixed 0/1.",
+        "Sentiment labels: positive, negative, neutral, mixed (both a positive and a negative evaluation).",
     ]:
         info.append([line])
     info.column_dimensions["A"].width = 110
     add_guide_sheet(wb, "Guide - Taglish", STAGE / "taglish_definition.md")
     add_guide_sheet(wb, "Guide - Sentiment", STAGE / "sentiment_guidelines.md")
     _add_sheet(wb, "Taglish", items, {"taglish_label": TAGLISH_LABELS})
-    _add_sheet(wb, "Sentiment", items, {"sentiment_5": SENTIMENT_LABELS, "carrier": CARRIER_LABELS,
-                                        "mixed": MIXED_LABELS})
+    _add_sheet(wb, "Sentiment", items, {"sentiment": SENTIMENT_LABELS})
     time = wb.create_sheet("Time")
     time.append(["task", "minutes"])
     time.append(["taglish", None])
@@ -150,17 +148,25 @@ def _read_filled(path: Path) -> tuple[pd.DataFrame, dict[str, float]]:
     """One annotator's labels (one row per item) and their minutes per task."""
     tag = pd.read_excel(path, sheet_name="Taglish", dtype=str)
     sent = pd.read_excel(path, sheet_name="Sentiment", dtype=str)
-    labels = tag[["item_id", "taglish_label"]].merge(sent[["item_id", "sentiment_5", "carrier", "mixed"]], on="item_id")
+    if "sentiment" not in sent.columns:  # a workbook from the earlier 5-point export
+        sent["sentiment"] = [_from_five_point(s, m) for s, m in zip(sent["sentiment_5"], sent["mixed"])]
+    labels = tag[["item_id", "taglish_label"]].merge(sent[["item_id", "sentiment"]], on="item_id")
     for c in labels.columns[1:]:
-        labels[c] = labels[c].str.strip()
-    labels["sentiment_5"] = labels["sentiment_5"].str.replace(r"\.0$", "", regex=True)
+        labels[c] = labels[c].str.strip().str.lower()
     time = pd.read_excel(path, sheet_name="Time")
     return labels, dict(zip(time["task"], pd.to_numeric(time["minutes"], errors="coerce")))
 
 
-def _polarity(score: str) -> str | None:
-    """5-point score → negative / neutral / positive."""
-    return {"1": "negative", "2": "negative", "3": "neutral", "4": "positive", "5": "positive"}.get(score)
+def _from_five_point(score, mixed) -> str | None:
+    """
+    Convert an answer from the earlier workbook (1–5 score + mixed flag) to the four labels:
+    mixed = 1 → mixed, otherwise 1–2 → negative, 3 → neutral, 4–5 → positive.
+    """
+    if pd.isna(score):
+        return None
+    if str(mixed).replace(".0", "") == "1":
+        return "mixed"
+    return {"1": "negative", "2": "negative", "3": "neutral", "4": "positive", "5": "positive"}.get(str(score).replace(".0", ""))
 
 
 def score(args: argparse.Namespace) -> None:
@@ -178,10 +184,8 @@ def score(args: argparse.Namespace) -> None:
     tables = [
         agreement_table(col("taglish_label"), "taglish (5 labels)"),
         agreement_table(col("taglish_label", is_taglish), "taglish"),
-        agreement_table(col("sentiment_5"), "sentiment_5", weights="linear", level="ordinal"),
-        agreement_table(col("sentiment_5", _polarity), "polarity (3-way)"),
-        agreement_table(col("carrier"), "carrier"),
-        agreement_table(col("mixed"), "mixed"),
+        agreement_table(col("sentiment"), "sentiment"),
+        agreement_table(col("sentiment", lambda v: None if pd.isna(v) else str(v == "mixed")), "sentiment: mixed vs not"),
     ]
     agreement = pd.concat(tables, ignore_index=True).round(3)
     results = args.results
@@ -190,7 +194,7 @@ def score(args: argparse.Namespace) -> None:
 
     wide = pd.concat({a: l.loc[items] for a, l in labels.items()}, axis=1)
     differs = pd.Series(False, index=items)
-    for field in ("taglish_label", "sentiment_5", "carrier", "mixed"):
+    for field in ("taglish_label", "sentiment"):
         differs |= wide.xs(field, axis=1, level=1).nunique(axis=1, dropna=False) > 1
     key = pd.read_csv(KEY_PATH, keep_default_na=False).set_index("item_id")
     sentences = pd.read_excel(files[0], sheet_name="Taglish").set_index("item_id")["sentence"]
