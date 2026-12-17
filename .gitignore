@@ -242,3 +242,6 @@ node_modules/
 /02-corpus-construction/01-annotation-guidelines/prior/*.csv
 **/results/*disagreements*.csv
 **/results/*errors*.csv
+
+# macOS Finder metadata
+.DS_Store
