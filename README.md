@@ -37,7 +37,7 @@ There is no collection stage, because the Shopee reviews were a provided dataset
 |---|---|---|---|---|
 | [`01-preprocessing`](01-preprocessing/) | [`01-candidate-pool`](01-preprocessing/01-candidate-pool/) | [0](01-preprocessing/01-candidate-pool/SPEC.md) | clean → token language ID → k = 1 inclusion → CMI and mix bins | built |
 | [`02-corpus-construction`](02-corpus-construction/) | [`01-annotation-guidelines`](02-corpus-construction/01-annotation-guidelines/) | [1](02-corpus-construction/01-annotation-guidelines/SPEC.md) | annotation guidelines and a 50-item practice round | spec |
-|  | [`02-detector-validation`](02-corpus-construction/02-detector-validation/) | [2](02-corpus-construction/02-detector-validation/SPEC.md) | detector precision and recall on a random human-judged sample | spec |
+|  | [`02-detector-validation`](02-corpus-construction/02-detector-validation/) | [2](02-corpus-construction/02-detector-validation/SPEC.md) | detector precision and recall on a random human-judged sample | built; awaiting annotation |
 |  | [`03-parallel-set`](02-corpus-construction/03-parallel-set/) | [3](02-corpus-construction/03-parallel-set/SPEC.md) | 5,000 Qwen-drafted, human-verified translations with sentiment, then train/dev/test | spec |
 | [`03-benchmark`](03-benchmark/) | [`01-translation`](03-benchmark/01-translation/) | [4](03-benchmark/01-translation/SPEC.md) | Task 3: Taglish→English with open MT systems and LLMs | spec |
 |  | [`02-extra-tasks`](03-benchmark/02-extra-tasks/) | [7](03-benchmark/02-extra-tasks/SPEC.md) | Tasks 1, 2, 4 (optional) | spec |

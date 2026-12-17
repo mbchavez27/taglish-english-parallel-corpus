@@ -61,3 +61,29 @@ def test_ablation_switches_turn_tiers_off():
     assert dict(tag_tokens("napakaganda"))["napakaganda"] == "TL"          # affix tier
     assert dict(tag_tokens("napakaganda", use_affixes=False, use_langid=False))["napakaganda"] == "UNK"
     assert dict(tag_tokens("seller", use_lexicon=False, use_langid=False))["seller"] == "UNK"
+
+
+def test_mix_switch_off_splits_affixed_english():
+    assert labels("Nag-order ako")["nag-order"] == "MIX"
+    off = dict(tag_tokens(lid_text("Nag-order ako"), use_mix=False))
+    assert "nag-order" not in off and off["order"] == "EN"
+    assert dict(tag_tokens("nagdeliver", use_mix=False))["nagdeliver"] != "MIX"
+
+
+def test_ne_switch_off_sends_brands_to_tiers():
+    assert dict(tag_tokens("gcash", use_ne=False))["gcash"] != "NE"
+    assert dict(tag_tokens("gcash"))["gcash"] == "NE"
+
+
+def test_defaults_reproduce_frozen_pool_labels():
+    """The switches must not change the frozen detector: re-detect a sample of the pool."""
+    pd = pytest.importorskip("pandas")
+    from tagenpc.paths import PROCESSED
+
+    path = PROCESSED / "candidate-pool.csv"
+    if not path.exists():
+        pytest.skip("candidate pool not built (data is local only)")
+    pool = pd.read_csv(path, usecols=["sentence", "detector_label"], keep_default_na=False)
+    sample = pool.sample(n=min(3000, len(pool)), random_state=42)
+    redetected = [detect(lid_text(s)) for s in sample["sentence"]]
+    assert redetected == sample["detector_label"].tolist()

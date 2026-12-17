@@ -25,6 +25,7 @@ TRACKED_GLOBS = [
     "corpus/**/*",
     # Deterministic result tables, added as each phase lands (its SPEC's "Hashed" column)
     "01-preprocessing/01-candidate-pool/results/*.csv",
+    "02-corpus-construction/02-detector-validation/results/detector_[vsacb]*.csv",  # validation, strata, agreement, controls, ablation, baselines
     "02-corpus-construction/03-parallel-set/results/silver_class_counts.csv",
 ]
 

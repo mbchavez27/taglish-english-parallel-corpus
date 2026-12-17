@@ -14,6 +14,9 @@
 # One list per pipeline stage folder; paths are <stage>/<sub-stage>/<script>.py
 PREPROCESSING = 01-preprocessing/01-candidate-pool/build_pool.py \
                 01-preprocessing/01-candidate-pool/plot_cmi.py
+# 02-detector-validation/evaluate.py score joins CORPUS once the filled workbooks and the
+# adjudication are in data/raw/annotations/detector_validation/ (sample.py and baselines.py are
+# export / model scripts: their outputs are hashed instead).
 CORPUS        =
 BENCHMARK     =
 EVALUATION    =

@@ -29,13 +29,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font, PatternFill
-from openpyxl.worksheet.datavalidation import DataValidation
 
 from tagenpc.agreement import agreement_table
 from tagenpc.annotations import previously_annotated_sentences
 from tagenpc.paths import ANNOTATIONS, PROCESSED
-from tagenpc.workbook import add_guide_sheet
+from tagenpc.workbook import add_guide_sheet, add_task_sheet
 
 STAGE = Path(__file__).resolve().parent
 SEED = 42
@@ -72,32 +70,6 @@ def draw_sample(pool: pd.DataFrame, exclude: set[str]) -> pd.DataFrame:
     return sample
 
 
-def _add_sheet(wb: Workbook, title: str, items: pd.DataFrame, columns: dict[str, list[str] | None]) -> None:
-    """A task sheet: item_id, sentence, then one column per field, with dropdowns where labels are fixed."""
-    ws = wb.create_sheet(title)
-    headers = ["item_id", "sentence", *columns, "notes"]
-    ws.append(headers)
-    for cell in ws[1]:
-        cell.font = Font(bold=True)
-        cell.fill = PatternFill("solid", fgColor="DDDDDD")
-    for row in items[["item_id", "sentence"]].itertuples(index=False):
-        ws.append([row.item_id, row.sentence] + [None] * (len(columns) + 1))
-    last = len(items) + 1
-    for j, (name, allowed) in enumerate(columns.items(), start=3):
-        col = ws.cell(row=1, column=j).column_letter
-        if allowed:
-            dv = DataValidation(type="list", formula1='"' + ",".join(allowed) + '"', allow_blank=True)
-            ws.add_data_validation(dv)
-            dv.add(f"{col}2:{col}{last}")
-        ws.column_dimensions[col].width = 14
-    ws.column_dimensions["A"].width = 9
-    ws.column_dimensions["B"].width = 90
-    ws.column_dimensions[ws.cell(row=1, column=len(headers)).column_letter].width = 30
-    for r in range(2, last + 1):
-        ws.cell(row=r, column=2).alignment = Alignment(wrap_text=True, vertical="top")
-    ws.freeze_panes = "C2"
-
-
 def write_workbook(items: pd.DataFrame, annotator: str, path: Path) -> None:
     """One blind workbook: instructions, the two guides, the Taglish and Sentiment sheets and a time log."""
     wb = Workbook()
@@ -118,8 +90,8 @@ def write_workbook(items: pd.DataFrame, annotator: str, path: Path) -> None:
     info.column_dimensions["A"].width = 110
     add_guide_sheet(wb, "Guide - Taglish", STAGE / "taglish_definition.md")
     add_guide_sheet(wb, "Guide - Sentiment", STAGE / "sentiment_guidelines.md")
-    _add_sheet(wb, "Taglish", items, {"taglish_label": TAGLISH_LABELS})
-    _add_sheet(wb, "Sentiment", items, {"sentiment": SENTIMENT_LABELS})
+    add_task_sheet(wb, "Taglish", items, {"taglish_label": TAGLISH_LABELS})
+    add_task_sheet(wb, "Sentiment", items, {"sentiment": SENTIMENT_LABELS})
     time = wb.create_sheet("Time")
     time.append(["task", "minutes"])
     time.append(["taglish", None])

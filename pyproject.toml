@@ -47,6 +47,9 @@ dependencies = [
 Repository = "https://github.com/mbchavez27/taglish-english-parallel-corpus"
 
 [dependency-groups]
+baselines = [
+    "fasttext>=0.9.3",
+]
 dev = [
     "ipykernel>=7.2.0",
     "pytest>=9.2.0",

@@ -1,6 +1,6 @@
 # Phase 2 · Detector validation
 
-**Status:** draft · **Depends on:** 0, 1 · **Hardware:** local (3050) · **Human time:** 15–20 h
+**Status:** built (2026-12-17); waiting on the controls, then the annotations · **Depends on:** 0, 1 (runs in parallel with the practice round) · **Hardware:** local (3050) · **Human time:** 15–20 h
 
 ## Goal
 
@@ -13,26 +13,34 @@ the pool, so the paper needs this independent check. The same gold is also the t
 
 * `data/processed/candidate-pool.csv` (Phase 0): `detector_label`, `sentence_id`, `review_id`, `mix_bin`.
 * `02-corpus-construction/01-annotation-guidelines/taglish_definition.md` (Phase 1).
-* `tagenpc.annotations.previously_annotated_sentences`, for exclusions.
+* `data/raw/annotations/keys/practice_key.csv`, for exclusions.
 
 ## Outputs
 
 | Path | Content | Hashed |
 |---|---|---|
-| `data/raw/annotations/keys/detector_validation_key.csv` | `sentence_id`, `detector_label`, `stratum`, `is_control`, `control_answer`, `overlap` | yes |
+| `data/raw/annotations/keys/detector_controls.csv` | control candidates; `control_answer` filled by a non-annotator | yes |
+| `data/raw/annotations/keys/detector_validation_key.csv` | `item_id`, `sentence_id`, `detector_label`, `stratum`, `is_control`, `control_answer`, `overlap`, `annotators` | yes |
 | `02-corpus-construction/02-detector-validation/batches/A{1,2}.xlsx` (A3 if a third annotator joins) | an Instructions sheet, a `Guide - Taglish` sheet (`tagenpc.workbook.add_guide_sheet`), and blind sheets: `item_id`, `sentence`, `label` (one of the Phase 1 labels: `taglish`, `pure_en`, `pure_tl`, `other_lang`, `unclear`), `notes` | no (xlsx embeds timestamps) |
 | `data/raw/annotations/detector_validation/A*.xlsx` | filled sheets (raw) | yes |
+| `data/raw/annotations/detector_validation/adjudication.csv` | the adjudicator's label for each disagreement | yes |
+| `data/interim/detector_baseline_tokens.csv` | GlotLID / `lid.176` label per token of the sampled sentences (`baselines.py`) | yes |
 | `data/processed/detector_gold.csv` | adjudicated gold per item | yes |
 | `02-corpus-construction/02-detector-validation/results/detector_validation.csv` | precision / recall / F1 with CIs, per-stratum rates | yes |
-| `02-corpus-construction/02-detector-validation/results/detector_errors.csv` | error breakdown by type | yes |
+| `02-corpus-construction/02-detector-validation/results/detector_strata.csv` | Taglish rate per stratum with Wilson CIs | yes |
+| `02-corpus-construction/02-detector-validation/results/detector_agreement.csv`, `detector_controls.csv`, `detector_minutes.csv` | κ / raw / PABAK / α on the overlap; control catch rate; seconds per label | agreement and controls |
+| `02-corpus-construction/02-detector-validation/results/detector_ablation.csv`, `detector_baselines.csv` | each variant and baseline vs the full detector (paired) | yes |
+| `02-corpus-construction/02-detector-validation/results/detector_errors.csv`, `detector_error_counts.csv` | every FP / FN with tokens and a suggested type; counts by type | no (lists sentences; types are hand-completed) |
 
 ## Scripts & code
 
 * **`02-corpus-construction/02-detector-validation/sample.py`:** draws the sample,
   adds the controls and overlap, writes the key and the blind sheets, and asserts the key never
   leaks.
-* **`02-corpus-construction/02-detector-validation/evaluate.py`:** adjudication, metrics, errors,
-  ablation and baselines.
+* **`02-corpus-construction/02-detector-validation/evaluate.py`:** `adjudicate` (agreement, control
+  catch rates, the adjudication sheet), then `score` (gold, metrics, errors, ablation and baselines).
+* **`02-corpus-construction/02-detector-validation/baselines.py`:** GlotLID and fastText `lid.176`
+  token labels, frozen in `data/interim/`. Optional dependency group `baselines`.
 * **Reused code:**
   * `tagenpc.evaluation.stratified_prf` and `paired_difference`
   * `tagenpc.detector.tag_tokens` (its `use_lexicon`, `use_affixes`, `use_langid` and
@@ -56,13 +64,23 @@ sampling script re-runs the Neyman allocation on these sizes, keeping the total 
   false-negative count sits in `pure_tl`.
 * Proportional allocation would give `pure_tl` only about 50 items. The stratified estimator
   re-weights by pool size, so oversampling `pure_tl` adds no bias.
-* Sentences judged in earlier annotation rounds (`previously_annotated_sentences`) and in the
-  Phase 1 practice round are excluded.
+* **Only the 50 Phase 1 practice sentences are excluded**: the same annotators label and discuss
+  them, so their labels are not independent.
+* **Sentences from earlier annotation rounds stay in** (decided 2026-12-17; the one exception to
+  `previously_annotated_sentences`). The estimate must hold for the whole pool, so every sentence
+  must be drawable, and those rounds were not random (2,441 `taglish`, 359 `pure_en`, 108 `pure_tl`
+  and 11 of the 12 `undetermined` sentences). Annotators re-judge them blind, and the earlier
+  labels are not used. Phase 7 notes that part of this gold also appears in the earlier release.
+* **Allocation** (`sample.py`): `taglish` 900, `pure_en` ≈ 423, `pure_tl` ≈ 165, `undetermined`
+  12 (census); the run summary prints the realised numbers.
 
 **Known-answer controls.**
 * 8% of items (about 120).
 * They are pool sentences outside the sample whose answer is unambiguous (clearly Taglish, clearly
-  English only, clearly Tagalog only), labelled by the authors before export.
+  English only, clearly Tagalog only). `sample.py controls` lists 240 candidates by rule (several
+  tokens of each language, or none of the other, no `UNK`). Someone who is not an annotator (the
+  adjudicator) fills `control_answer` for those they are certain of, and export takes the first
+  120. Controls are split evenly across annotators.
 * The answer lives only in the key.
 
 **Overlap.**
@@ -95,6 +113,13 @@ or other non-Tagalog Philippine-language word) and `unclear` count as not Taglis
 * other language (e.g. Cebuano): the detector does not detect other languages, so this counts the
   sentences annotators labelled `other_lang`
 * other
+
+**After the practice round** (decided 2026-12-17: Phase 2 does not wait for it).
+* If `taglish_definition.md` is revised, log it in `CHANGELOG.md` and re-export any batch not yet
+  labelled. The sample is the same; only the guide sheet changes.
+* Items already labelled that the revision could change go back to their annotators for a re-check.
+  The whole batch is not redone.
+* The practice round's measured seconds per label replace the estimate under Human work.
 
 **Ablation.** Each component of the detector, measured on the gold with `paired_difference`
 against the full detector:

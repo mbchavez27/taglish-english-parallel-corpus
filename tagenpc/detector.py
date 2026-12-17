@@ -220,6 +220,8 @@ def tag_tokens(
     use_affixes: bool = True,
     use_langid: bool = True,
     min_langid_len: int = 4,
+    use_mix: bool = True,
+    use_ne: bool = True,
 ) -> list[tuple[str, str]]:
     """
     Label every token of a LID copy with one of TL, EN, MIX, NE, UNIV, UNK.
@@ -228,31 +230,37 @@ def tag_tokens(
         lid_sentence: Output of ``tagenpc.preprocessing.lid_text`` (lowercased, numbers masked).
         use_lexicon, use_affixes, use_langid: Switch a tier off, for the ablation.
         min_langid_len: Shortest token sent to langid.
+        use_mix: When False, affixed English words are not MIX; they go through the other rules
+            (a hyphenated one is split, a run-together one goes to the tiers).
+        use_ne: When False, brand names are not set aside as NE; they go to the tiers.
+
+    The defaults are the frozen detector; the switches exist only for the Phase 2 ablation.
 
     Returns:
         (token, label) pairs. Single letters are skipped. A hyphenated token that is not
         MIX is split and its parts are labelled separately (``t-shirt`` → ``t`` skipped, ``shirt`` EN).
     """
-    opts = {"use_lexicon": use_lexicon, "use_affixes": use_affixes, "use_langid": use_langid,
-            "min_langid_len": min_langid_len}
+    tier_opts = {"use_lexicon": use_lexicon, "use_affixes": use_affixes, "use_langid": use_langid,
+                 "min_langid_len": min_langid_len}
+    opts = {**tier_opts, "use_mix": use_mix, "use_ne": use_ne}
     out = []
     for token in TOKEN_RE.findall(lid_sentence):
         if token == MASK or token.isdigit():
             out.append((token, UNIV))
-        elif token in BRANDS:
+        elif use_ne and token in BRANDS:
             out.append((token, NE))
-        elif _is_mix(token, use_langid):
+        elif use_mix and _is_mix(token, use_langid):
             out.append((token, MIX))
         elif "-" in token and token.partition("-")[0] in ENGLISH_PREFIXES:
             out.append((token, EN))   # pre-order, re-order, non-cod
-        elif "-" in token and token.partition("-")[0] in MIX_AFFIXES:
+        elif use_mix and "-" in token and token.partition("-")[0] in MIX_AFFIXES:
             out.append((token, TL))   # Tagalog affix on a non-English root: mag-aral, pag-ulan
         elif "-" in token or "&" in token:
             out.extend(tag_tokens(re.sub(r"[&-]", " ", token), **opts))
         elif len(token) < 2:
             continue
         else:
-            out.append((token, _tier_label(token.replace("'", ""), **opts) or UNK))
+            out.append((token, _tier_label(token.replace("'", ""), **tier_opts) or UNK))
     return out
 
 
